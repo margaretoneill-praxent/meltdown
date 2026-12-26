@@ -2,7 +2,7 @@ import "./App.css";
 import { useCallback, useEffect, useState } from "react";
 import { buildSchedule } from "@meltdown/engine";
 import type { EngineOkResult, Row } from "@meltdown/engine";
-import { CalculateButton, TabbedToolSwitcher, YetiMascot } from "@meltdown/ui";
+import { Button, TabbedToolSwitcher, YetiMascot } from "@meltdown/ui";
 import { buildEngineInput } from "./calc/buildEngineInput";
 import type { ActiveTool } from "./calc/buildEngineInput";
 import { DisclaimerFooter } from "./components/DisclaimerFooter";
@@ -141,7 +141,7 @@ export function App() {
               )
             }
           </TabbedToolSwitcher>
-          <CalculateButton onClick={handleCalculate} />
+          <Button label="Calculate" onClick={handleCalculate} />
           <ResultDisplay
             result={current?.kind === "ok" ? current.result : null}
             baselineSchedule={

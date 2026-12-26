@@ -36,7 +36,7 @@ body {
   gap: var(--meltdown-gap-section);
 }
 /* Reasonable tap targets on touch screens (Req 3.8). */
-.meltdown-calculate-button,
+.meltdown-button,
 .meltdown-tabs__tab,
 .meltdown-shared-inputs__reset,
 .meltdown-shared-inputs__control,

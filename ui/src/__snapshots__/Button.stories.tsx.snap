@@ -1,0 +1,43 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/Button Default play-test 1`] = `
+<button type="button"
+        class="meltdown-button"
+>
+  Save
+</button>
+`;
+
+exports[`Components/Button DifferentLabels play-test 1`] = `
+<div style="display: flex; flex-direction: column; gap: var(--meltdown-spacing-snowbank);">
+  <div>
+    <button type="button"
+            class="meltdown-button"
+    >
+      OK
+    </button>
+  </div>
+  <div>
+    <button type="button"
+            class="meltdown-button"
+    >
+      Calculate
+    </button>
+  </div>
+  <div>
+    <button type="button"
+            class="meltdown-button"
+    >
+      Recalculate my payoff with these new numbers
+    </button>
+  </div>
+</div>
+`;
+
+exports[`Components/Button KeyboardFocus play-test 1`] = `
+<button type="button"
+        class="meltdown-button"
+>
+  Save
+</button>
+`;

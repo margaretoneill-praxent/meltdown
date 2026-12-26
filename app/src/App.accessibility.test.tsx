@@ -138,7 +138,7 @@ describe("focus-visible styles (Req 3.7)", () => {
     readFileSync(resolve(__dirname, file), "utf8");
 
   it.each([
-    ["CalculateButton.css", "button"],
+    ["Button.css", "button"],
     ["TabbedToolSwitcher.css", "tab"],
     ["MoneyInput.css", "money input"],
     ["PercentInput.css", "percent input"],
@@ -157,7 +157,7 @@ describe("focus-visible styles (Req 3.7)", () => {
 
   it("ships a :focus-visible rule for every ui css file with controls (Req 3.7)", () => {
     const files = readdirSync(uiSrc).filter((f) =>
-      /^(CalculateButton|TabbedToolSwitcher|MoneyInput|PercentInput|MonthYearPicker)\.css$/.test(
+      /^(Button|TabbedToolSwitcher|MoneyInput|PercentInput|MonthYearPicker)\.css$/.test(
         f,
       ),
     );
