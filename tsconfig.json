@@ -14,7 +14,6 @@
   "references": [
     { "path": "./tokens" },
     { "path": "./engine" },
-    { "path": "./ui" },
-    { "path": "./app" }
+    { "path": "./ui" }
   ]
 }

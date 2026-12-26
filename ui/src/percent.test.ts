@@ -19,7 +19,19 @@ describe("parsePercent scales by ten thousand (Req 6.2, 6.4, 6.5)", () => {
   });
 
   it("returns null for empty, negative, or malformed text", () => {
-    for (const s of ["", " ", "%", ".", "-1", "-0.5", "abc", "1.2.3", "1,5", "5.12345", "%5"]) {
+    for (const s of [
+      "",
+      " ",
+      "%",
+      ".",
+      "-1",
+      "-0.5",
+      "abc",
+      "1.2.3",
+      "1,5",
+      "5.12345",
+      "%5",
+    ]) {
       expect(parsePercent(s), s).toBeNull();
     }
   });

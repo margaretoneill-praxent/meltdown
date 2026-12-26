@@ -1,0 +1,135 @@
+/*
+ * Meltdown winter design tokens (Requirements 3.1-3.4, 3.8, 3.9).
+ *
+ * This file is the ONLY place in the repository where raw color, spacing,
+ * padding, and breakpoint literals may appear. Every consumer (app and
+ * component library) references these custom properties; the ESLint gate at
+ * the repository root rejects hard-coded literals in any other CSS or source
+ * file.
+ *
+ * Contrast adjustments (Requirement 3.2):
+ * - Ice Blue was darkened from #4A90B8 to #2F6E9B so Glacier White text and
+ *   Ice Blue link text on Glacier White both reach >= 4.5:1 (4.968:1 measured).
+ * - Arctic Teal was darkened from #2EBFA5 to #0F766E so Glacier White text on
+ *   the payoff highlight reaches >= 4.5:1 (4.952:1 measured).
+ * Midnight Slate must be used as the text color on Frost Blue and Glacier
+ * White surfaces; Glacier White must be used as the text color on Ice Blue,
+ * Midnight Slate, and Arctic Teal surfaces. The enforced pairings are listed
+ * in tokens/src/index.ts and asserted by tokens/tokens.test.ts.
+ */
+
+:root {
+  /* Core palette: five cool-blue winter colors (Requirement 3.1). */
+  --meltdown-glacier-white: #f0f4f8; /* backgrounds */
+  --meltdown-frost-blue: #a8c5da; /* light accents, borders, focus rings */
+  --meltdown-ice-blue: #2f6e9b; /* primary interactive, links */
+  --meltdown-midnight-slate: #1c2b3a; /* body text, headings */
+  --meltdown-arctic-teal: #0f766e; /* success, payoff results highlight */
+
+  /* Semantic aliases over the core palette. */
+  --meltdown-color-page: var(--meltdown-glacier-white);
+  --meltdown-color-text: var(--meltdown-midnight-slate);
+  --meltdown-color-heading: var(--meltdown-midnight-slate);
+  --meltdown-color-primary: var(--meltdown-ice-blue);
+  --meltdown-color-primary-text: var(--meltdown-glacier-white);
+  --meltdown-color-surface-accent: var(--meltdown-frost-blue);
+  --meltdown-color-surface-inverse: var(--meltdown-midnight-slate);
+  --meltdown-color-inverse-text: var(--meltdown-glacier-white);
+  --meltdown-color-success: var(--meltdown-arctic-teal);
+  --meltdown-color-success-text: var(--meltdown-glacier-white);
+  --meltdown-color-border: var(--meltdown-frost-blue);
+  --meltdown-color-focus-ring: var(--meltdown-ice-blue);
+
+  /* Chart trajectories (Requirement 3.6). */
+  --meltdown-chart-baseline: var(--meltdown-ice-blue);
+  --meltdown-chart-accelerated: var(--meltdown-arctic-teal);
+
+  /* Spacing scale (Requirements 3.3, 3.4). */
+  --meltdown-spacing-flake: 4px; /* snowflake: tightest gap */
+  --meltdown-spacing-icicle: 8px;
+  --meltdown-spacing-snowdrift: 12px;
+  --meltdown-spacing-snowbank: 16px;
+  --meltdown-spacing-glacier: 24px;
+  --meltdown-spacing-icefield: 32px;
+  --meltdown-spacing-floe: 48px;
+  --meltdown-spacing-tundra: 64px;
+
+  /* Padding scale aliases over the spacing scale (Requirement 3.3). */
+  --meltdown-padding-flake: var(--meltdown-spacing-flake);
+  --meltdown-padding-icicle: var(--meltdown-spacing-icicle);
+  --meltdown-padding-snowdrift: var(--meltdown-spacing-snowdrift);
+  --meltdown-padding-snowbank: var(--meltdown-spacing-snowbank);
+  --meltdown-padding-glacier: var(--meltdown-spacing-glacier);
+  --meltdown-padding-icefield: var(--meltdown-spacing-icefield);
+  --meltdown-padding-floe: var(--meltdown-spacing-floe);
+  --meltdown-padding-tundra: var(--meltdown-spacing-tundra);
+  --meltdown-padding-panel: var(--meltdown-spacing-snowbank);
+  --meltdown-padding-control: var(--meltdown-spacing-flake);
+
+  /* Gap aliases over the spacing scale. */
+  --meltdown-snow-gap: var(--meltdown-spacing-snowdrift);
+  --meltdown-gap-field: var(--meltdown-spacing-snowbank);
+  --meltdown-gap-section: var(--meltdown-spacing-glacier);
+
+  /* Corner radius. */
+  --meltdown-radius-igloo: 8px;
+  --meltdown-radius-snowball: 9999px;
+
+  /* Responsive breakpoints (Requirements 3.8, 3.9). Media-query widths cannot
+   * reference custom properties in plain CSS, so the literal widths used by
+   * the layout scaffolding below live here alongside the breakpoint tokens;
+   * tokens/tokens.test.ts asserts the query widths stay equal to the token
+   * values exported from tokens/src/index.ts. */
+  --meltdown-breakpoint-sm: 480px;
+  --meltdown-breakpoint-md: 768px;
+  --meltdown-breakpoint-lg: 1024px;
+
+  /* Fluid layout bounds. */
+  --meltdown-layout-max: 1200px;
+  --meltdown-layout-min: 360px;
+}
+
+/*
+ * Mobile-first responsive layout scaffolding (Requirements 3.8, 3.9).
+ * Single-column base; expands to multi-column at the md breakpoint.
+ * Consumers apply these classes instead of authoring their own queries.
+ */
+.meltdown-layout {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--meltdown-snow-gap);
+  width: 100%;
+  max-width: var(--meltdown-layout-max);
+  margin-inline: auto;
+  padding-inline: var(--meltdown-padding-snowbank);
+}
+
+/* Grid children may shrink below their content width so long labels wrap and
+ * wide children (chart, inputs) never force horizontal scrolling at 360px. */
+.meltdown-layout > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Widens to two columns at the md breakpoint (768px, mirroring
+ * --meltdown-breakpoint-md). DOM order is unchanged, so the inputs panel
+ * stays first in reading and tab order. */
+@media (min-width: 768px) {
+  .meltdown-layout--split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  /* Shared Inputs Panel beside the tools and results. */
+  .meltdown-layout--panel-tools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--meltdown-gap-section);
+  }
+}
+
+/* Keyboard focus visibility using palette variables (Requirement 3.7). */
+.meltdown-focusable:focus-visible {
+  outline: 2px solid var(--meltdown-color-focus-ring);
+  outline-offset: var(--meltdown-spacing-flake);
+}

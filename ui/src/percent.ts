@@ -12,7 +12,8 @@ export function parsePercent(text: string): number | null {
   const whole = match[1];
   const fraction = match[2] ?? "";
   if (whole === "" && fraction === "") return null;
-  const scaled = BigInt(whole || "0") * 10000n + BigInt(fraction.padEnd(4, "0"));
+  const scaled =
+    BigInt(whole || "0") * 10000n + BigInt(fraction.padEnd(4, "0"));
   if (scaled > BigInt(Number.MAX_SAFE_INTEGER)) return null;
   return Number(scaled);
 }

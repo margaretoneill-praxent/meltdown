@@ -10,6 +10,8 @@ storybook-static/
 coverage/
 playwright-report/
 test-results/
+app/e2e/__screenshots__/
+*.tsbuildinfo
 
 # Python artifacts
 __pycache__/
@@ -19,5 +21,4 @@ __pycache__/
 .DS_Store
 
 # Local tool state
-.claude/logs/
-.claude/telemetry-state.json
+.kiro/logs/

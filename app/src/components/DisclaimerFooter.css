@@ -1,0 +1,8 @@
+.meltdown-disclaimer {
+  padding: var(--meltdown-padding-snowdrift);
+  border-top: 1px solid var(--meltdown-color-border);
+  color: var(--meltdown-color-text);
+}
+.meltdown-disclaimer p {
+  margin: 0;
+}

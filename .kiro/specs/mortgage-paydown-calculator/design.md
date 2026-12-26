@@ -17,7 +17,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is out
 - **Mobile-first responsive layout.** The tokens library defines breakpoint custom properties; the layout uses fluid, mobile-first CSS with a single-column base that expands to multi-column at wider viewpoints. No JS breakpoint detection is used (Requirements 3.8, 3.9).
 - **localStorage graceful degradation.** The persistence module wraps every read and write in try/catch; if the browser rejects storage (private mode, quota), the app continues silently (Requirement 1.5).
 - **Zero-percent rate.** The engine accepts rateTenThousandths = 0 as valid; every month's interest is zero and payments reduce principal by the full P&I amount (Requirement 8.18, 6.5).
-- **Steering files as the process home.** Spec-first change flow, tests-first authorship, commit message conventions, the approved package list, canonical scripts, and the Repository Safeguards policy live in `.kiro/steering/*.md` and are in context for every coding turn.
+- **Steering files as the process home.** Spec-first change flow, tests-first authorship, commit message conventions, the React code review checklist applied by the pre-commit gate, the approved package list, canonical scripts, and the Repository Safeguards policy live in `.kiro/steering/*.md` and are in context for every coding turn (Requirements 16.3, 16.4).
 
 ## Architecture
 
@@ -83,43 +83,54 @@ The app holds shared mortgage inputs in one state store above the tabs; each tab
   scripts/            spec-conformance pre-merge check
   README.md
   .kiro/hooks/        collaboration-log hooks + five Repository Safeguards
-  .kiro/steering/     working agreements, package list, safeguards policy
+  .kiro/steering/     working agreements, React code review checklist,
+                     package list, safeguards policy
 ```
 
 ### Engine interface (TypeScript)
 
 ```ts
 interface EngineInput {
-  balancePennies: number;              // > 0, remaining principal
-  piPaymentPennies: number;            // derived P&I: total - escrow - pmi
-  rateTenThousandths: number;          // 0 for zero-percent loans; e.g. 51250 = 5.125%
-  escrowPennies?: number;              // cost only; never reduces balance
-  pmiPennies?: number;                 // included until PMI cutoff month
-  originalHomeValuePennies?: number;   // enables 78% and 80% cutoff rules
-  loanTermMonths?: number;             // used for HPA midpoint termination only
-  extraPrincipalPennies?: number;      // recurring, applied every month
-  lumpSumPennies?: number;             // one-time, applied at next payment
-  referenceMonth: number;              // 1-12, supplied by app layer
+  balancePennies: number; // > 0, remaining principal
+  piPaymentPennies: number; // derived P&I: total - escrow - pmi
+  rateTenThousandths: number; // 0 for zero-percent loans; e.g. 51250 = 5.125%
+  escrowPennies?: number; // cost only; never reduces balance
+  pmiPennies?: number; // included until PMI cutoff month
+  originalHomeValuePennies?: number; // enables 78% and 80% cutoff rules
+  loanTermMonths?: number; // used for HPA midpoint termination only
+  extraPrincipalPennies?: number; // recurring, applied every month
+  lumpSumPennies?: number; // one-time, applied at next payment
+  referenceMonth: number; // 1-12, supplied by app layer
   referenceYear: number;
 }
 
 type EngineResult =
-  | { ok: true;
+  | {
+      ok: true;
       schedule: Row[];
       monthsScheduled: number;
       interestSavedPennies: number;
-      pmiAvoidedPennies: number;        // 0 when no PMI or no earlier cutoff
+      pmiAvoidedPennies: number; // 0 when no PMI or no earlier cutoff
       fewerPayments: number;
-      payoffMonth: number; payoffYear: number;
-      pmiAutoTerminationMonth?: number; pmiAutoTerminationYear?: number;
-      pmiRequestMonth?: number; pmiRequestYear?: number; }
-  | { ok: false; error: 'INSUFFICIENT_PAYMENT' | 'NO_PAYOFF' };
+      payoffMonth: number;
+      payoffYear: number;
+      pmiAutoTerminationMonth?: number;
+      pmiAutoTerminationYear?: number;
+      pmiRequestMonth?: number;
+      pmiRequestYear?: number;
+    }
+  | { ok: false; error: "INSUFFICIENT_PAYMENT" | "NO_PAYOFF" };
 
 interface Row {
-  monthIndex: number;           // 1-based
-  calendarMonth: number; calendarYear: number;
-  startBalancePennies: number; interestPennies: number; principalPennies: number;
-  pmiPennies: number; escrowPennies: number; endBalancePennies: number;
+  monthIndex: number; // 1-based
+  calendarMonth: number;
+  calendarYear: number;
+  startBalancePennies: number;
+  interestPennies: number;
+  principalPennies: number;
+  pmiPennies: number;
+  escrowPennies: number;
+  endBalancePennies: number;
 }
 ```
 
@@ -143,6 +154,7 @@ App-only components: `SharedInputsPanel`, `ExtraPrincipalTool`, `LumpSumTool`, `
 ### Design tokens
 
 `tokens/winter.css` defines:
+
 - Approximately five core colors (e.g. glacier white, frost blue, ice blue, midnight slate, arctic teal)
 - Spacing and padding scale as winter-named properties (`--meltdown-snow-gap`, etc.)
 - Responsive breakpoints (`--meltdown-breakpoint-sm: 480px`, `--meltdown-breakpoint-md: 768px`, `--meltdown-breakpoint-lg: 1024px`)
@@ -179,7 +191,7 @@ A single persistence module wraps all localStorage calls in try/catch (Requireme
 - **Component tests (Vitest + RTL)**: masking, formatting, error messages, required markers, month/year picker native and typed modes, tab switching, aria-live announcement, Calculate always enabled (Requirements 5.x, 6.x, 7.x, 2.3–2.5, 9.5).
 - **Storybook**: stories for every `ui` component demonstrating all states; `@storybook/test` interaction tests and visual snapshots (Requirements 4.3, 4.4).
 - **E2E (Playwright)**: shared inputs, P&I derivation visible in results, tab switching with preserved amounts, Calculate both tools, Interest Saved, PMI Avoided, fewer payments, payoff date, PMI Request Date conditional display, yeti mascot and chart + data table present, aria-live announcement, empty state, reset, localStorage restore and storage-failure graceful degradation, responsive layout at 360px and 768px viewports, favicon/title/manifest, disclaimer, zero outbound network calls (Requirements 1.x, 2.x, 3.x, 9.x, 10.x, 11.x, 12.x, 15.1).
-- **Repository gates**: husky pre-commit (React code review checklist, ESLint/Prettier, unit, Playwright E2E); pre-merge Spec Conformance Check; safeguard port and removal of `.claude` (Requirements 16.x).
+- **Repository gates**: husky pre-commit applying the React code review checklist from `.kiro/steering/react-code-review.md`, ESLint/Prettier, unit, Playwright E2E; pre-merge Spec Conformance Check; safeguard port and removal of `.claude` (Requirements 16.3–16.8).
 - **Not property-based**: layout presence, breakpoint behavior, Storybook port, scripts, disclosure text, persistence restore, tab-state, palette contrast, keyboard/focus accessibility, branding assets, README existence are example/integration/browser tests.
 
 ## Correctness Properties

@@ -35,6 +35,8 @@ describe("CalculateButton is never disabled (Req 9.5)", () => {
 
   it("accepts custom children as the label", () => {
     render(<CalculateButton onClick={() => {}}>Run numbers</CalculateButton>);
-    expect(screen.getByRole("button", { name: "Run numbers" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Run numbers" }),
+    ).toBeInTheDocument();
   });
 });

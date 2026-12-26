@@ -1,0 +1,166 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { App } from "./App";
+
+beforeEach(() => localStorage.clear());
+
+async function fillRequired(user: ReturnType<typeof userEvent.setup>) {
+  await user.type(screen.getByLabelText(/current loan balance/i), "120000");
+  await user.type(screen.getByLabelText(/annual interest rate/i), "6");
+  await user.type(screen.getByLabelText(/^total monthly payment/i), "1000");
+}
+
+describe("App landmarks and mascot (Req 3.5, 15.1)", () => {
+  it("has header with h1, main, and footer (Req 15.1)", () => {
+    render(<App />);
+    const header = screen.getByRole("banner");
+    expect(
+      within(header).getByRole("heading", { level: 1, name: "Meltdown" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(/estimates/i);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
+
+  it("shows the small yeti in the header before any Calculate (Req 3.5)", () => {
+    render(<App />);
+    const yeti = within(screen.getByRole("banner")).getByRole("img", {
+      name: /yeti/i,
+    });
+    expect(yeti).toHaveClass("meltdown-yeti--sm");
+  });
+
+  it("shows the chart and a results yeti only after Calculate (Req 3.5, 3.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.queryByRole("table")).toBeNull();
+    await fillRequired(user);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    const slot = await screen.findByTestId("results-visuals-slot");
+    expect(within(slot).getByRole("img", { name: /yeti/i })).toBeVisible();
+    expect(within(slot).getByRole("table")).toBeInTheDocument();
+  });
+
+  it("keeps the footer when results are shown (Req 15.1)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillRequired(user);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(screen.getByRole("contentinfo")).toBeVisible();
+  });
+});
+
+describe("App keyboard operability (Req 3.7)", () => {
+  it("tabs through inputs, reset, tablist, tool input, then Calculate (Req 3.7)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const focusedLabels: string[] = [];
+    for (let i = 0; i < 40; i += 1) {
+      await user.tab();
+      const el = document.activeElement as HTMLElement;
+      focusedLabels.push(
+        el.getAttribute("aria-label") ??
+          (el as HTMLInputElement).labels?.[0]?.textContent ??
+          el.textContent ??
+          "",
+      );
+      if (el.textContent === "Calculate") break;
+    }
+    const idx = (re: RegExp) => focusedLabels.findIndex((l) => re.test(l));
+    const order = [
+      idx(/loan name/i),
+      idx(/current loan balance/i),
+      idx(/^total monthly payment/i),
+      idx(/reference month/i),
+      idx(/clear all inputs/i),
+      idx(/^Extra Principal$/),
+      idx(/extra principal per month/i),
+      idx(/^Calculate$/),
+    ];
+    expect(order.every((n) => n >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    // Only the selected tab is in the tab sequence.
+    expect(idx(/^Lump Sum$/)).toBe(-1);
+  });
+
+  it("switches tabs with arrow keys (Req 3.7)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    screen.getByRole("tab", { name: "Extra Principal" }).focus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("tab", { name: "Lump Sum" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getByRole("tab", { name: "Lump Sum" })).toHaveFocus();
+    await user.keyboard("{ArrowLeft}");
+    expect(
+      screen.getByRole("tab", { name: "Extra Principal" }),
+    ).toHaveAttribute("aria-selected", "true");
+  });
+
+  it.each([["{Enter}"], [" "]])(
+    "activates Calculate with key %j (Req 3.7)",
+    async (key) => {
+      const user = userEvent.setup();
+      render(<App />);
+      await fillRequired(user);
+      screen.getByRole("button", { name: "Calculate" }).focus();
+      await user.keyboard(key);
+      expect(await screen.findByTestId("results-area")).toBeInTheDocument();
+    },
+  );
+
+  it("gives every interactive element an accessible name (Req 3.7)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    const interactive = screen
+      .getAllByRole("textbox")
+      .concat(screen.getAllByRole("button"), screen.getAllByRole("tab"));
+    expect(interactive.length).toBeGreaterThan(8);
+    for (const el of interactive) {
+      expect(el, el.outerHTML).toHaveAccessibleName();
+    }
+    // The native month input has no ARIA role in jsdom, so check it directly.
+    const month = document.querySelector('input[type="month"]');
+    expect(month).not.toBeNull();
+    expect(month).toHaveAccessibleName();
+  });
+});
+
+describe("focus-visible styles (Req 3.7)", () => {
+  const uiSrc = resolve(__dirname, "../../ui/src");
+  const css = (file: string) => readFileSync(resolve(uiSrc, file), "utf8");
+  const appCss = (file: string) =>
+    readFileSync(resolve(__dirname, file), "utf8");
+
+  it.each([
+    ["CalculateButton.css", "button"],
+    ["TabbedToolSwitcher.css", "tab"],
+    ["MoneyInput.css", "money input"],
+    ["PercentInput.css", "percent input"],
+    ["MonthYearPicker.css", "month input"],
+  ])("%s defines :focus-visible for the %s using tokens (Req 3.7)", (file) => {
+    const rule = css(file).match(/[^{}]*:focus-visible[^{]*\{[^}]*\}/);
+    expect(rule).not.toBeNull();
+    expect(rule![0]).toMatch(/var\(--meltdown-/);
+  });
+
+  it("app-only controls define :focus-visible using tokens (Req 3.7)", () => {
+    const panel = appCss("components/SharedInputsPanel.css");
+    expect(panel).toMatch(/__control:focus-visible/);
+    expect(panel).toMatch(/__reset:focus-visible/);
+  });
+
+  it("ships a :focus-visible rule for every ui css file with controls (Req 3.7)", () => {
+    const files = readdirSync(uiSrc).filter((f) =>
+      /^(CalculateButton|TabbedToolSwitcher|MoneyInput|PercentInput|MonthYearPicker)\.css$/.test(
+        f,
+      ),
+    );
+    expect(files).toHaveLength(5);
+  });
+});

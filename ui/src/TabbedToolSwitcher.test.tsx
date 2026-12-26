@@ -23,7 +23,10 @@ describe("TabbedToolSwitcher renders exactly two tabs (Req 2.3)", () => {
     setup();
     expect(screen.getByRole("tablist")).toBeInTheDocument();
     const rendered = screen.getAllByRole("tab");
-    expect(rendered.map((t) => t.textContent)).toEqual(["Extra Principal", "Lump Sum"]);
+    expect(rendered.map((t) => t.textContent)).toEqual([
+      "Extra Principal",
+      "Lump Sum",
+    ]);
   });
 
   it("marks only the active tab selected and wires aria-controls", () => {

@@ -1,0 +1,224 @@
+import { render, screen, within } from "@testing-library/react";
+import { buildSchedule } from "@meltdown/engine";
+import type { EngineInput, EngineOkResult } from "@meltdown/engine";
+import { ResultDisplay } from "./ResultDisplay";
+import type { ResultDisplayProps } from "./ResultDisplay";
+
+// $1,200 at 12%, $400 P&I, reference January 2030 (hand-checkable).
+const BASE: EngineInput = {
+  balancePennies: 120000,
+  piPaymentPennies: 40000,
+  rateTenThousandths: 120000,
+  referenceMonth: 1,
+  referenceYear: 2030,
+};
+
+function run(overrides: Partial<EngineInput>): EngineOkResult {
+  const r = buildSchedule({ ...BASE, ...overrides });
+  if (!r.ok) throw new Error("fixture must be payable");
+  return r;
+}
+
+function renderDisplay(
+  result: EngineOkResult | null,
+  extra: Partial<ResultDisplayProps> = {},
+) {
+  const props: ResultDisplayProps = {
+    result,
+    baselineSchedule: [],
+    tool: "extra",
+    amountPennies: 10000,
+    pmiPennies: 0,
+    showEmptyState: result === null,
+    ...extra,
+  };
+  return render(<ResultDisplay {...props} />);
+}
+
+describe("ResultDisplay figures (Req 9.2, 9.3, 10.3)", () => {
+  it("renders interest saved, fewer payments in months/years, and payoff date", () => {
+    // Baseline 4 payments; $100 extra => 3 payments, $3.25 saved, payoff Mar 2030.
+    renderDisplay(run({ extraPrincipalPennies: 10000 }));
+    const area = screen.getByTestId("results-area");
+    expect(within(area).getByRole("heading")).toBeVisible();
+    expect(within(area).getByTestId("interest-saved")).toHaveTextContent(
+      "$3.25",
+    );
+    expect(within(area).getByTestId("fewer-payments")).toHaveTextContent(
+      "1 fewer payment (1 month)",
+    );
+    expect(within(area).getByTestId("payoff-date")).toHaveTextContent(
+      "Payoff: March 2030",
+    );
+    expect(area.querySelector("dl")).not.toBeNull();
+  });
+
+  it("says No change when nothing is saved (Req 9.3)", () => {
+    renderDisplay(run({ extraPrincipalPennies: 0 }), { amountPennies: 0 });
+    expect(screen.getByTestId("fewer-payments")).toHaveTextContent("No change");
+  });
+
+  it("marks the slot for the mascot and chart (task 4.5)", () => {
+    renderDisplay(run({ extraPrincipalPennies: 10000 }));
+    expect(screen.getByTestId("results-visuals-slot")).toBeInTheDocument();
+  });
+});
+
+describe("ResultDisplay visuals (Req 3.5, 3.6)", () => {
+  function renderWithBaseline() {
+    const baseline = buildSchedule({ ...BASE });
+    if (!baseline.ok) throw new Error("fixture must be payable");
+    return renderDisplay(run({ extraPrincipalPennies: 10000 }), {
+      baselineSchedule: baseline.schedule,
+    });
+  }
+
+  it("shows a large happy yeti in the results slot (Req 3.5)", () => {
+    renderWithBaseline();
+    const slot = screen.getByTestId("results-visuals-slot");
+    const yeti = within(slot).getByRole("img", { name: /yeti/i });
+    expect(yeti).toHaveClass("meltdown-yeti--lg");
+  });
+
+  it("renders the payoff chart with a captioned data table (Req 3.6)", () => {
+    renderWithBaseline();
+    const slot = screen.getByTestId("results-visuals-slot");
+    const table = within(slot).getByRole("table", {
+      name: /baseline schedule versus accelerated/i,
+    });
+    expect(
+      within(table).getByRole("columnheader", { name: "Baseline balance" }),
+    ).toBeInTheDocument();
+    expect(
+      within(table).getByRole("columnheader", { name: "Accelerated balance" }),
+    ).toBeInTheDocument();
+    // Both schedules finish in 2030, so there is one yearly row.
+    expect(
+      within(table).getByRole("rowheader", { name: "2030" }),
+    ).toBeVisible();
+  });
+
+  it("renders no chart or results yeti in the empty state (Req 3.6)", () => {
+    renderDisplay(null);
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.queryByTestId("results-visuals-slot")).toBeNull();
+  });
+});
+
+describe("ResultDisplay PMI Avoided (Req 9.2, 10.3)", () => {
+  it("hides PMI Avoided when zero", () => {
+    renderDisplay(run({ extraPrincipalPennies: 10000 }));
+    expect(screen.queryByTestId("pmi-avoided")).toBeNull();
+  });
+
+  it("shows PMI Avoided when over zero", () => {
+    // PMI $50 with no cutoff data runs for the whole schedule, so the
+    // accelerated schedule pays one fewer PMI payment ($50.00).
+    const result = run({ extraPrincipalPennies: 10000, pmiPennies: 5000 });
+    expect(result.pmiAvoidedPennies).toBeGreaterThan(0);
+    renderDisplay(result, { pmiPennies: 5000 });
+    expect(screen.getByTestId("pmi-avoided")).toHaveTextContent("$50.00");
+  });
+});
+
+describe("ResultDisplay PMI dates (Req 11.1, 11.2)", () => {
+  // Home value $1,000 puts 80% at $800 and the balance is $1,200 > $800.
+  // Baseline balances: $812.00 after month 1, $420.12 after month 2.
+  // Term 2 months => PMI stops after month 1 (Jan 2030); 80% is hit in month 2.
+  const withDates: Partial<EngineInput> = {
+    pmiPennies: 5000,
+    originalHomeValuePennies: 100000,
+    loanTermMonths: 2,
+  };
+
+  it("shows request and auto-termination dates when the engine returns them", () => {
+    const result = run(withDates);
+    expect(result.pmiRequestMonth).toBe(2);
+    renderDisplay(result, { pmiPennies: 5000 });
+    expect(screen.getByTestId("pmi-request-date")).toHaveTextContent(
+      "You can ask your servicer to cancel PMI starting February 2030",
+    );
+    expect(screen.getByTestId("pmi-auto-termination")).toHaveTextContent(
+      "January 2030",
+    );
+  });
+
+  it("hides both dates when PMI is zero in the UI even if fields exist (Req 11.2)", () => {
+    const result = run(withDates);
+    renderDisplay(result, { pmiPennies: 0 });
+    expect(screen.queryByTestId("pmi-request-date")).toBeNull();
+    expect(screen.queryByTestId("pmi-auto-termination")).toBeNull();
+  });
+
+  it("hides both dates when the engine ran without PMI (Req 11.2)", () => {
+    const result = run({
+      originalHomeValuePennies: 100000,
+      loanTermMonths: 2,
+    });
+    renderDisplay(result, { pmiPennies: 0 });
+    expect(screen.queryByTestId("pmi-request-date")).toBeNull();
+    expect(screen.queryByTestId("pmi-auto-termination")).toBeNull();
+  });
+
+  it("hides both when PMI has no home value or loan term (Req 11.2)", () => {
+    const result = run({ pmiPennies: 5000 });
+    renderDisplay(result, { pmiPennies: 5000 });
+    expect(screen.queryByTestId("pmi-request-date")).toBeNull();
+    expect(screen.queryByTestId("pmi-auto-termination")).toBeNull();
+  });
+
+  it("hides the request date when the balance is already at or below 80% (Req 11.1)", () => {
+    // Home value $1,500 => 80% is $1,200, not exceeded by the $1,200 balance.
+    const result = run({
+      pmiPennies: 5000,
+      originalHomeValuePennies: 150000,
+      loanTermMonths: 2,
+    });
+    renderDisplay(result, { pmiPennies: 5000 });
+    expect(screen.queryByTestId("pmi-request-date")).toBeNull();
+    expect(screen.getByTestId("pmi-auto-termination")).toBeVisible();
+  });
+});
+
+describe("ResultDisplay live region (Req 3.10)", () => {
+  it("is mounted with polite/atomic attributes before any result", () => {
+    renderDisplay(null);
+    const live = screen.getByTestId("results-live");
+    expect(live).toHaveAttribute("aria-live", "polite");
+    expect(live).toHaveAttribute("aria-atomic", "true");
+    expect(live).toHaveTextContent("");
+    expect(screen.queryByTestId("results-area")).toBeNull();
+    expect(screen.getByText(/enter your mortgage details/i)).toBeVisible();
+  });
+
+  it("keeps the same element and fills it with a summary when a result arrives", () => {
+    const { rerender } = renderDisplay(null);
+    const before = screen.getByTestId("results-live");
+    rerender(
+      <ResultDisplay
+        result={run({ extraPrincipalPennies: 10000 })}
+        baselineSchedule={[]}
+        tool="extra"
+        amountPennies={10000}
+        pmiPennies={0}
+        showEmptyState={false}
+      />,
+    );
+    const after = screen.getByTestId("results-live");
+    expect(after).toBe(before);
+    expect(after).toHaveTextContent(
+      "With $100.00 extra each month you save $3.25 in interest and pay off in March 2030.",
+    );
+  });
+
+  it("summarizes the lump sum tool (Req 10.3)", () => {
+    renderDisplay(run({ lumpSumPennies: 80000 }), {
+      tool: "lump",
+      amountPennies: 80000,
+    });
+    expect(screen.getByTestId("results-live")).toHaveTextContent(
+      "With a $800.00 lump sum you save $12.44 in interest and pay off in February 2030.",
+    );
+  });
+});

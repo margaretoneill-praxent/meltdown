@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Repository Safeguard: prompt-injection scan on submitted prompts",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "/usr/bin/python3 /Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/hooks/guards/guard_01_prompt_injection.py"
+      }
+    }
+  ]
+}

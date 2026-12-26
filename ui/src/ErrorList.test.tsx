@@ -9,7 +9,11 @@ describe("ErrorList (Req 9.4)", () => {
   });
 
   it("renders each message as a list item", () => {
-    render(<ErrorList messages={["Please correct the required inputs", "Rate too high"]} />);
+    render(
+      <ErrorList
+        messages={["Please correct the required inputs", "Rate too high"]}
+      />,
+    );
     const items = screen.getAllByRole("listitem");
     expect(items.map((i) => i.textContent)).toEqual([
       "Please correct the required inputs",

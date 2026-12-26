@@ -110,6 +110,11 @@ describe("PayoffChart renders chart and summary table (Req 3.6, 4.2)", () => {
     ).toBeInTheDocument();
   });
 
+  it("places the legend below the plot so it cannot overlap the y-axis ticks at 360px (Req 3.8)", () => {
+    const source = readFileSync("src/PayoffChart.tsx", "utf8");
+    expect(source).toMatch(/<Legend[^>]*verticalAlign="bottom"/);
+    expect(source).not.toMatch(/<Legend[^>]*verticalAlign="top"/);
+  });
   it("keeps the table in the accessibility tree without display:none", () => {
     expect(css).toMatch(
       /\.meltdown-payoff-chart__table[^{]*\{[^}]*position:\s*absolute/,

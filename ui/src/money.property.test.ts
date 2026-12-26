@@ -18,7 +18,9 @@ describe("Property 2: money format round trip (Req 5.2, 5.5, 8.1)", () => {
 
   it("formatMoney(n) has the $#,###.## shape (Req 5.2)", () => {
     fc.assert(
-      fc.property(pennies, (n) => /^\$\d{1,3}(,\d{3})*\.\d{2}$/.test(formatMoney(n))),
+      fc.property(pennies, (n) =>
+        /^\$\d{1,3}(,\d{3})*\.\d{2}$/.test(formatMoney(n)),
+      ),
       { numRuns: 200 },
     );
   });

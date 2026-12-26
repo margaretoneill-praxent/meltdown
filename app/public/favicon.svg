@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+  <title>Meltdown the happy yeti</title>
+  <!--
+    Static brand asset (Requirement 12.2). Simplified face-only version of the
+    YetiMascot component in ui/src/YetiMascot.tsx. SVG favicons are loaded
+    outside the page and cannot read CSS custom properties, so this file uses
+    the literal palette hex values from tokens/src/index.ts. This is the one
+    sanctioned place for literal colors outside the token library.
+    Regenerate PNGs with: node scripts/generate-favicons.mjs
+  -->
+  <g stroke="#1C2B3A" stroke-width="4" stroke-linejoin="round">
+    <path fill="#2F6E9B" d="M24 32 L16 6 L40 24 Z" />
+    <path fill="#2F6E9B" d="M76 32 L84 6 L60 24 Z" />
+    <circle fill="#A8C5DA" cx="50" cy="56" r="42" />
+    <ellipse fill="#F0F4F8" cx="50" cy="55" rx="33" ry="29" />
+  </g>
+  <circle fill="#2F6E9B" fill-opacity="0.35" cx="28" cy="64" r="7" />
+  <circle fill="#2F6E9B" fill-opacity="0.35" cx="72" cy="64" r="7" />
+  <ellipse fill="#1C2B3A" cx="38" cy="48" rx="6" ry="8" />
+  <ellipse fill="#1C2B3A" cx="62" cy="48" rx="6" ry="8" />
+  <path
+    fill="#1C2B3A"
+    stroke="#1C2B3A"
+    stroke-width="3"
+    stroke-linejoin="round"
+    d="M34 62 Q50 86 66 62 Z"
+  />
+  <path fill="#2F6E9B" d="M43 74 Q50 80 57 74 Q50 69 43 74 Z" />
+</svg>

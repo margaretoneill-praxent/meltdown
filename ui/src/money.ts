@@ -23,7 +23,8 @@ export function parseMoney(text: string): number | null {
   const whole = match[1].replace(/,/g, "");
   const fraction = match[4] ?? "";
   if (whole === "" && fraction === "") return null;
-  const pennies = BigInt(whole || "0") * 100n + BigInt(fraction.padEnd(2, "0") || "0");
+  const pennies =
+    BigInt(whole || "0") * 100n + BigInt(fraction.padEnd(2, "0") || "0");
   if (pennies > BigInt(Number.MAX_SAFE_INTEGER)) return null;
   return Number(pennies);
 }

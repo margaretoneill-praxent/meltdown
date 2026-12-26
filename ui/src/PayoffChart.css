@@ -1,4 +1,10 @@
 .meltdown-payoff-chart {
+  /* Contain the screen-reader-only table: table layout ignores its 1px width
+     and would otherwise widen the page at 360px (Req 3.8). */
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  max-width: 100%;
   margin: 0;
   padding: var(--meltdown-padding-panel);
   border: 1px solid var(--meltdown-color-border);

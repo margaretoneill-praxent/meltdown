@@ -12,7 +12,10 @@ export type { CalculateButtonProps } from "./CalculateButton";
 export { ErrorList } from "./ErrorList";
 export type { ErrorListProps } from "./ErrorList";
 export { TabbedToolSwitcher } from "./TabbedToolSwitcher";
-export type { TabDefinition, TabbedToolSwitcherProps } from "./TabbedToolSwitcher";
+export type {
+  TabDefinition,
+  TabbedToolSwitcherProps,
+} from "./TabbedToolSwitcher";
 export { YetiMascot } from "./YetiMascot";
 export type { YetiMascotProps } from "./YetiMascot";
 export { PayoffChart, toYearlyPoints } from "./PayoffChart";

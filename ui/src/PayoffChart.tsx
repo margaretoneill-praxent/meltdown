@@ -85,7 +85,7 @@ export function PayoffChart({
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={data}
-            margin={{ top: 8, right: 16, bottom: 24, left: 16 }}
+            margin={{ top: 8, right: 16, bottom: 8, left: 16 }}
           >
             <CartesianGrid
               stroke="var(--meltdown-color-border)"
@@ -94,10 +94,11 @@ export function PayoffChart({
             <XAxis
               dataKey="year"
               stroke="var(--meltdown-color-text)"
+              height={48}
               label={{
                 value: "Year",
                 position: "insideBottom",
-                offset: -12,
+                offset: 0,
                 fill: "var(--meltdown-color-text)",
               }}
             />
@@ -114,7 +115,7 @@ export function PayoffChart({
                 fill: "var(--meltdown-color-text)",
               }}
             />
-            <Legend verticalAlign="top" />
+            <Legend verticalAlign="bottom" />
             <Line
               type="monotone"
               dataKey="Baseline"

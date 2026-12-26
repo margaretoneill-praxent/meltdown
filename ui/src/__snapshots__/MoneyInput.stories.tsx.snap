@@ -35,8 +35,7 @@ exports[`Components/MoneyInput ErrorState play-test 1`] = `
          value="$1,000.00"
   >
   <ul id="_r_3_-errors"
-      role="list"
-      class="meltdown-money-input__errors"
+      class="meltdown-error-list"
   >
     <li>
       Amount cannot be negative.

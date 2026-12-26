@@ -1,0 +1,48 @@
+/* Mobile-first base: single column, no page margin so 360px viewports fit.
+   Wider layouts come from tokens/winter.css min-width queries (Req 3.8, 3.9). */
+body {
+  margin: 0;
+  background: var(--meltdown-color-page);
+  color: var(--meltdown-color-text);
+}
+.meltdown-tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-gap-field);
+}
+
+.meltdown-empty-state,
+.meltdown-results {
+  margin: 0;
+  padding: var(--meltdown-padding-snowdrift);
+  border: 1px solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+  color: var(--meltdown-color-text);
+}
+.meltdown-header {
+  display: flex;
+  padding-inline: var(--meltdown-padding-snowbank);
+  align-items: center;
+  gap: var(--meltdown-gap-field);
+}
+.meltdown-header h1 {
+  margin: 0;
+  color: var(--meltdown-color-heading);
+}
+.meltdown-visuals {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--meltdown-gap-section);
+}
+/* Reasonable tap targets on touch screens (Req 3.8). */
+.meltdown-calculate-button,
+.meltdown-tabs__tab,
+.meltdown-shared-inputs__reset,
+.meltdown-shared-inputs__control,
+.meltdown-money-input__field {
+  min-height: var(--meltdown-spacing-floe);
+}
+.meltdown-visuals > .meltdown-yeti {
+  align-self: center;
+}

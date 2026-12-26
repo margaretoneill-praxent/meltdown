@@ -31,7 +31,10 @@ export function TabbedToolSwitcher({
   const tabDomId = (id: string) => `${baseId}-tab-${id}`;
   const panelDomId = (id: string) => `${baseId}-panel-${id}`;
 
-  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  function handleKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
     let target: number;
     switch (event.key) {
       case "ArrowRight":

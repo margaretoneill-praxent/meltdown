@@ -1,0 +1,13 @@
+{
+  "name": "Meltdown",
+  "short_name": "Meltdown",
+  "description": "Mortgage payoff calculator: see how extra principal or a lump sum shortens your loan.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#2F6E9B",
+  "background_color": "#F0F4F8",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

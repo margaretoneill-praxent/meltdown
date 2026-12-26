@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Repository Safeguard: destructive shell command block",
+      "trigger": "PreToolUse",
+      "matcher": "execute_bash|control_bash_process",
+      "action": {
+        "type": "command",
+        "command": "/bin/bash /Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/hooks/guards/guard_02_destructive_shell.sh"
+      }
+    }
+  ]
+}

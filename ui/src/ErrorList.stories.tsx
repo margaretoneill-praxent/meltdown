@@ -19,13 +19,19 @@ export const Empty: Story = {
 export const SingleMessage: Story = {
   args: { messages: ["Please correct the required inputs."] },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getAllByRole("listitem")).toHaveLength(1);
+    await expect(within(canvasElement).getAllByRole("listitem")).toHaveLength(
+      1,
+    );
   },
 };
 
 export const MultipleMessages: Story = {
-  args: { messages: ["Enter a valid dollar amount.", "Amount cannot be negative."] },
+  args: {
+    messages: ["Enter a valid dollar amount.", "Amount cannot be negative."],
+  },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getAllByRole("listitem")).toHaveLength(2);
+    await expect(within(canvasElement).getAllByRole("listitem")).toHaveLength(
+      2,
+    );
   },
 };

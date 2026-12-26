@@ -35,10 +35,3 @@
   border-color: var(--meltdown-color-text);
   border-style: dashed;
 }
-
-.meltdown-money-input__errors {
-  margin: 0;
-  padding-inline-start: var(--meltdown-spacing-snowbank);
-  color: var(--meltdown-color-text);
-  font-weight: 600;
-}

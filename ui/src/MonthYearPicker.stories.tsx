@@ -15,7 +15,9 @@ export const Empty: Story = {};
 export const Filled: Story = {
   args: { value: { month: 3, year: 2027 } },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByPlaceholderText("mm/yyyy")).toHaveValue("03/2027");
+    await expect(
+      within(canvasElement).getByPlaceholderText("mm/yyyy"),
+    ).toHaveValue("03/2027");
   },
 };
 
@@ -25,7 +27,9 @@ export const TypedEntry: Story = {
     await userEvent.type(typed, "03/2027");
     await expect(typed).toHaveValue("03/2027");
     await expect(typed).not.toHaveAttribute("aria-invalid");
-    await expect(canvasElement.querySelector('input[type="month"]')).toHaveValue("2027-03");
+    await expect(
+      canvasElement.querySelector('input[type="month"]'),
+    ).toHaveValue("2027-03");
   },
 };
 

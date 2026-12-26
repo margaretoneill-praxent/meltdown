@@ -12,7 +12,9 @@ function Demo({ initial }: { initial: string }) {
   const [active, setActive] = useState(initial);
   return (
     <TabbedToolSwitcher tabs={TABS} activeId={active} onSelect={setActive}>
-      {(id) => (id === "extra" ? <p>Extra principal tool</p> : <p>Lump sum tool</p>)}
+      {(id) =>
+        id === "extra" ? <p>Extra principal tool</p> : <p>Lump sum tool</p>
+      }
     </TabbedToolSwitcher>
   );
 }

@@ -8,59 +8,59 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
 
 ### 1. Repository Scaffolding, Steering, and Safeguards
 
-- [-] 1.1 Initialize the git repository on `main`, scaffold the npm-workspaces root with `tokens/`, `engine/`, `ui/`, `app/`, `public/`, and `scripts/`, and define the canonical package scripts (`dev` with Vite hot reload, `storybook` on its own port, `test:unit`, `test:e2e`, `lint`). _Requirements: 16.1, 16.2_
-- [~] 1.2 Author the steering files: working agreements (spec-first change flow, tests written before implementing code, commit messages under 2000 characters referencing requirement numbers), the approved package list (React 19, Vite, TypeScript, Vitest, React Testing Library, fast-check, Storybook plus test runner, Playwright, Recharts, husky, lint-staged, ESLint, Prettier), canonical scripts, and the Repository Safeguards policy. _Requirements: 16.3_
-- [~] 1.3 Port the five Repository Safeguards from the legacy Claude hook suite into `.kiro/hooks/` — the prompt-injection scan (UserPromptSubmit), the destructive-shell blocker and the credential and supply-chain scans (PreToolUse on shell/file-write tools), and the PII code scan (PostToolUse on file writes) — adapting each script's stdin JSON parsing to Kiro's payload shape, wiring the corresponding hook JSON definitions, and verifying each fires correctly on a dry-run. _Requirements: 16.6, 16.7_
-- [~] 1.4 After the ported safeguards are verified live, remove the legacy `.claude` directory from the repository so the Claude-format hooks and settings no longer shadow the Kiro toolchain. _Requirements: 16.6, 16.7_
-- [~] 1.5 Copy the react-code-review skill guidance from the user's skills directory into a steering file so the review checklist is always in context, and reference it as the checklist the pre-commit gate applies. _Requirements: 16.3, 16.4_
-- [~] 1.6 Build the `tokens` package: `winter.css` with roughly five core cool-blue colors, spacing and padding scales, and responsive breakpoint custom properties (`--meltdown-breakpoint-sm/md/lg`) all as winter-named custom properties; a contrast unit test asserting WCAG 2.1 AA pairings; and a lint rule rejecting hard-coded color/padding/spacing literals outside the tokens file. _Requirements: 3.1, 3.2, 3.3, 3.4, 3.8, 3.9_
+- [x] 1.1 Initialize the git repository on `main`, scaffold the npm-workspaces root with `tokens/`, `engine/`, `ui/`, `app/`, `public/`, and `scripts/`, and define the canonical package scripts (`dev` with Vite hot reload, `storybook` on its own port, `test:unit`, `test:e2e`, `lint`). _Requirements: 16.1, 16.2_
+- [x] 1.2 Author the steering files: working agreements (spec-first change flow, tests written before implementing code, commit messages under 2000 characters referencing requirement numbers), the approved package list (React 19, Vite, TypeScript, Vitest, React Testing Library, fast-check, Storybook plus test runner, Playwright, Recharts, husky, lint-staged, ESLint, Prettier), canonical scripts, and the Repository Safeguards policy. _Requirements: 16.3_
+- [x] 1.3 Port the five Repository Safeguards from the legacy Claude hook suite into `.kiro/hooks/` — the prompt-injection scan (UserPromptSubmit), the destructive-shell blocker and the credential and supply-chain scans (PreToolUse on shell/file-write tools), and the PII code scan (PostToolUse on file writes) — adapting each script's stdin JSON parsing to Kiro's payload shape, wiring the corresponding hook JSON definitions, and verifying each fires correctly on a dry-run. _Requirements: 16.6, 16.7_
+- [x] 1.4 After the ported safeguards are verified live, remove the legacy `.claude` directory from the repository so the Claude-format hooks and settings no longer shadow the Kiro toolchain. _Requirements: 16.6, 16.7_
+- [x] 1.5 Copy the react-code-review skill guidance from the user's skills directory into a steering file so the review checklist is always in context, and reference it as the checklist the pre-commit gate applies. _Requirements: 16.3, 16.4_
+- [x] 1.6 Build the `tokens` package: `winter.css` with roughly five core cool-blue colors, spacing and padding scales, and responsive breakpoint custom properties (`--meltdown-breakpoint-sm/md/lg`) all as winter-named custom properties; a contrast unit test asserting WCAG 2.1 AA pairings; and a lint rule rejecting hard-coded color/padding/spacing literals outside the tokens file. _Requirements: 3.1, 3.2, 3.3, 3.4, 3.8, 3.9_
 
 ### 2. Engine Package (Tests First)
 
-- [~] 2.1 Scaffold the `engine` package with the `EngineInput`/`EngineResult`/`Row` types including the new `piPaymentPennies`, `loanTermMonths`, `pmiAvoidedPennies`, `pmiRequestMonth/Year`, and `pmiAutoTerminationMonth/Year` fields; the BigInt round-half-up interest helper; and the schedule/PMI/results module skeletons. _Requirements: 8.1, 8.2, 8.3, 8.7, 8.8, 8.9, 8.13_
-- [~] 2.2 Write the engine unit tests first (P&I derivation, row rounding, final-payment absorption, escrow exclusion, PMI 78%/midpoint cutoffs, no-cutoff case, PMI request date, PMI avoided, lump-sum payoff, zero-extra equivalence, zero-rate schedule, reference-date mapping, both error results), then implement the engine until they pass. _Requirements: 8.1–8.18, 10.2_
-- [~] 2.3 Write the Property 4 property test file (row conservation invariant) with fast-check at 100+ iterations and make it pass. _Property 4; Requirements: 8.1, 8.4, 8.6_
-- [~] 2.4 Write the Property 5 property test file (interest reference-model equivalence including zero-rate). _Property 5; Requirements: 8.3, 8.18_
-- [~] 2.5 Write the Property 6 property test file (terminal closure, zero-balance stop, 1200-row bound). _Property 6; Requirements: 8.5, 8.11_
-- [~] 2.6 Write the Property 7 property test file (PMI cutoff reference model including midpoint, home-value, and no-cutoff cases). _Property 7; Requirements: 8.7, 8.8, 8.9, 8.13_
-- [~] 2.7 Write the Property 8 property test file (generated INSUFFICIENT_PAYMENT and NO_PAYOFF error conditions). _Property 8; Requirements: 8.10, 8.14_
-- [~] 2.8 Write the Property 9 property test file (lump sum at or above balance yields single-payment payoff). _Property 9; Requirements: 8.12, 10.2_
-- [~] 2.9 Write the Property 10 property test file (zero extra principal equals baseline with zero savings and zero PMI avoided). _Property 10; Requirements: 8.15, 9.2_
-- [~] 2.10 Write the Property 11 property test file (acceleration monotonicity in months, interest, and PMI paid). _Property 11; Requirements: 9.2, 9.3, 10.3_
-- [~] 2.11 Write the Property 12 property test file (engine purity and repeated-invocation equality). _Property 12; Requirements: 8.16_
-- [~] 2.12 Write the Property 13 property test file (calendar mapping reference model and payoff date). _Property 13; Requirements: 8.17_
-- [~] 2.13 Checkpoint: run the full engine unit and property suites green with requirement-ID traces in test names before any `ui` work begins. _Requirements: 8.1–8.18_
+- [x] 2.1 Scaffold the `engine` package with the `EngineInput`/`EngineResult`/`Row` types including the new `piPaymentPennies`, `loanTermMonths`, `pmiAvoidedPennies`, `pmiRequestMonth/Year`, and `pmiAutoTerminationMonth/Year` fields; the BigInt round-half-up interest helper; and the schedule/PMI/results module skeletons. _Requirements: 8.1, 8.2, 8.3, 8.7, 8.8, 8.9, 8.13_
+- [x] 2.2 Write the engine unit tests first (P&I derivation, row rounding, final-payment absorption, escrow exclusion, PMI 78%/midpoint cutoffs, no-cutoff case, PMI request date, PMI avoided, lump-sum payoff, zero-extra equivalence, zero-rate schedule, reference-date mapping, both error results), then implement the engine until they pass. _Requirements: 8.1–8.18, 10.2_
+- [x] 2.3 Write the Property 4 property test file (row conservation invariant) with fast-check at 100+ iterations and make it pass. _Property 4; Requirements: 8.1, 8.4, 8.6_
+- [x] 2.4 Write the Property 5 property test file (interest reference-model equivalence including zero-rate). _Property 5; Requirements: 8.3, 8.18_
+- [x] 2.5 Write the Property 6 property test file (terminal closure, zero-balance stop, 1200-row bound). _Property 6; Requirements: 8.5, 8.11_
+- [x] 2.6 Write the Property 7 property test file (PMI cutoff reference model including midpoint, home-value, and no-cutoff cases). _Property 7; Requirements: 8.7, 8.8, 8.9, 8.13_
+- [x] 2.7 Write the Property 8 property test file (generated INSUFFICIENT_PAYMENT and NO_PAYOFF error conditions). _Property 8; Requirements: 8.10, 8.14_
+- [x] 2.8 Write the Property 9 property test file (lump sum at or above balance yields single-payment payoff). _Property 9; Requirements: 8.12, 10.2_
+- [x] 2.9 Write the Property 10 property test file (zero extra principal equals baseline with zero savings and zero PMI avoided). _Property 10; Requirements: 8.15, 9.2_
+- [x] 2.10 Write the Property 11 property test file (acceleration monotonicity in months, interest, and PMI paid). _Property 11; Requirements: 9.2, 9.3, 10.3_
+- [x] 2.11 Write the Property 12 property test file (engine purity and repeated-invocation equality). _Property 12; Requirements: 8.16_
+- [x] 2.12 Write the Property 13 property test file (calendar mapping reference model and payoff date). _Property 13; Requirements: 8.17_
+- [x] 2.13 Checkpoint: run the full engine unit and property suites green with requirement-ID traces in test names before any `ui` work begins. _Requirements: 8.1–8.18_
 
 ### 3. Component Library (Tests and Stories First)
 
-- [~] 3.1 Implement the shared mask helpers with the Property 1 property test file (digit/one-decimal projection and idempotence). _Property 1; Requirements: 5.1, 6.1_
-- [~] 3.2 Implement the money format/parse helpers with the Property 2 property test file (pennies-to-display round trip and `$#,###.##` shape). _Property 2; Requirements: 5.2, 5.5, 8.1_
-- [~] 3.3 Implement the percent scale helpers with the Property 3 property test file (four-decimal round trip including zero). _Property 3; Requirements: 6.2, 6.4, 6.5_
-- [~] 3.4 Build the Money Input component tests first (masking, formatted display, error state with messages below, required marker, pennies callback), then implement it. _Requirements: 5.1–5.5_
-- [~] 3.5 Build the Percent Input component tests first (masking, four-decimal display, zero valid, negative and over-30 error state, scaled callback), then implement it. _Requirements: 6.1–6.5_
-- [~] 3.6 Build the Month/Year Picker component tests first (native month input, typed mm/yyyy acceptance, invalid-entry error state, month/year object callback), then implement it. _Requirements: 7.1–7.4_
-- [~] 3.7 Build the Tabbed Tool Switcher, Error Message List, and Calculate Button component tests first (two-tab rendering, only-active-child display, error list placement, button never disabled), then implement them. _Requirements: 2.3, 2.4, 9.4, 9.5_
-- [~] 3.8 Build the Yeti Mascot (inline SVG, palette variables only, idle animation) and Payoff Chart (Recharts line chart + visually-hidden summary data table, palette variables only) with component tests asserting they render and the data table is present. _Requirements: 3.5, 3.6, 4.2_
-- [~] 3.9 Configure Storybook for the `ui` package on a distinct port and author stories plus `@storybook/test` interaction tests and visual snapshots for every component, covering all states, the accessible data table, and responsive behavior. _Requirements: 4.2, 4.3, 4.4_
-- [~] 3.10 Checkpoint: run the ui unit, property, and Storybook interaction/visual suites green before any app screen consumes the library. _Requirements: 4.1, 4.6_
+- [x] 3.1 Implement the shared mask helpers with the Property 1 property test file (digit/one-decimal projection and idempotence). _Property 1; Requirements: 5.1, 6.1_
+- [x] 3.2 Implement the money format/parse helpers with the Property 2 property test file (pennies-to-display round trip and `$#,###.##` shape). _Property 2; Requirements: 5.2, 5.5, 8.1_
+- [x] 3.3 Implement the percent scale helpers with the Property 3 property test file (four-decimal round trip including zero). _Property 3; Requirements: 6.2, 6.4, 6.5_
+- [x] 3.4 Build the Money Input component tests first (masking, formatted display, error state with messages below, required marker, pennies callback), then implement it. _Requirements: 5.1–5.5_
+- [x] 3.5 Build the Percent Input component tests first (masking, four-decimal display, zero valid, negative and over-30 error state, scaled callback), then implement it. _Requirements: 6.1–6.5_
+- [x] 3.6 Build the Month/Year Picker component tests first (native month input, typed mm/yyyy acceptance, invalid-entry error state, month/year object callback), then implement it. _Requirements: 7.1–7.4_
+- [x] 3.7 Build the Tabbed Tool Switcher, Error Message List, and Calculate Button component tests first (two-tab rendering, only-active-child display, error list placement, button never disabled), then implement them. _Requirements: 2.3, 2.4, 9.4, 9.5_
+- [x] 3.8 Build the Yeti Mascot (inline SVG, palette variables only, idle animation) and Payoff Chart (Recharts line chart + visually-hidden summary data table, palette variables only) with component tests asserting they render and the data table is present. _Requirements: 3.5, 3.6, 4.2_
+- [x] 3.9 Configure Storybook for the `ui` package on a distinct port and author stories plus `@storybook/test` interaction tests and visual snapshots for every component, covering all states, the accessible data table, and responsive behavior. _Requirements: 4.2, 4.3, 4.4_
+- [x] 3.10 Checkpoint: run the ui unit, property, and Storybook interaction/visual suites green before any app screen consumes the library. _Requirements: 4.1, 4.6_
 
 ### 4. App Screens
 
-- [~] 4.1 Build the Shared Inputs Panel with the total-monthly-payment primary field, the escrow and PMI breakdown fields labeled as optional components, the loan balance, rate, loan name, Original Home Value, Loan Term Months, and reference month/year (using MonthYearPicker), all with required-field wiring and shared state outside the tabs. _Requirements: 2.1, 2.2, 2.5, 2.10_
-- [~] 4.2 Build the persistence and PII scrub layer: try/catch-wrapped localStorage reads and writes (silent on failure), payload serializing shared inputs plus both tab amounts, loan-name digit-run rejection, scrubbed-fields-only payload, and the Clear/Reset control. _Requirements: 1.2, 1.3, 1.5, 2.6, 14.1, 14.2, 14.3_
-- [~] 4.3 Build the P&I derivation in the app layer (total payment minus escrow minus PMI before engine call), the tabbed tools with their Money Inputs, the always-enabled Calculate Button, the invalid-input warning, the default reference month/year, empty state before first Calculate, and tab-state preservation. _Requirements: 2.3, 2.4, 2.7, 2.8, 2.9, 8.2, 9.1, 9.4, 9.5, 10.1_
-- [~] 4.4 Build the ResultDisplay with aria-live region announcing new results, rendering Interest Saved, PMI Avoided, fewer payments in months and years, payoff month and year, the PMI Request Date conditional (shown only when PMI is non-zero and balance exceeds 80% of Original Home Value), and the PMI auto-termination date alongside it. _Requirements: 3.10, 9.2, 9.3, 10.3, 11.1, 11.2_
-- [~] 4.5 Wire the Yeti Mascot and Payoff Chart (with its accessible data table) into the results area; add the disclosure footer; validate keyboard operability and focus visibility across inputs, tabs, and Calculate; verify no outbound network requests. _Requirements: 1.1, 1.4, 3.5, 3.6, 3.7, 15.1_
-- [~] 4.6 Apply mobile-first responsive layout using breakpoint tokens: single-column at 360px stacking panel above tools, expanding to side-by-side at `md` breakpoint; verify at 360px and 768px. _Requirements: 3.8, 3.9_
-- [~] 4.7 Add branding: `<title>Meltdown</title>`, favicon links in `<head>` to `favicon-32.png` and `favicon-180.png`, `site.webmanifest`, and all assets in `public/`; produce the yeti favicon artwork consistent with YetiMascot SVG. _Requirements: 12.1, 12.2, 12.3_
-- [~] 4.8 Write the README with the five required sections (what Meltdown is and what problem it solves, libraries integrated and how they serve the product, how to run locally with link to live deployment, product and technical decisions with reasoning, what the author would change or add), plus a Phase 2 section noting biweekly payment support and multi-debt snowball/avalanche planning. _Requirements: 13.1, 13.2_
-- [~] 4.9 Checkpoint: run the full app, component, engine, and Storybook suites green before wiring the repository gates. _Requirements: 4.6, 16.8_
+- [x] 4.1 Build the Shared Inputs Panel with the total-monthly-payment primary field, the escrow and PMI breakdown fields labeled as optional components, the loan balance, rate, loan name, Original Home Value, Loan Term Months, and reference month/year (using MonthYearPicker), all with required-field wiring and shared state outside the tabs. _Requirements: 2.1, 2.2, 2.5, 2.10_
+- [x] 4.2 Build the persistence and PII scrub layer: try/catch-wrapped localStorage reads and writes (silent on failure), payload serializing shared inputs plus both tab amounts, loan-name digit-run rejection, scrubbed-fields-only payload, and the Clear/Reset control. _Requirements: 1.2, 1.3, 1.5, 2.6, 14.1, 14.2, 14.3_
+- [x] 4.3 Build the P&I derivation in the app layer (total payment minus escrow minus PMI before engine call), the tabbed tools with their Money Inputs, the always-enabled Calculate Button, the invalid-input warning, the default reference month/year, empty state before first Calculate, and tab-state preservation. _Requirements: 2.3, 2.4, 2.7, 2.8, 2.9, 8.2, 9.1, 9.4, 9.5, 10.1_
+- [x] 4.4 Build the ResultDisplay with aria-live region announcing new results, rendering Interest Saved, PMI Avoided, fewer payments in months and years, payoff month and year, the PMI Request Date conditional (shown only when PMI is non-zero and balance exceeds 80% of Original Home Value), and the PMI auto-termination date alongside it. _Requirements: 3.10, 9.2, 9.3, 10.3, 11.1, 11.2_
+- [x] 4.5 Wire the Yeti Mascot and Payoff Chart (with its accessible data table) into the results area; add the disclosure footer; validate keyboard operability and focus visibility across inputs, tabs, and Calculate; verify no outbound network requests. _Requirements: 1.1, 1.4, 3.5, 3.6, 3.7, 15.1_
+- [x] 4.6 Apply mobile-first responsive layout using breakpoint tokens: single-column at 360px stacking panel above tools, expanding to side-by-side at `md` breakpoint; verify at 360px and 768px. _Requirements: 3.8, 3.9_
+- [x] 4.7 Add branding: `<title>Meltdown</title>`, favicon links in `<head>` to `favicon-32.png` and `favicon-180.png`, `site.webmanifest`, and all assets in `public/`; produce the yeti favicon artwork consistent with YetiMascot SVG. _Requirements: 12.1, 12.2, 12.3_
+- [x] 4.8 Write the README with the five required sections (what Meltdown is and what problem it solves, libraries integrated and how they serve the product, how to run locally with link to live deployment, product and technical decisions with reasoning, what the author would change or add), plus a Phase 2 section noting biweekly payment support and multi-debt snowball/avalanche planning. _Requirements: 13.1, 13.2_
+- [x] 4.9 Checkpoint: run the full app, component, engine, and Storybook suites green before wiring the repository gates. _Requirements: 4.6, 16.8_
 
 ### 5. Repository Gates
 
-- [~] 5.1 Wire the husky pre-commit gate running the React code review checklist, ESLint/Prettier, the unit suite, and the Playwright E2E suite, blocking commits on failure. _Requirements: 16.4_
-- [~] 5.2 Implement the pre-merge Spec Conformance Check script that cross-references requirement IDs in test names against the spec artifacts and blocks merges to `main` on gaps, with a fixture-repo dry-run test. _Requirements: 16.5, 16.8_
-- [~] 5.3 Author the Playwright E2E suite: shared inputs with labeled fields, P&I derivation visible in results, tab switching with preserved amounts, Calculate on both tools showing Interest Saved / PMI Avoided / fewer payments / payoff date, PMI Request Date conditional display, yeti mascot and chart with data table, aria-live announcement, empty state, reset, localStorage restore, storage-failure graceful degradation, responsive layout at 360px and 768px, favicon/title/manifest, disclaimer, and zero outbound network calls. _Requirements: 1.1, 1.2, 1.4, 1.5, 2.6, 2.7, 2.8, 2.10, 3.5, 3.6, 3.7, 3.8, 3.10, 9.2, 9.3, 9.4, 10.3, 11.1, 12.1, 15.1, 16.8_
+- [-] 5.1 Wire the husky pre-commit gate running the React code review checklist, ESLint/Prettier, the unit suite, and the Playwright E2E suite, blocking commits on failure. _Requirements: 16.4_
+- [ ] 5.2 Implement the pre-merge Spec Conformance Check script that cross-references requirement IDs in test names against the spec artifacts and blocks merges to `main` on gaps, with a fixture-repo dry-run test. _Requirements: 16.5, 16.8_
+- [ ] 5.3 Author the Playwright E2E suite: shared inputs with labeled fields, P&I derivation visible in results, tab switching with preserved amounts, Calculate on both tools showing Interest Saved / PMI Avoided / fewer payments / payoff date, PMI Request Date conditional display, yeti mascot and chart with data table, aria-live announcement, empty state, reset, localStorage restore, storage-failure graceful degradation, responsive layout at 360px and 768px, favicon/title/manifest, disclaimer, and zero outbound network calls. _Requirements: 1.1, 1.2, 1.4, 1.5, 2.6, 2.7, 2.8, 2.10, 3.5, 3.6, 3.7, 3.8, 3.10, 9.2, 9.3, 9.4, 10.3, 11.1, 12.1, 15.1, 16.8_
 
 ## Task Dependency Graph
 
@@ -70,9 +70,42 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
     { "id": 0, "tasks": ["1.1"] },
     { "id": 1, "tasks": ["1.2", "1.3", "1.4", "1.5", "1.6"] },
     { "id": 2, "tasks": ["2.1"] },
-    { "id": 3, "tasks": ["2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13"] },
-    { "id": 4, "tasks": ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10"] },
-    { "id": 5, "tasks": ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"] },
+    {
+      "id": 3,
+      "tasks": [
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8",
+        "2.9",
+        "2.10",
+        "2.11",
+        "2.12",
+        "2.13"
+      ]
+    },
+    {
+      "id": 4,
+      "tasks": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "3.10"
+      ]
+    },
+    {
+      "id": 5,
+      "tasks": ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"]
+    },
     { "id": 6, "tasks": ["5.1", "5.2", "5.3"] }
   ]
 }

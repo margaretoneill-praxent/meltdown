@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { maskDecimalInput } from "./mask";
 import { formatPercent, parsePercent } from "./percent";
+import { ErrorList } from "./ErrorList";
 import "./PercentInput.css";
 
 export interface PercentInputProps {
@@ -26,13 +27,18 @@ function displayFor(value: number | null | undefined): string {
   return value == null ? "" : formatPercent(value);
 }
 
-function validationMessages(text: string, parsed: number | null, max: number): string[] {
+function validationMessages(
+  text: string,
+  parsed: number | null,
+  max: number,
+): string[] {
   if (text === "") return [];
   if (parsed === null) {
     const decimals = text.split(".")[1]?.length ?? 0;
     return [decimals > 4 ? PRECISION_MESSAGE : UNPARSEABLE_MESSAGE];
   }
-  if (parsed > max) return [`Enter a rate between 0% and ${formatPercent(max)}.`];
+  if (parsed > max)
+    return [`Enter a rate between 0% and ${formatPercent(max)}.`];
   return [];
 }
 
@@ -61,7 +67,9 @@ export function PercentInput({
       const next = value ?? null;
       const invalidDraft = next === null && current !== "" && parsed === null;
       const overMaxDraft = next === null && parsed !== null && parsed > max;
-      return parsed === next || invalidDraft || overMaxDraft ? current : displayFor(value);
+      return parsed === next || invalidDraft || overMaxDraft
+        ? current
+        : displayFor(value);
     });
   }, [value, max]);
 
@@ -90,7 +98,9 @@ export function PercentInput({
   }
 
   return (
-    <div className={`meltdown-percent-input${invalid ? " meltdown-percent-input--error" : ""}`}>
+    <div
+      className={`meltdown-percent-input${invalid ? " meltdown-percent-input--error" : ""}`}
+    >
       <label className="meltdown-percent-input__label" htmlFor={inputId}>
         {label}
         {required && (
@@ -114,13 +124,7 @@ export function PercentInput({
         onFocus={handleFocus}
         onBlur={handleBlur}
       />
-      {invalid && (
-        <ul id={errorsId} role="list" className="meltdown-percent-input__errors">
-          {messages.map((message) => (
-            <li key={message}>{message}</li>
-          ))}
-        </ul>
-      )}
+      <ErrorList id={errorsId} messages={messages} />
     </div>
   );
 }

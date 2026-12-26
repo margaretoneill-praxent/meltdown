@@ -24,7 +24,9 @@ export const Required: Story = {
 export const Filled: Story = {
   args: { value: 123450 },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByLabelText(/Loan balance/)).toHaveValue("$1,234.50");
+    await expect(
+      within(canvasElement).getByLabelText(/Loan balance/),
+    ).toHaveValue("$1,234.50");
   },
 };
 
@@ -32,8 +34,13 @@ export const ErrorState: Story = {
   args: { value: 100000, errors: ["Amount cannot be negative."] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByLabelText(/Loan balance/)).toHaveAttribute("aria-invalid", "true");
-    await expect(canvas.getByText("Amount cannot be negative.")).toBeInTheDocument();
+    await expect(canvas.getByLabelText(/Loan balance/)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+    await expect(
+      canvas.getByText("Amount cannot be negative."),
+    ).toBeInTheDocument();
   },
 };
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -6,8 +7,16 @@ import { PercentInput } from "./PercentInput";
 function setup(props: Partial<React.ComponentProps<typeof PercentInput>> = {}) {
   const onChange = vi.fn();
   const user = userEvent.setup();
-  render(<PercentInput label="Annual interest rate" onChange={onChange} {...props} />);
-  const input = screen.getByLabelText(/Annual interest rate/) as HTMLInputElement;
+  render(
+    <PercentInput
+      label="Annual interest rate"
+      onChange={onChange}
+      {...props}
+    />,
+  );
+  const input = screen.getByLabelText(
+    /Annual interest rate/,
+  ) as HTMLInputElement;
   return { onChange, user, input };
 }
 
@@ -69,7 +78,9 @@ describe("PercentInput error state (Req 6.3)", () => {
     const list = screen.getByRole("list");
     expect(list).toHaveTextContent(/30/);
     expect(input.getAttribute("aria-describedby")).toBe(list.id);
-    expect(input.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      input.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it("accepts exactly 30 percent", async () => {
@@ -136,5 +147,56 @@ describe("PercentInput required marker and labeling (Req 6.1, 6.3)", () => {
     const { input } = setup();
     expect(input).not.toHaveAttribute("aria-required");
     expect(screen.queryByText("*")).toBeNull();
+  });
+});
+
+describe("PercentInput controlled reset (Req 2.6, 6.2)", () => {
+  it("clears the displayed text when the parent sets value to null", async () => {
+    function Host() {
+      const [v, setV] = useState<number | null>(null);
+      return (
+        <>
+          <button onClick={() => setV(null)}>reset</button>
+          <PercentInput
+            label="Annual interest rate"
+            value={v}
+            onChange={setV}
+          />
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Host />);
+    const input = screen.getByLabelText(
+      /Annual interest rate/,
+    ) as HTMLInputElement;
+    await user.type(input, "6.5");
+    await user.tab();
+    expect(input.value).toBe("6.5%");
+    await user.click(screen.getByText("reset"));
+    expect(input.value).toBe("");
+  });
+  it("clears when a controlled value changes from a number to null", () => {
+    const { rerender } = render(
+      <PercentInput
+        label="Annual interest rate"
+        value={65000}
+        onChange={() => {}}
+      />,
+    );
+    rerender(
+      <PercentInput
+        label="Annual interest rate"
+        value={null}
+        onChange={() => {}}
+      />,
+    );
+    expect(screen.getByLabelText(/Annual interest rate/)).toHaveValue("");
+  });
+  it("keeps the formatted text after blur when uncontrolled (Req 6.2)", async () => {
+    const { input, user } = setup();
+    await user.type(input, "6.5");
+    await user.tab();
+    expect(input.value).toBe("6.5%");
   });
 });

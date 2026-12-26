@@ -9,7 +9,11 @@ type MY = { month: number; year: number } | null;
 function setup(initial?: MY) {
   const onChange = vi.fn<(v: MY) => void>();
   render(
-    <MonthYearPicker label="Reference month" value={initial} onChange={onChange} />,
+    <MonthYearPicker
+      label="Reference month"
+      value={initial}
+      onChange={onChange}
+    />,
   );
   const native = screen.getByLabelText("Reference month") as HTMLInputElement;
   const typed = screen.getByLabelText(/or type mm\/yyyy/i) as HTMLInputElement;
@@ -25,17 +29,33 @@ describe("parseMonthYear (Req 7.2, 7.3, 7.4)", () => {
   });
 
   it("rejects out-of-range and malformed text", () => {
-    for (const bad of ["", "13/2026", "0/2026", "00/2026", "3/26", "3/1899", "3/2201", "3-2026", "ab/cdef", "3/20266", "003/2026"]) {
+    for (const bad of [
+      "",
+      "13/2026",
+      "0/2026",
+      "00/2026",
+      "3/26",
+      "3/1899",
+      "3/2201",
+      "3-2026",
+      "ab/cdef",
+      "3/20266",
+      "003/2026",
+    ]) {
       expect(parseMonthYear(bad)).toBeNull();
     }
   });
 
   it("round-trips every valid month and year (Req 7.4)", () => {
     fc.assert(
-      fc.property(fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1900, max: 2200 }), (month, year) => {
-        const text = `${String(month).padStart(2, "0")}/${year}`;
-        expect(parseMonthYear(text)).toEqual({ month, year });
-      }),
+      fc.property(
+        fc.integer({ min: 1, max: 12 }),
+        fc.integer({ min: 1900, max: 2200 }),
+        (month, year) => {
+          const text = `${String(month).padStart(2, "0")}/${year}`;
+          expect(parseMonthYear(text)).toEqual({ month, year });
+        },
+      ),
       { numRuns: 100 },
     );
   });
@@ -156,7 +176,39 @@ describe("MonthYearPicker controlled value (Req 7.4)", () => {
     }
     render(<Host />);
     fireEvent.click(screen.getByText("set"));
-    expect((screen.getByLabelText("Reference month") as HTMLInputElement).value).toBe("2030-02");
-    expect((screen.getByLabelText(/or type mm\/yyyy/i) as HTMLInputElement).value).toBe("02/2030");
+    expect(
+      (screen.getByLabelText("Reference month") as HTMLInputElement).value,
+    ).toBe("2030-02");
+    expect(
+      (screen.getByLabelText(/or type mm\/yyyy/i) as HTMLInputElement).value,
+    ).toBe("02/2030");
+  });
+});
+
+describe("MonthYearPicker controlled reset (Req 2.6, 7.4)", () => {
+  function Host() {
+    const [v, setV] = useState<MY>({ month: 2, year: 2030 });
+    return (
+      <>
+        <button onClick={() => setV(null)}>reset</button>
+        <MonthYearPicker label="Reference month" value={v} onChange={setV} />
+      </>
+    );
+  }
+  it("clears both controls when the parent sets value to null", () => {
+    render(<Host />);
+    fireEvent.click(screen.getByText("reset"));
+    expect(
+      (screen.getByLabelText("Reference month") as HTMLInputElement).value,
+    ).toBe("");
+    expect(
+      (screen.getByLabelText(/or type mm\/yyyy/i) as HTMLInputElement).value,
+    ).toBe("");
+  });
+  it("keeps an in-progress typed draft when uncontrolled", async () => {
+    const user = userEvent.setup();
+    const { typed } = setup();
+    await user.type(typed, "02/2030");
+    expect(typed.value).toBe("02/2030");
   });
 });

@@ -12,7 +12,9 @@ type Story = StoryObj<typeof YetiMascot>;
 export const Medium: Story = {
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole("img", { name: "Meltdown the happy yeti" }),
+      within(canvasElement).getByRole("img", {
+        name: "Meltdown the happy yeti",
+      }),
     ).toBeInTheDocument();
   },
 };
@@ -24,6 +26,8 @@ export const Large: Story = { args: { size: "lg" } };
 export const CustomTitle: Story = {
   args: { title: "Friendly yeti" },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("img", { name: "Friendly yeti" })).toBeVisible();
+    await expect(
+      within(canvasElement).getByRole("img", { name: "Friendly yeti" }),
+    ).toBeVisible();
   },
 };

@@ -1,0 +1,85 @@
+.meltdown-shared-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-gap-section);
+  padding: var(--meltdown-padding-panel);
+  border: 2px solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+  background: var(--meltdown-color-page);
+  color: var(--meltdown-color-text);
+}
+
+.meltdown-shared-inputs__heading {
+  margin: 0;
+  color: var(--meltdown-color-heading);
+}
+
+.meltdown-shared-inputs__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-gap-field);
+  margin: 0;
+  padding: var(--meltdown-padding-snowdrift);
+  border: 1px solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+}
+
+.meltdown-shared-inputs__legend {
+  padding-inline: var(--meltdown-padding-flake);
+  color: var(--meltdown-color-heading);
+  font-weight: 700;
+}
+
+.meltdown-shared-inputs__help {
+  margin: 0;
+  color: var(--meltdown-color-text);
+}
+
+.meltdown-shared-inputs__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-spacing-flake);
+}
+
+.meltdown-shared-inputs__label {
+  color: var(--meltdown-color-heading);
+  font-weight: 600;
+}
+
+.meltdown-shared-inputs__control {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--meltdown-padding-icicle) var(--meltdown-padding-snowdrift);
+  border: 2px solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+  background: var(--meltdown-color-page);
+  color: var(--meltdown-color-text);
+  font: inherit;
+}
+
+.meltdown-shared-inputs__control:focus-visible {
+  outline: 2px solid var(--meltdown-color-focus-ring);
+  outline-offset: var(--meltdown-spacing-flake);
+}
+
+.meltdown-shared-inputs__control[aria-invalid="true"] {
+  border-color: var(--meltdown-color-text);
+  border-style: dashed;
+}
+
+.meltdown-shared-inputs__reset {
+  align-self: flex-start;
+  padding: var(--meltdown-padding-icicle) var(--meltdown-padding-snowdrift);
+  border: 2px solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+  background: var(--meltdown-color-page);
+  color: var(--meltdown-color-heading);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meltdown-shared-inputs__reset:focus-visible {
+  outline: 2px solid var(--meltdown-color-focus-ring);
+  outline-offset: var(--meltdown-spacing-flake);
+}

@@ -7,9 +7,16 @@ export interface CalculateButtonProps {
 }
 
 /** Always-enabled action control; it never sets disabled or aria-disabled (Req 9.5). */
-export function CalculateButton({ onClick, children = "Calculate" }: CalculateButtonProps) {
+export function CalculateButton({
+  onClick,
+  children = "Calculate",
+}: CalculateButtonProps) {
   return (
-    <button type="button" className="meltdown-calculate-button" onClick={onClick}>
+    <button
+      type="button"
+      className="meltdown-calculate-button"
+      onClick={onClick}
+    >
       {children}
     </button>
   );

@@ -45,7 +45,12 @@ function parseNative(text: string): MonthYear | null {
   return inRange(month, year) ? { month, year } : null;
 }
 
-export function MonthYearPicker({ label, value, onChange, id }: MonthYearPickerProps) {
+export function MonthYearPicker({
+  label,
+  value,
+  onChange,
+  id,
+}: MonthYearPickerProps) {
   const generatedId = useId();
   const baseId = id ?? generatedId;
   const nativeId = `${baseId}-native`;
@@ -57,6 +62,8 @@ export function MonthYearPicker({ label, value, onChange, id }: MonthYearPickerP
 
   const month = value?.month;
   const year = value?.year;
+  // `null` means the parent controls the field and has cleared it; `undefined` means uncontrolled.
+  const cleared = value === null;
   useEffect(() => {
     if (month !== undefined && year !== undefined) {
       setTyped((current) => {
@@ -66,8 +73,11 @@ export function MonthYearPicker({ label, value, onChange, id }: MonthYearPickerP
           : formatTyped({ month, year });
       });
       setInvalid(false);
+    } else if (cleared) {
+      // Clear a valid entry; keep an invalid draft the user is still correcting.
+      setTyped((current) => (parseMonthYear(current) === null ? current : ""));
     }
-  }, [month, year]);
+  }, [month, year, cleared]);
 
   const parsed = parseMonthYear(typed);
   const nativeValue = parsed ? formatNative(parsed) : "";

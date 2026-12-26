@@ -3,7 +3,11 @@ import { expect, within } from "@storybook/test";
 import { PayoffChart } from "./PayoffChart";
 import type { ChartRow } from "./PayoffChart";
 
-function schedule(startYear: number, months: number, startPennies: number): ChartRow[] {
+function schedule(
+  startYear: number,
+  months: number,
+  startPennies: number,
+): ChartRow[] {
   const step = Math.floor(startPennies / months);
   return Array.from({ length: months }, (_, i) => ({
     monthIndex: i + 1,
@@ -38,7 +42,9 @@ export const BaselineVersusAccelerated: Story = {
     // Five calendar years of data plus the header row.
     await expect(within(table).getAllByRole("row")).toHaveLength(6);
     await expect(
-      within(table).getByText("Remaining balance by year: baseline versus accelerated payoff"),
+      within(table).getByText(
+        "Remaining balance by year: baseline versus accelerated payoff",
+      ),
     ).toBeInTheDocument();
   },
 };

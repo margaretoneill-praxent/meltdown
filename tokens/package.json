@@ -7,10 +7,12 @@
   "main": "./winter.css",
   "exports": {
     ".": "./winter.css",
-    "./winter.css": "./winter.css"
+    "./winter.css": "./winter.css",
+    "./values": "./src/index.ts"
   },
   "files": [
-    "winter.css"
+    "winter.css",
+    "src/index.ts"
   ],
   "scripts": {
     "test:unit": "vitest run"

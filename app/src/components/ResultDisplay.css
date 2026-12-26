@@ -1,0 +1,38 @@
+.meltdown-result-display {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-gap-field);
+}
+.meltdown-results-live {
+  margin: 0;
+  color: var(--meltdown-color-text);
+}
+.meltdown-results-live:empty {
+  display: none;
+}
+.meltdown-results h2 {
+  margin-block: 0 var(--meltdown-gap-field);
+  color: var(--meltdown-color-heading);
+}
+.meltdown-figures {
+  display: grid;
+  gap: var(--meltdown-gap-field);
+  margin: 0;
+}
+.meltdown-figures dt {
+  color: var(--meltdown-color-text);
+}
+.meltdown-figures dd {
+  margin: 0;
+  color: var(--meltdown-color-text);
+  font-weight: 700;
+}
+/* Arctic Teal highlights savings as a chip with Glacier White text, the
+   documented AA pairing in tokens/src/index.ts. */
+.meltdown-figures dd.meltdown-figure-highlight {
+  display: inline-block;
+  padding: var(--meltdown-padding-flake) var(--meltdown-padding-icicle);
+  border-radius: var(--meltdown-radius-igloo);
+  background: var(--meltdown-color-success);
+  color: var(--meltdown-color-success-text);
+}

@@ -15,19 +15,18 @@ export const Empty: Story = {};
 export const Required: Story = {
   args: { required: true },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByLabelText(/Annual interest rate/)).toHaveAttribute(
-      "aria-required",
-      "true",
-    );
+    await expect(
+      within(canvasElement).getByLabelText(/Annual interest rate/),
+    ).toHaveAttribute("aria-required", "true");
   },
 };
 
 export const Filled: Story = {
   args: { value: 51250 },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByLabelText(/Annual interest rate/)).toHaveValue(
-      "5.125%",
-    );
+    await expect(
+      within(canvasElement).getByLabelText(/Annual interest rate/),
+    ).toHaveValue("5.125%");
   },
 };
 

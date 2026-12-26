@@ -53,8 +53,7 @@ exports[`Components/PercentInput OverMaximumError play-test 1`] = `
          aria-describedby="_r_4_-errors"
   >
   <ul id="_r_4_-errors"
-      role="list"
-      class="meltdown-percent-input__errors"
+      class="meltdown-error-list"
   >
     <li>
       Enter a rate between 0% and 30%.

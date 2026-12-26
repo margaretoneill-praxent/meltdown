@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -7,7 +8,11 @@ function setup(props: Partial<React.ComponentProps<typeof MoneyInput>> = {}) {
   const onChange = vi.fn();
   render(<MoneyInput label="Loan balance" onChange={onChange} {...props} />);
   const input = screen.getByLabelText(/Loan balance/);
-  return { onChange, input: input as HTMLInputElement, user: userEvent.setup() };
+  return {
+    onChange,
+    input: input as HTMLInputElement,
+    user: userEvent.setup(),
+  };
 }
 
 describe("MoneyInput masking (Req 5.1)", () => {
@@ -50,7 +55,9 @@ describe("MoneyInput error state (Req 5.3)", () => {
     expect(list).toHaveTextContent("Too small");
     expect(list).toHaveTextContent("Too odd");
     expect(input.getAttribute("aria-describedby")).toBe(list.id);
-    expect(input.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      input.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it("shows a message for unparseable text", async () => {
@@ -102,5 +109,45 @@ describe("MoneyInput pennies callback (Req 5.5)", () => {
     await user.type(input, "7");
     await user.clear(input);
     expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+});
+
+describe("MoneyInput uncontrolled blur keeps formatted text (Req 5.2)", () => {
+  it("keeps the formatted value after blur when no value prop is passed", async () => {
+    const { input, user } = setup();
+    await user.type(input, "1234.5");
+    await user.tab();
+    expect(input.value).toBe("$1,234.50");
+  });
+});
+
+describe("MoneyInput controlled reset (Req 2.6, 5.2)", () => {
+  function Host() {
+    const [v, setV] = useState<number | null>(null);
+    return (
+      <>
+        <button onClick={() => setV(null)}>reset</button>
+        <MoneyInput label="Loan balance" value={v} onChange={setV} />
+      </>
+    );
+  }
+  it("clears the displayed text when the parent sets value to null", async () => {
+    const user = userEvent.setup();
+    render(<Host />);
+    const input = screen.getByLabelText(/Loan balance/) as HTMLInputElement;
+    await user.type(input, "1234.5");
+    await user.tab();
+    expect(input.value).toBe("$1,234.50");
+    await user.click(screen.getByText("reset"));
+    expect(input.value).toBe("");
+  });
+  it("clears when a controlled value changes from a number to null", () => {
+    const { rerender } = render(
+      <MoneyInput label="Loan balance" value={123456} onChange={() => {}} />,
+    );
+    rerender(
+      <MoneyInput label="Loan balance" value={null} onChange={() => {}} />,
+    );
+    expect(screen.getByLabelText(/Loan balance/)).toHaveValue("");
   });
 });

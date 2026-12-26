@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { maskDecimalInput } from "./mask";
 import { formatMoney, parseMoney } from "./money";
+import { ErrorList } from "./ErrorList";
 import "./MoneyInput.css";
 
 export interface MoneyInputProps {
@@ -15,7 +16,8 @@ export interface MoneyInputProps {
   id?: string;
 }
 
-const UNPARSEABLE_MESSAGE = "Enter a valid dollar amount with at most two decimal places.";
+const UNPARSEABLE_MESSAGE =
+  "Enter a valid dollar amount with at most two decimal places.";
 
 function displayFor(value: number | null | undefined): string {
   return value == null ? "" : formatMoney(value);
@@ -42,7 +44,9 @@ export function MoneyInput({
   useEffect(() => {
     if (previousValue.current === value) return;
     previousValue.current = value;
-    setText((current) => (parseMoney(current) === (value ?? null) ? current : displayFor(value)));
+    setText((current) =>
+      parseMoney(current) === (value ?? null) ? current : displayFor(value),
+    );
   }, [value]);
 
   const parsed = parseMoney(text);
@@ -59,7 +63,9 @@ export function MoneyInput({
   function handleFocus() {
     setFocused(true);
     // Drop the dollar sign and commas for editing.
-    setText((current) => (parseMoney(current) === null ? current : current.replace(/[$,]/g, "")));
+    setText((current) =>
+      parseMoney(current) === null ? current : current.replace(/[$,]/g, ""),
+    );
   }
 
   function handleBlur() {
@@ -71,7 +77,9 @@ export function MoneyInput({
   }
 
   return (
-    <div className={`meltdown-money-input${invalid ? " meltdown-money-input--error" : ""}`}>
+    <div
+      className={`meltdown-money-input${invalid ? " meltdown-money-input--error" : ""}`}
+    >
       <label className="meltdown-money-input__label" htmlFor={inputId}>
         {label}
         {required && (
@@ -95,13 +103,7 @@ export function MoneyInput({
         onFocus={handleFocus}
         onBlur={handleBlur}
       />
-      {invalid && (
-        <ul id={errorsId} role="list" className="meltdown-money-input__errors">
-          {messages.map((message) => (
-            <li key={message}>{message}</li>
-          ))}
-        </ul>
-      )}
+      <ErrorList id={errorsId} messages={messages} />
     </div>
   );
 }

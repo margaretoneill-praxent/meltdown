@@ -12,7 +12,9 @@ type Story = StoryObj<typeof CalculateButton>;
 
 export const Default: Story = {
   play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole("button", { name: "Calculate" });
+    const button = within(canvasElement).getByRole("button", {
+      name: "Calculate",
+    });
     await expect(button).toBeEnabled();
     await expect(button).not.toHaveAttribute("aria-disabled");
     await userEvent.click(button);
