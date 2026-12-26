@@ -1,131 +1,22 @@
 .meltdown-yeti {
-  --meltdown-yeti-outline-width: 2.25;
   display: inline-block;
+  max-width: 100%;
   height: auto;
-  overflow: visible;
-}
-.meltdown-yeti--sm {
-  --meltdown-yeti-outline-width: 1.75;
-  width: var(--meltdown-spacing-floe);
-}
-.meltdown-yeti--md {
-  --meltdown-yeti-outline-width: 2.25;
-  width: var(--meltdown-spacing-tundra);
-}
-.meltdown-yeti--lg {
-  --meltdown-yeti-outline-width: 3;
-  width: calc(var(--meltdown-spacing-tundra) * 2);
-}
-
-/* Every outlined shape shares one Midnight Slate stroke that does not scale with the SVG. */
-.meltdown-yeti__foot,
-.meltdown-yeti__arm-fur,
-.meltdown-yeti__hand,
-.meltdown-yeti__body,
-.meltdown-yeti__head,
-.meltdown-yeti__face,
-.meltdown-yeti__mouth,
-.meltdown-yeti__fang,
-.meltdown-yeti__eye,
-.meltdown-yeti__fringe-line,
-.meltdown-yeti__hand-line {
-  stroke: var(--meltdown-midnight-slate);
-  stroke-width: var(--meltdown-yeti-outline-width);
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.meltdown-yeti__body,
-.meltdown-yeti__head,
-.meltdown-yeti__arm-fur,
-.meltdown-yeti__fringe {
-  fill: var(--meltdown-glacier-white);
-}
-.meltdown-yeti__face,
-.meltdown-yeti__hand,
-.meltdown-yeti__foot {
-  fill: var(--meltdown-frost-blue);
-}
-.meltdown-yeti__face {
-  stroke: none;
-}
-.meltdown-yeti__fringe {
-  stroke: none;
-}
-.meltdown-yeti__fringe-line {
-  fill: none;
-}
-.meltdown-yeti__fur-strokes,
-.meltdown-yeti__fur-stroke {
-  fill: none;
-  stroke: var(--meltdown-frost-blue);
-  stroke-width: var(--meltdown-yeti-outline-width);
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.8;
-}
-.meltdown-yeti__hand-line {
-  fill: none;
-  stroke-width: calc(var(--meltdown-yeti-outline-width) * 0.6);
-}
-.meltdown-yeti__blush {
-  fill: none;
-  stroke: var(--meltdown-mascot-accent);
-  stroke-width: calc(var(--meltdown-yeti-outline-width) * 0.7);
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.meltdown-yeti__eye {
-  fill: none;
-  stroke-width: calc(var(--meltdown-yeti-outline-width) * 1.2);
-}
-.meltdown-yeti__mouth {
-  fill: var(--meltdown-midnight-slate);
-}
-.meltdown-yeti__fang {
-  fill: var(--meltdown-white);
-  stroke-width: calc(var(--meltdown-yeti-outline-width) * 0.5);
-}
-.meltdown-yeti__tongue {
-  fill: var(--meltdown-mascot-accent);
-  stroke: none;
-}
-
-.meltdown-yeti__bob {
   animation: meltdown-yeti-bob 4s ease-in-out infinite;
 }
-.meltdown-yeti__arm {
-  transform-box: view-box;
-  animation: meltdown-yeti-wave 2.4s ease-in-out infinite;
-}
-.meltdown-yeti__arm--left {
-  transform-origin: 52px 100px;
-}
-.meltdown-yeti__arm--right {
-  transform-origin: 148px 100px;
-  animation-direction: reverse;
-}
+
 @keyframes meltdown-yeti-bob {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-1.5%);
+    transform: translateY(-3px);
   }
 }
-@keyframes meltdown-yeti-wave {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .meltdown-yeti__bob,
-  .meltdown-yeti__arm {
+  .meltdown-yeti {
     animation: none;
   }
 }

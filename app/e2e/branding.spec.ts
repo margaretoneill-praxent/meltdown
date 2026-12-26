@@ -22,7 +22,7 @@ test("favicon and touch icon links resolve with status 200 (Req 12.2)", async ({
         href: (n as HTMLLinkElement).href,
       })),
     );
-  expect(links.length).toBeGreaterThanOrEqual(3);
+  expect(links).toHaveLength(2);
   expect(links.some((l) => l.sizes === "32x32")).toBe(true);
   expect(links.some((l) => l.sizes === "180x180")).toBe(true);
   for (const link of links) {

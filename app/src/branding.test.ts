@@ -20,12 +20,13 @@ describe("branding", () => {
   });
 
   it("links yeti favicons for tabs and home screen (Req 12.2)", () => {
-    expect(html).toMatch(/rel="icon"[^>]*href="\/favicon\.svg"/);
+    expect(html).not.toMatch(/image\/svg\+xml/);
+    expect(html).not.toMatch(/favicon\.svg/);
     expect(html).toMatch(/rel="icon"[^>]*href="\/favicon-32\.png"/);
     expect(html).toMatch(
       /rel="apple-touch-icon"[^>]*href="\/favicon-180\.png"/,
     );
-    for (const file of ["favicon.svg", "favicon-32.png", "favicon-180.png"]) {
+    for (const file of ["favicon-32.png", "favicon-180.png"]) {
       expect(() =>
         readFileSync(resolve(appRoot, "public", file)),
       ).not.toThrow();

@@ -1,0 +1,14 @@
+{
+  "sm": {
+    "width": 48,
+    "height": 50
+  },
+  "md": {
+    "width": 120,
+    "height": 124
+  },
+  "lg": {
+    "width": 240,
+    "height": 248
+  }
+}

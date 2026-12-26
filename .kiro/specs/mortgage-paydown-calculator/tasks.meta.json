@@ -867,6 +867,11 @@
         "executionId": "e8d0f89c-a6a4-45b5-bedf-2dc4c6a4815a",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798327755812
+      },
+      {
+        "executionId": "e8d0f89c-a6a4-45b5-bedf-2dc4c6a4815a",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798328379608
       }
     ],
     "6.14 Product-owner review checkpoint: yeti mascot and favicons approved in Storybook and the browser tab. _Requirements: 3.5, 12.2_": [
@@ -950,6 +955,18 @@
         "executionId": "a6beae4f-64f9-4e31-98e3-86acd09ce3e4",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798327648360
+      }
+    ],
+    "6.13 Switch YetiMascot to the product owner's Yeti Reference Artwork (the hand-drawn SVG was rejected): generate optimized transparent WebP and PNG copies at 1x and 2x for each size with a rerunnable script, render them with `<picture>`/`srcset`, fixed dimensions, and alt text, keep the reduced-motion idle bob, update tests and stories, regenerate the favicons and manifest icons from the artwork cropped to the face and raised hands, and verify with screenshots taken from the real Storybook page. _Requirements: 3.5, 12.2, 12.3_": [
+      {
+        "executionId": "8c735a24-6cb5-43b2-9677-18c0bb7726dc",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798328553876
+      },
+      {
+        "executionId": "8c735a24-6cb5-43b2-9677-18c0bb7726dc",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798328581731
       }
     ]
   }

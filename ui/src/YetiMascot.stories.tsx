@@ -32,6 +32,24 @@ export const CustomTitle: Story = {
     ).toBeVisible();
   },
 };
+export const OnGlacierWhite: Story = {
+  render: () => (
+    <div
+      style={{
+        display: "flex",
+        gap: 32,
+        alignItems: "flex-end",
+        padding: 24,
+        background: "var(--meltdown-glacier-white)",
+      }}
+    >
+      <YetiMascot size="sm" />
+      <YetiMascot size="md" />
+      <YetiMascot size="lg" />
+    </div>
+  ),
+};
+
 export const SideBySideWithReference: Story = {
   render: () => (
     <div style={{ display: "flex", gap: 32, alignItems: "flex-start" }}>

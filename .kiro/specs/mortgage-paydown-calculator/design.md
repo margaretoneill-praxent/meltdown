@@ -23,7 +23,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is out
 - **One Month/Year field with a custom popover.** The native `<input type="month">` cannot display `MM/YYYY`, so the Month/Year Picker is a single masked text field plus a calendar button that opens a small month grid with previous and next year controls. It is built from plain React and ARIA (dialog with a grid of month buttons), with no new package (Requirements 7.1–7.6).
 - **Generic Button.** `CalculateButton` becomes a general `Button` with one visual style, a required `label` prop with no default, a solid border, and no disabled state; the app passes the label "Calculate" (Requirements 4.2, 9.5).
 - **Errors and focus.** Error messages render as unbulleted lines in the Error Color with an icon, separated from the input by a spacing token, and the input border turns the Error Color. Every control has one solid focus ring with an offset. All borders, outlines, and gridlines are solid (Requirements 3.12–3.14).
-- **Yeti from the reference artwork.** The Yeti Mascot is redrawn as an SVG from `ui/src/assets/yeti-reference.png`, which is kept out of `app/public/` so it never ships with the app. The favicons are regenerated from the new SVG (Requirements 3.5, 12.2).
+- **Yeti uses the reference artwork directly.** A hand-drawn SVG was tried and rejected by the product owner, so the Yeti Mascot renders the product owner's own artwork. A script generates optimized, transparent copies of `ui/src/assets/yeti-reference.png` at the sizes the component uses (1x and 2x for sm, md, and lg, as WebP with a PNG fallback), which Vite bundles and hashes; the 1.3 MB original is never shipped. The favicons are generated from the same artwork, cropped to the face and raised hands (Requirements 3.5, 12.2).
 - **Steering files as the process home.** Spec-first change flow, tests-first authorship, commit message conventions, the React code review checklist applied by the pre-commit gate, the approved package list, canonical scripts, and the Repository Safeguards policy live in `.kiro/steering/*.md` and are in context for every coding turn (Requirements 16.3, 16.4).
 
 ## Architecture
@@ -157,7 +157,7 @@ Row invariants: `interestPennies + principalPennies ≤ piPaymentPennies + extra
 - `TabbedToolSwitcher({ tabs: { id: string; label: string }[]; activeId: string; onSelect(id: string): void })` — renders only the active tab's children (Requirements 2.3, 2.4).
 - `ErrorList({ messages: string[]; id?: string })` — unbulleted lines in the Error Color, each with an error icon, spaced from the control above by a spacing token (Requirement 3.13).
 - `Button({ label: string; onClick(): void })` — native button with one visual style (no variants), a solid border, and a single offset focus ring, never disabled. `label` is required and has no default; TypeScript rejects a Button without it, and an empty or whitespace-only label is a development error caught by a test. The app's Calculate Button is `<Button label="Calculate" onClick={...} />` (Requirements 4.2, 9.5, 3.14).
-- `YetiMascot({ size?: 'sm' | 'md' | 'lg'; title?: string })` — inline SVG redrawn from the Yeti Reference Artwork, palette variables only (including the mascot accent color for tongue and cheeks), gentle idle animation disabled under reduced motion (Requirement 3.5).
+- `YetiMascot({ size?: 'sm' | 'md' | 'lg'; title?: string })` — a `<picture>` with WebP and PNG sources generated from the Yeti Reference Artwork, using `srcset` for 1x/2x, fixed width and height per size (no layout shift), `alt` from `title` (default "Meltdown the happy yeti"), and a gentle CSS idle bob disabled under reduced motion (Requirement 3.5).
 - `PayoffChart({ baseline: Row[]; accelerated: Row[]; caption?: string })` — Recharts line chart with monthly points, straight (`linear`) segments, the accelerated line ending at payoff with a marker, compact currency ticks (`$240K`), non-overlapping axis titles, solid gridlines, and Brand Font text; plus a visually hidden yearly summary `<table>` for screen readers (Requirements 3.6, 3.15).
 
 App-only components: `SharedInputsPanel`, `ExtraPrincipalTool`, `LumpSumTool`, `ResultDisplay` (with aria-live and PMI Request Date conditional), `DisclaimerFooter`, and the persistence/PII-scrub layer.
@@ -182,7 +182,7 @@ A single persistence module wraps all localStorage calls in try/catch (Requireme
 
 ### Branding assets
 
-`public/` ships `favicon-32.png` and `favicon-180.png` (yeti face, palette colors), `site.webmanifest` referencing both for browser tabs and mobile home screens, and `yeti-og.svg` for sharing previews. The `<head>` links all three. The redrawn `YetiMascot` SVG is the source for the favicon artwork; `scripts/generate-favicons.mjs` regenerates the PNGs from it (Requirements 3.5, 12.1–12.3).
+`public/` ships `favicon-32.png` and `favicon-180.png`, `icon-192.png` and `icon-512.png`, and `site.webmanifest` referencing the 192 and 512 icons for mobile home screens. The `<head>` links `favicon-32.png` as the icon, `favicon-180.png` as the apple-touch-icon, and the manifest; there is no SVG favicon. All four PNGs are generated from the product owner's reference artwork (`ui/src/assets/yeti-reference.png`, cropped to the face and raised hands) by `scripts/generate-favicons.mjs` (Requirements 3.5, 12.1–12.3).
 
 ## Data Models
 

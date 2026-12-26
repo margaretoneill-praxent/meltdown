@@ -25,7 +25,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 - **Calculate Button**: The always-enabled Button, labeled "Calculate", that triggers result computation for the active tool.
 - **Brand Fonts**: The two self-hosted typefaces of the design system: Fredoka for the app title and headings, and Inter for body text, labels, inputs, and all numeric figures.
 - **Error Color**: The semantic palette color used for error message text, error icons, and the border of an input in an error state.
-- **Yeti Reference Artwork**: The product owner's yeti illustration stored at `ui/src/assets/yeti-reference.png`, which the Yeti Mascot SVG is drawn from.
+- **Yeti Reference Artwork**: The product owner's yeti illustration stored at `ui/src/assets/yeti-reference.png`, which the Yeti Mascot displays (as optimized copies) and the favicons are generated from.
 - **Total Monthly Payment**: The full amount the user pays each month, covering principal, interest, escrow, and PMI.
 - **P&I Payment**: The principal-and-interest portion of the Total Monthly Payment, derived by the app as Total Monthly Payment minus Escrow minus PMI.
 - **Escrow**: The optional portion of the Total Monthly Payment held for property taxes and homeowner's insurance; does not reduce the loan balance.
@@ -100,7 +100,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 3.4 THE Meltdown App and Component Library SHALL contain no hard-coded color, padding, spacing, or breakpoint literals outside the CSS variables library.
 
-3.5 THE Meltdown App SHALL display a happy yeti mascot drawn as a scalable SVG from the Yeti Reference Artwork (white shaggy fur; gray-blue face, hands, and feet; closed happy eyes; an open smile with two small fangs and a pink tongue), styled with palette variables.
+3.5 THE Meltdown App SHALL display the happy yeti mascot using the Yeti Reference Artwork itself, as optimized raster images sized for each display size, with descriptive alternative text.
 
 3.6 THE Meltdown App SHALL display a line chart comparing the baseline and accelerated balance trajectories over time, accompanied by a summary data table containing the same data for screen-reader accessibility.
 

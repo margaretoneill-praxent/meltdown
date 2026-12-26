@@ -43,6 +43,6 @@ body {
 .meltdown-money-input__field {
   min-height: var(--meltdown-spacing-floe);
 }
-.meltdown-visuals > .meltdown-yeti {
+.meltdown-visuals > picture {
   align-self: center;
 }
