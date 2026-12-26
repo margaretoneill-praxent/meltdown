@@ -229,6 +229,24 @@ exports[`Components/PercentInput Required play-test 1`] = `
 </div>
 `;
 
+exports[`Components/PercentInput TypingFormatsLive play-test 1`] = `
+<div class="meltdown-percent-input">
+  <label class="meltdown-percent-input__label"
+         for="_r_7_"
+  >
+    Annual interest rate
+  </label>
+  <input id="_r_7_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value="6.125%"
+  >
+</div>
+`;
+
 exports[`Components/PercentInput ZeroRate play-test 1`] = `
 <div class="meltdown-percent-input">
   <label class="meltdown-percent-input__label"

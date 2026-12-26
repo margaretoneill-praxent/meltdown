@@ -906,6 +906,18 @@
         "executionId": "bc9f9ac1-8e9c-4509-a1a0-f275f65708b4",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798326632661
+      },
+      {
+        "executionId": "bc9f9ac1-8e9c-4509-a1a0-f275f65708b4",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798326907520
+      }
+    ],
+    "6.9 Rework PercentInput to format as you type with a trailing `%` (at most four decimals, caret before the `%`), trimming trailing zeros on blur, with the Property 15 property test file, updated component tests and stories, and a Playwright E2E spec that types key by key into the app's Annual interest rate field (for example `6` → `6%`, `6.125` → `6.125%`, a fifth decimal ignored, letters ignored, cursor stays before the `%`, blur on `6.1000` → `6.1%`, `31` shows the over-30 error) all written first. _Property 15; Requirements: 6.1, 6.2, 6.3, 6.4, 16.8_": [
+      {
+        "executionId": "bc9f9ac1-8e9c-4509-a1a0-f275f65708b4",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798326927300
       }
     ]
   }

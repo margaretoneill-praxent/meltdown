@@ -98,3 +98,23 @@ export function formatMoneyLive(
   const text = `$${groupThousands(integer)}${rest}`;
   return { text, caret: restoreCaret(text, count) };
 }
+
+/**
+ * Formats raw typed or pasted percent text as `#.####%` while typing: digits
+ * and one decimal point, at most four decimals, with the `%` always shown.
+ * Typed `%` characters are ignored. The caret is mapped by significant
+ * character count and never placed after the `%`. (Req 6.1, 6.4)
+ */
+export function formatPercentLive(
+  raw: string,
+  caret: number = raw.length,
+): LiveFormatResult {
+  const kept = maskDecimalKept(raw, 4);
+  if (kept.length === 0) return { text: "", caret: 0 };
+  const count = kept.filter((k) => k.index < caret).length;
+  const chars = kept.map((k) => k.ch).join("");
+  return {
+    text: `${chars}%`,
+    caret: Math.min(restoreCaret(chars, count), chars.length),
+  };
+}

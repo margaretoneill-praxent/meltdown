@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   countSignificantBefore,
   formatMoneyLive,
+  formatPercentLive,
   restoreCaret,
 } from "./liveFormat";
 
@@ -128,5 +129,91 @@ describe("restoreCaret is generic over the formatted text (Req 5.1)", () => {
 
   it("stays before a trailing percent sign", () => {
     expect(restoreCaret("6.5%", 3)).toBe(3);
+  });
+});
+
+/** Formats percent text typed at the end, as a user typing key by key would. */
+function typePercent(raw: string) {
+  return formatPercentLive(raw, raw.length);
+}
+
+describe("formatPercentLive formats on every keystroke (Req 6.1, 6.4)", () => {
+  it.each([
+    ["6", "6%"],
+    ["6.", "6.%"],
+    ["6.1", "6.1%"],
+    ["6.12", "6.12%"],
+    ["6.125", "6.125%"],
+    ["6.1250", "6.1250%"],
+    ["0", "0%"],
+    [".", ".%"],
+  ])("typing %s shows %s", (raw, text) => {
+    const result = typePercent(raw);
+    expect(result.text).toBe(text);
+    expect(result.caret).toBe(text.length - 1);
+  });
+
+  it("returns empty text and no lone percent sign for empty input", () => {
+    expect(formatPercentLive("", 0)).toEqual({ text: "", caret: 0 });
+    expect(formatPercentLive("%", 1)).toEqual({ text: "", caret: 0 });
+  });
+
+  it("drops leading zeros followed by another integer digit", () => {
+    expect(typePercent("007").text).toBe("7%");
+    expect(typePercent("0.5").text).toBe("0.5%");
+  });
+});
+
+describe("formatPercentLive ignores invalid characters (Req 6.1)", () => {
+  it("ignores a fifth decimal digit", () => {
+    expect(typePercent("6.12345").text).toBe("6.1234%");
+  });
+
+  it("ignores letters and a minus sign", () => {
+    expect(typePercent("-6a.1b").text).toBe("6.1%");
+  });
+
+  it("ignores a second decimal point", () => {
+    expect(typePercent("6.1.2").text).toBe("6.12%");
+  });
+
+  it("ignores typed percent signs", () => {
+    expect(typePercent("6%%").text).toBe("6%");
+    expect(typePercent("6%5").text).toBe("65%");
+  });
+});
+
+describe("formatPercentLive handles pasted text (Req 6.1, 6.4)", () => {
+  it("formats a pasted value with a percent sign", () => {
+    expect(typePercent("6.125%").text).toBe("6.125%");
+  });
+
+  it("formats a pasted value without a percent sign", () => {
+    expect(typePercent("6.125").text).toBe("6.125%");
+  });
+});
+
+describe("formatPercentLive caret preservation (Req 6.1)", () => {
+  it("keeps the caret just before the percent sign when typing at the end", () => {
+    expect(formatPercentLive("6.1%2", 5)).toEqual({ text: "6.12%", caret: 4 });
+  });
+
+  it("moves a caret that landed after the percent sign to just before it", () => {
+    expect(formatPercentLive("6.5%", 4)).toEqual({ text: "6.5%", caret: 3 });
+  });
+
+  it("keeps the caret right after a digit inserted mid-string", () => {
+    expect(formatPercentLive("69.5%", 2)).toEqual({ text: "69.5%", caret: 2 });
+  });
+
+  it("keeps the caret after the inserted digit when the last decimal is dropped", () => {
+    expect(formatPercentLive("6.12345%", 4)).toEqual({
+      text: "6.1234%",
+      caret: 4,
+    });
+  });
+
+  it("places the caret at the start when it was before every digit", () => {
+    expect(formatPercentLive("6.5%", 0)).toEqual({ text: "6.5%", caret: 0 });
   });
 });

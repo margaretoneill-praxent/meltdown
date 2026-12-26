@@ -73,3 +73,28 @@ export const Focused: Story = {
     ).toHaveFocus();
   },
 };
+
+export const TypingFormatsLive: Story = {
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText(
+      /Annual interest rate/,
+    ) as HTMLInputElement;
+    await userEvent.click(input);
+    const steps: Array<[string, string]> = [
+      ["6", "6%"],
+      [".", "6.%"],
+      ["1", "6.1%"],
+      ["2", "6.12%"],
+      ["5", "6.125%"],
+      ["0", "6.1250%"],
+      ["9", "6.1250%"],
+    ];
+    for (const [key, expected] of steps) {
+      await userEvent.keyboard(key);
+      await expect(input).toHaveValue(expected);
+    }
+    await expect(input.selectionStart).toBe(6);
+    await userEvent.tab();
+    await expect(input).toHaveValue("6.125%");
+  },
+};
