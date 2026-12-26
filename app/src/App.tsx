@@ -43,7 +43,12 @@ interface Calculation {
 
 export function App() {
   // Load persisted inputs once, as the initial state (Req 1.2).
-  const [seed] = useState(() => ({ ...initialState, ...loadInputs() }));
+  // With nothing saved the seed is `initialState` itself, so the pristine-state
+  // check below skips the write and storage stays empty (Req 2.6).
+  const [seed] = useState(() => {
+    const saved = loadInputs();
+    return saved ? { ...initialState, ...saved } : initialState;
+  });
   const { inputs, setField, reset } = useMortgageInputs(seed);
 
   // Persist every change to localStorage only (Req 1.3). The pristine initial

@@ -32,6 +32,10 @@ describe("App persistence wiring (Req 1.2, 1.3)", () => {
     expect(screen.getByLabelText(/Annual interest rate/)).toHaveValue("5.125%");
   });
 
+  it("writes nothing on a fresh load with no saved inputs (Req 2.6)", () => {
+    render(<App />);
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
   it("restores tab amounts held in storage (Req 1.2)", () => {
     window.localStorage.setItem(
       STORAGE_KEY,
