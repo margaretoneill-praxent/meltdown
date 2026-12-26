@@ -1,0 +1,147 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Foundations/Breakpoints Responsive play-test 1`] = `
+<div class="foundations">
+  <p class="foundations__intro">
+    The layout is mobile-first CSS with no JavaScript breakpoint detection. It is a single column from 360px up and widens at the md breakpoint.
+  </p>
+  <section class="foundations__section"
+           aria-labelledby="tokens"
+  >
+    <h2 id="tokens">
+      Breakpoint tokens
+    </h2>
+    <table class="foundations__table">
+      <thead>
+        <tr>
+          <th scope="col">
+            Token
+          </th>
+          <th scope="col">
+            Custom property
+          </th>
+          <th scope="col">
+            Min width
+          </th>
+          <th scope="col">
+            What changes
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-testid="breakpoint-sm">
+          <th scope="row">
+            sm
+          </th>
+          <td>
+            <code>
+              --meltdown-breakpoint-sm
+            </code>
+          </td>
+          <td class="meltdown-figures">
+            480px
+          </td>
+          <td>
+            No layout change yet. Reserved for phone-landscape refinements.
+          </td>
+        </tr>
+        <tr data-testid="breakpoint-md">
+          <th scope="row">
+            md
+          </th>
+          <td>
+            <code>
+              --meltdown-breakpoint-md
+            </code>
+          </td>
+          <td class="meltdown-figures">
+            768px
+          </td>
+          <td>
+            Inputs and tools split into two columns, with the Shared Inputs Panel beside the tools and results.
+          </td>
+        </tr>
+        <tr data-testid="breakpoint-lg">
+          <th scope="row">
+            lg
+          </th>
+          <td>
+            <code>
+              --meltdown-breakpoint-lg
+            </code>
+          </td>
+          <td class="meltdown-figures">
+            1024px
+          </td>
+          <td>
+            No layout change yet. Content stays capped at the maximum layout width.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="ruler"
+  >
+    <h2 id="ruler">
+      Widths to scale
+    </h2>
+    <div class="bp-ruler">
+      <div class="bp-ruler__bar"
+           style="width: 46.875%;"
+      >
+        sm 480px
+      </div>
+      <div class="bp-ruler__bar"
+           style="width: 75%;"
+      >
+        md 768px
+      </div>
+      <div class="bp-ruler__bar"
+           style="width: 100%;"
+      >
+        lg 1024px
+      </div>
+    </div>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="layouts"
+  >
+    <h2 id="layouts">
+      Layout below and above md
+    </h2>
+    <div class="bp-diagrams">
+      <div>
+        <h3>
+          Below 768px
+        </h3>
+        <div class="bp-diagram"
+             data-testid="layout-stacked"
+        >
+          <div class="bp-diagram__block">
+            Shared Inputs Panel
+          </div>
+          <div class="bp-diagram__block">
+            Tools and results
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>
+          768px and up
+        </h3>
+        <div class="bp-diagram bp-diagram--split"
+             data-testid="layout-split"
+        >
+          <div class="bp-diagram__block">
+            Shared Inputs Panel
+          </div>
+          <div class="bp-diagram__block">
+            Tools and results
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+`;

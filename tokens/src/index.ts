@@ -20,7 +20,7 @@ export const palette = {
 } as const;
 
 export type PaletteColor = keyof typeof palette;
-export type HexColor = (typeof palette)[PaletteColor];
+export type HexColor = (typeof palette)[PaletteColor] | "#B42318" | "#FFFFFF";
 
 /** Custom-property names carrying each palette color in winter.css. */
 export const paletteCustomProperties = {
@@ -30,6 +30,114 @@ export const paletteCustomProperties = {
   midnightSlate: "--meltdown-midnight-slate",
   arcticTeal: "--meltdown-arctic-teal",
 } as const;
+
+/**
+ * Semantic colors beyond the five core colors (Requirement 3.1).
+ *
+ * - error: the Error Color for error text, icons, and error input borders.
+ * - mascotAccent: pink for the yeti's tongue and cheeks. DECORATIVE ONLY: it
+ *   appears inside the mascot SVG and is never a text color (1.9:1 on white).
+ * - white: pure white, the field background.
+ */
+export const semanticColors = {
+  error: "#B42318",
+  mascotAccent: "#F4A6B8",
+  white: "#FFFFFF",
+} as const;
+
+export const semanticCustomProperties = {
+  error: "--meltdown-color-error",
+  mascotAccent: "--meltdown-mascot-accent",
+  white: "--meltdown-white",
+} as const;
+
+/** Form-field surface colors (Requirement 3.3). */
+export const fieldColors = {
+  background: semanticColors.white,
+  border: palette.iceBlue,
+} as const;
+
+export const fieldColorCustomProperties = {
+  background: "--meltdown-color-field",
+  border: "--meltdown-color-field-border",
+} as const;
+
+/** Brand Font stacks (Requirement 3.11). */
+export const fontFamilies = {
+  heading: '"Fredoka Variable", system-ui, sans-serif',
+  body: '"Inter Variable", system-ui, sans-serif',
+} as const;
+
+export const fontCustomProperties = {
+  heading: "--meltdown-font-heading",
+  body: "--meltdown-font-body",
+} as const;
+
+/** Type scale: size, weight, and line height per step (Requirement 3.11). */
+export const typeScale = {
+  body: { size: "1rem", weight: "400", lineHeight: "1.5" },
+  label: { size: "0.9375rem", weight: "600", lineHeight: "1.4" },
+  small: { size: "0.8125rem", weight: "400", lineHeight: "1.4" },
+  h1: { size: "2.25rem", weight: "600", lineHeight: "1.15" },
+  h2: { size: "1.75rem", weight: "600", lineHeight: "1.2" },
+  h3: { size: "1.375rem", weight: "600", lineHeight: "1.25" },
+  figure: { size: "2rem", weight: "600", lineHeight: "1.1" },
+} as const;
+
+export type TypeStep = keyof typeof typeScale;
+
+export const typeScaleCustomProperties = Object.fromEntries(
+  Object.keys(typeScale).map((step) => [
+    step,
+    {
+      size: `--meltdown-font-size-${step}`,
+      weight: `--meltdown-font-weight-${step}`,
+      lineHeight: `--meltdown-line-height-${step}`,
+    },
+  ]),
+) as Record<TypeStep, { size: string; weight: string; lineHeight: string }>;
+
+/** Border, radius, and focus-ring tokens (Requirements 3.3, 3.4). */
+export const borderCustomProperties = {
+  borderWidth: { customProperty: "--meltdown-border-width", value: "1px" },
+  borderWidthStrong: {
+    customProperty: "--meltdown-border-width-strong",
+    value: "2px",
+  },
+  radiusPebble: { customProperty: "--meltdown-radius-pebble", value: "4px" },
+  radiusIgloo: { customProperty: "--meltdown-radius-igloo", value: "8px" },
+  radiusSnowball: {
+    customProperty: "--meltdown-radius-snowball",
+    value: "9999px",
+  },
+  focusRingWidth: {
+    customProperty: "--meltdown-focus-ring-width",
+    value: "2px",
+  },
+  focusRingOffset: {
+    customProperty: "--meltdown-focus-ring-offset",
+    value: "2px",
+  },
+} as const;
+
+/** WCAG 2.1 relative luminance for a #rrggbb color. */
+export function relativeLuminance(hex: string): number {
+  const digits = hex.replace("#", "");
+  const linear = [0, 2, 4].map((offset) => {
+    const channel = Number.parseInt(digits.slice(offset, offset + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+/** WCAG 2.1 contrast ratio between two #rrggbb colors. */
+export function contrastRatio(foreground: string, background: string): number {
+  const first = relativeLuminance(foreground);
+  const second = relativeLuminance(background);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
 
 /** Spacing scale names, CSS values, and pixel magnitudes (Requirement 3.3). */
 export const spacing = {
@@ -85,6 +193,30 @@ export const paddingCustomProperties = [
   "--meltdown-padding-control",
 ] as const;
 
+/** Padding and gap aliases and the spacing step each resolves to. */
+export const spacingAliases = {
+  "--meltdown-padding-flake": "flake",
+  "--meltdown-padding-icicle": "icicle",
+  "--meltdown-padding-snowdrift": "snowdrift",
+  "--meltdown-padding-snowbank": "snowbank",
+  "--meltdown-padding-glacier": "glacier",
+  "--meltdown-padding-icefield": "icefield",
+  "--meltdown-padding-floe": "floe",
+  "--meltdown-padding-tundra": "tundra",
+  "--meltdown-padding-panel": "snowbank",
+  "--meltdown-padding-control": "flake",
+  "--meltdown-snow-gap": "snowdrift",
+  "--meltdown-gap-field": "snowbank",
+  "--meltdown-gap-section": "glacier",
+} as const satisfies Record<string, SpacingStep>;
+
+/** What the layout does at each breakpoint token (Requirements 3.8, 3.9). */
+export const breakpointBehavior = {
+  sm: "No layout change yet. Reserved for phone-landscape refinements.",
+  md: "Inputs and tools split into two columns, with the Shared Inputs Panel beside the tools and results.",
+  lg: "No layout change yet. Content stays capped at the maximum layout width.",
+} as const satisfies Record<Breakpoint, string>;
+
 /**
  * Documented WCAG 2.1 AA text/background pairings (Requirement 3.2).
  *
@@ -129,5 +261,15 @@ export const contrastPairings: ContrastPairing[] = [
     name: "Ice Blue link text on Glacier White page background",
     foreground: palette.iceBlue,
     background: palette.glacierWhite,
+  },
+  {
+    name: "Error Color text on Glacier White page background",
+    foreground: semanticColors.error,
+    background: palette.glacierWhite,
+  },
+  {
+    name: "Error Color text on white surface (form fields)",
+    foreground: semanticColors.error,
+    background: semanticColors.white,
   },
 ];

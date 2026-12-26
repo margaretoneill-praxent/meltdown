@@ -87,10 +87,7 @@ export function PayoffChart({
             data={data}
             margin={{ top: 8, right: 16, bottom: 8, left: 16 }}
           >
-            <CartesianGrid
-              stroke="var(--meltdown-color-border)"
-              strokeDasharray="3 3"
-            />
+            <CartesianGrid stroke="var(--meltdown-color-border)" />
             <XAxis
               dataKey="year"
               stroke="var(--meltdown-color-text)"

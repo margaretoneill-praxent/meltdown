@@ -32,6 +32,6 @@
 }
 
 .meltdown-money-input--error .meltdown-money-input__field {
-  border-color: var(--meltdown-color-text);
-  border-style: dashed;
+  border-color: var(--meltdown-color-error);
+  border-style: solid;
 }

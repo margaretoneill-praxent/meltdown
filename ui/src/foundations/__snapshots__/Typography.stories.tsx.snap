@@ -1,0 +1,289 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Foundations/Typography Specimens play-test 1`] = `
+<div class="foundations">
+  <p class="foundations__intro">
+    Fredoka for the title and headings, Inter for everything else. Both fonts are served from the app's own origin.
+  </p>
+  <section class="foundations__section"
+           aria-labelledby="fonts"
+  >
+    <h2 id="fonts">
+      Brand Fonts
+    </h2>
+    <ul class="foundations__grid">
+      <li class="foundations__card"
+          data-testid="font-heading"
+      >
+        <h3>
+          Fredoka
+        </h3>
+        <code>
+          --meltdown-font-heading
+        </code>
+        <p class="foundations__note">
+          Title and headings
+        </p>
+        <p class="font-card__alphabet font-card__alphabet--heading">
+          Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm
+        </p>
+        <code>
+          "Fredoka Variable", system-ui, sans-serif
+        </code>
+      </li>
+      <li class="foundations__card"
+          data-testid="font-body"
+      >
+        <h3 class="meltdown-heading">
+          Inter
+        </h3>
+        <code>
+          --meltdown-font-body
+        </code>
+        <p class="foundations__note">
+          Body text, labels, inputs, errors, and all figures
+        </p>
+        <p class="font-card__alphabet font-card__alphabet--body meltdown-figures">
+          Aa Bb Cc 0 1 2 3 4 5 6 7 8 9 $,.%
+        </p>
+        <code>
+          "Inter Variable", system-ui, sans-serif
+        </code>
+      </li>
+    </ul>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="scale"
+  >
+    <h2 id="scale">
+      Type scale
+    </h2>
+    <table class="foundations__table">
+      <thead>
+        <tr>
+          <th scope="col">
+            Step
+          </th>
+          <th scope="col">
+            Sample
+          </th>
+          <th scope="col">
+            Size / weight / line height
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-testid="scale-body">
+          <th scope="row">
+            body
+          </th>
+          <td>
+            <p class="type-sample meltdown-figures"
+               style="font-size: var(--meltdown-font-size-body); font-weight: var(--meltdown-font-weight-body); line-height: var(--meltdown-line-height-body);"
+            >
+              Pay a little extra each month and watch the balance melt.
+            </p>
+          </td>
+          <td>
+            <code>
+              1rem / 400 / 1.5
+            </code>
+          </td>
+        </tr>
+        <tr data-testid="scale-label">
+          <th scope="row">
+            label
+          </th>
+          <td>
+            <p class="type-sample meltdown-figures"
+               style="font-size: var(--meltdown-font-size-label); font-weight: var(--meltdown-font-weight-label); line-height: var(--meltdown-line-height-label);"
+            >
+              Total monthly payment (principal, interest, escrow, PMI)
+            </p>
+          </td>
+          <td>
+            <code>
+              0.9375rem / 600 / 1.4
+            </code>
+          </td>
+        </tr>
+        <tr data-testid="scale-small">
+          <th scope="row">
+            small
+          </th>
+          <td>
+            <p class="type-sample meltdown-figures"
+               style="font-size: var(--meltdown-font-size-small); font-weight: var(--meltdown-font-weight-small); line-height: var(--meltdown-line-height-small);"
+            >
+              Estimates only. Verify with your lender or servicer.
+            </p>
+          </td>
+          <td>
+            <code>
+              0.8125rem / 400 / 1.4
+            </code>
+          </td>
+        </tr>
+        <tr data-testid="scale-h1">
+          <th scope="row">
+            h1
+          </th>
+          <td>
+            <p class="type-sample meltdown-figures meltdown-heading"
+               style="font-size: var(--meltdown-font-size-h1); font-weight: var(--meltdown-font-weight-h1); line-height: var(--meltdown-line-height-h1);"
+            >
+              Meltdown
+            </p>
+          </td>
+          <td>
+            <code>
+              2.25rem / 600 / 1.15
+            </code>
+          </td>
+        </tr>
+        <tr data-testid="scale-h2">
+          <th scope="row">
+            h2
+          </th>
+          <td>
+            <p class="type-sample meltdown-figures meltdown-heading"
+               style="font-size: var(--meltdown-font-size-h2); font-weight: var(--meltdown-font-weight-h2); line-height: var(--meltdown-line-height-h2);"
+            >
+              Extra principal
+            </p>
+          </td>
+          <td>
+            <code>
+              1.75rem / 600 / 1.2
+            </code>
+          </td>
+        </tr>
+        <tr data-testid="scale-h3">
+          <th scope="row">
+            h3
+          </th>
+          <td>
+            <p class="type-sample meltdown-figures meltdown-heading"
+               style="font-size: var(--meltdown-font-size-h3); font-weight: var(--meltdown-font-weight-h3); line-height: var(--meltdown-line-height-h3);"
+            >
+              Your results
+            </p>
+          </td>
+          <td>
+            <code>
+              1.375rem / 600 / 1.25
+            </code>
+          </td>
+        </tr>
+        <tr data-testid="scale-figure">
+          <th scope="row">
+            figure
+          </th>
+          <td>
+            <p class="type-sample meltdown-figures meltdown-heading"
+               style="font-size: var(--meltdown-font-size-figure); font-weight: var(--meltdown-font-weight-figure); line-height: var(--meltdown-line-height-figure);"
+            >
+              $12,345.67
+            </p>
+          </td>
+          <td>
+            <code>
+              2rem / 600 / 1.1
+            </code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="specimen-heading"
+  >
+    <h2 id="specimen-heading">
+      Specimen
+    </h2>
+    <div class="specimen"
+         data-testid="specimen"
+    >
+      <h1>
+        Meltdown
+      </h1>
+      <h2>
+        Your mortgage
+      </h2>
+      <div class="specimen__field">
+        <label class="specimen__label"
+               for="specimen-payment"
+        >
+          Total monthly payment (principal, interest, escrow, PMI)
+        </label>
+        <input id="specimen-payment"
+               class="specimen__input meltdown-figures"
+               inputmode="decimal"
+               value="$2,450.00"
+        >
+      </div>
+      <div class="specimen__field">
+        <label class="specimen__label"
+               for="specimen-rate"
+        >
+          Annual interest rate
+        </label>
+        <input id="specimen-rate"
+               class="specimen__input meltdown-figures"
+               aria-invalid="true"
+               aria-describedby="specimen-rate-error"
+               value="35%"
+        >
+        <p id="specimen-rate-error"
+           class="specimen__error"
+        >
+          <svg viewbox="0 0 16 16"
+               aria-hidden="true"
+               focusable="false"
+          >
+            <circle cx="8"
+                    cy="8"
+                    r="7"
+                    fill="currentColor"
+            >
+            </circle>
+            <rect x="7"
+                  y="3.5"
+                  width="2"
+                  height="5.5"
+                  fill="var(--meltdown-white)"
+            >
+            </rect>
+            <rect x="7"
+                  y="10.5"
+                  width="2"
+                  height="2"
+                  fill="var(--meltdown-white)"
+            >
+            </rect>
+          </svg>
+          Enter a rate between 0% and 30%.
+        </p>
+      </div>
+      <dl class="specimen__results meltdown-figures">
+        <div class="specimen__result">
+          <dt>
+            Interest saved
+          </dt>
+          <dd>
+            $12,345.67
+          </dd>
+        </div>
+        <div class="specimen__result">
+          <dt>
+            Payments eliminated
+          </dt>
+          <dd>
+            34 fewer payments
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</div>
+`;

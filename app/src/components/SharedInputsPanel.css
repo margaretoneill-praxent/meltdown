@@ -63,8 +63,8 @@
 }
 
 .meltdown-shared-inputs__control[aria-invalid="true"] {
-  border-color: var(--meltdown-color-text);
-  border-style: dashed;
+  border-color: var(--meltdown-color-error);
+  border-style: solid;
 }
 
 .meltdown-shared-inputs__reset {

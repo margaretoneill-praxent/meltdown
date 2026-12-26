@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "@meltdown/tokens/fonts.css";
 import "@meltdown/tokens/winter.css";
 import { App } from "./App";
 

@@ -1,0 +1,8 @@
+/*
+ * Self-hosted Brand Fonts (Requirement 3.11): Fredoka for the title and
+ * headings, Inter for everything else. Both come from the Fontsource npm
+ * packages, so Vite bundles the .woff2 files and serves them from the app's
+ * own origin. No third-party font service is contacted (Requirement 1.4).
+ */
+@import "@fontsource-variable/fredoka/index.css";
+@import "@fontsource-variable/inter/index.css";

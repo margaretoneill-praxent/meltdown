@@ -1,9 +1,8 @@
 import { defineConfig } from "vitest/config";
-
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["tokens.test.ts"],
+    include: ["tokens.test.ts", "brand.test.ts", "solidLines.test.ts"],
     reporters: ["default"],
   },
 });

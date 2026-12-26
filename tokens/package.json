@@ -8,10 +8,12 @@
   "exports": {
     ".": "./winter.css",
     "./winter.css": "./winter.css",
-    "./values": "./src/index.ts"
+    "./values": "./src/index.ts",
+    "./fonts.css": "./fonts.css"
   },
   "files": [
     "winter.css",
+    "fonts.css",
     "src/index.ts"
   ],
   "scripts": {

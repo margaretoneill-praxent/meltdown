@@ -26,6 +26,11 @@
   --meltdown-midnight-slate: #1c2b3a; /* body text, headings */
   --meltdown-arctic-teal: #0f766e; /* success, payoff results highlight */
 
+  /* Semantic colors beyond the core five (Requirements 3.1, 3.2). */
+  --meltdown-color-error: #b42318; /* error text, icons, error borders */
+  --meltdown-mascot-accent: #f4a6b8; /* decorative only: yeti tongue and cheeks, never text */
+  --meltdown-white: #ffffff;
+
   /* Semantic aliases over the core palette. */
   --meltdown-color-page: var(--meltdown-glacier-white);
   --meltdown-color-text: var(--meltdown-midnight-slate);
@@ -39,6 +44,8 @@
   --meltdown-color-success-text: var(--meltdown-glacier-white);
   --meltdown-color-border: var(--meltdown-frost-blue);
   --meltdown-color-focus-ring: var(--meltdown-ice-blue);
+  --meltdown-color-field: var(--meltdown-white);
+  --meltdown-color-field-border: var(--meltdown-ice-blue);
 
   /* Chart trajectories (Requirement 3.6). */
   --meltdown-chart-baseline: var(--meltdown-ice-blue);
@@ -71,9 +78,43 @@
   --meltdown-gap-field: var(--meltdown-spacing-snowbank);
   --meltdown-gap-section: var(--meltdown-spacing-glacier);
 
-  /* Corner radius. */
+  /* Corner radius scale. */
+  --meltdown-radius-pebble: 4px;
   --meltdown-radius-igloo: 8px;
   --meltdown-radius-snowball: 9999px;
+
+  /* Border and focus-ring widths (Requirements 3.12, 3.14). */
+  --meltdown-border-width: 1px;
+  --meltdown-border-width-strong: 2px;
+  --meltdown-focus-ring-width: 2px;
+  --meltdown-focus-ring-offset: 2px;
+
+  /* Brand Fonts (Requirement 3.11); font files load from fonts.css. */
+  --meltdown-font-heading: "Fredoka Variable", system-ui, sans-serif;
+  --meltdown-font-body: "Inter Variable", system-ui, sans-serif;
+
+  /* Type scale: size, weight, and line height per step. */
+  --meltdown-font-size-body: 1rem;
+  --meltdown-font-weight-body: 400;
+  --meltdown-line-height-body: 1.5;
+  --meltdown-font-size-label: 0.9375rem;
+  --meltdown-font-weight-label: 600;
+  --meltdown-line-height-label: 1.4;
+  --meltdown-font-size-small: 0.8125rem;
+  --meltdown-font-weight-small: 400;
+  --meltdown-line-height-small: 1.4;
+  --meltdown-font-size-h1: 2.25rem;
+  --meltdown-font-weight-h1: 600;
+  --meltdown-line-height-h1: 1.15;
+  --meltdown-font-size-h2: 1.75rem;
+  --meltdown-font-weight-h2: 600;
+  --meltdown-line-height-h2: 1.2;
+  --meltdown-font-size-h3: 1.375rem;
+  --meltdown-font-weight-h3: 600;
+  --meltdown-line-height-h3: 1.25;
+  --meltdown-font-size-figure: 2rem;
+  --meltdown-font-weight-figure: 600;
+  --meltdown-line-height-figure: 1.1;
 
   /* Responsive breakpoints (Requirements 3.8, 3.9). Media-query widths cannot
    * reference custom properties in plain CSS, so the literal widths used by
@@ -87,6 +128,53 @@
   /* Fluid layout bounds. */
   --meltdown-layout-max: 1200px;
   --meltdown-layout-min: 360px;
+}
+
+/*
+ * Brand Font application (Requirement 3.11). Headings use Fredoka; everything
+ * else uses Inter; form controls inherit the surrounding font.
+ */
+body {
+  font-family: var(--meltdown-font-body);
+  font-size: var(--meltdown-font-size-body);
+  font-weight: var(--meltdown-font-weight-body);
+  line-height: var(--meltdown-line-height-body);
+}
+
+h1,
+h2,
+h3,
+.meltdown-heading {
+  font-family: var(--meltdown-font-heading);
+}
+
+h1 {
+  font-size: var(--meltdown-font-size-h1);
+  font-weight: var(--meltdown-font-weight-h1);
+  line-height: var(--meltdown-line-height-h1);
+}
+
+h2 {
+  font-size: var(--meltdown-font-size-h2);
+  font-weight: var(--meltdown-font-weight-h2);
+  line-height: var(--meltdown-line-height-h2);
+}
+
+h3 {
+  font-size: var(--meltdown-font-size-h3);
+  font-weight: var(--meltdown-font-weight-h3);
+  line-height: var(--meltdown-line-height-h3);
+}
+
+input,
+button,
+select {
+  font: inherit;
+}
+
+/* Numeric figures align in columns (Requirement 3.11). */
+.meltdown-figures {
+  font-variant-numeric: tabular-nums;
 }
 
 /*
@@ -130,6 +218,7 @@
 
 /* Keyboard focus visibility using palette variables (Requirement 3.7). */
 .meltdown-focusable:focus-visible {
-  outline: 2px solid var(--meltdown-color-focus-ring);
-  outline-offset: var(--meltdown-spacing-flake);
+  outline: var(--meltdown-focus-ring-width) solid
+    var(--meltdown-color-focus-ring);
+  outline-offset: var(--meltdown-focus-ring-offset);
 }

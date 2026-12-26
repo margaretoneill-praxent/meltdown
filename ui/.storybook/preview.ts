@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/react";
+import "@meltdown/tokens/fonts.css";
 import "@meltdown/tokens/winter.css";
 
 const preview: Preview = {

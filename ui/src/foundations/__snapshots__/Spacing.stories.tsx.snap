@@ -1,0 +1,450 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Foundations/Spacing Scale play-test 1`] = `
+<div class="foundations">
+  <p class="foundations__intro">
+    One spacing scale, named for winter. Padding and gap aliases point at the same steps, so components never write pixel values.
+  </p>
+  <section class="foundations__section"
+           aria-labelledby="scale"
+  >
+    <h2 id="scale">
+      Spacing scale
+    </h2>
+    <div class="spacing-row"
+         data-testid="spacing-flake"
+    >
+      <code>
+        --meltdown-spacing-flake
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        4px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-flake);"
+      >
+      </div>
+    </div>
+    <div class="spacing-row"
+         data-testid="spacing-icicle"
+    >
+      <code>
+        --meltdown-spacing-icicle
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        8px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-icicle);"
+      >
+      </div>
+    </div>
+    <div class="spacing-row"
+         data-testid="spacing-snowdrift"
+    >
+      <code>
+        --meltdown-spacing-snowdrift
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        12px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-snowdrift);"
+      >
+      </div>
+    </div>
+    <div class="spacing-row"
+         data-testid="spacing-snowbank"
+    >
+      <code>
+        --meltdown-spacing-snowbank
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        16px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-snowbank);"
+      >
+      </div>
+    </div>
+    <div class="spacing-row"
+         data-testid="spacing-glacier"
+    >
+      <code>
+        --meltdown-spacing-glacier
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        24px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-glacier);"
+      >
+      </div>
+    </div>
+    <div class="spacing-row"
+         data-testid="spacing-icefield"
+    >
+      <code>
+        --meltdown-spacing-icefield
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        32px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-icefield);"
+      >
+      </div>
+    </div>
+    <div class="spacing-row"
+         data-testid="spacing-floe"
+    >
+      <code>
+        --meltdown-spacing-floe
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        48px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-floe);"
+      >
+      </div>
+    </div>
+    <div class="spacing-row"
+         data-testid="spacing-tundra"
+    >
+      <code>
+        --meltdown-spacing-tundra
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        64px
+      </span>
+      <div class="spacing-row__bar"
+           style="width: var(--meltdown-spacing-tundra);"
+      >
+      </div>
+    </div>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="aliases"
+  >
+    <h2 id="aliases">
+      Padding and gap aliases
+    </h2>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-flake"
+    >
+      <code>
+        --meltdown-padding-flake
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        4px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-flake);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          flake
+        </code>
+        (4px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-icicle"
+    >
+      <code>
+        --meltdown-padding-icicle
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        8px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-icicle);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          icicle
+        </code>
+        (8px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-snowdrift"
+    >
+      <code>
+        --meltdown-padding-snowdrift
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        12px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-snowdrift);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          snowdrift
+        </code>
+        (12px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-snowbank"
+    >
+      <code>
+        --meltdown-padding-snowbank
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        16px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-snowbank);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          snowbank
+        </code>
+        (16px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-glacier"
+    >
+      <code>
+        --meltdown-padding-glacier
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        24px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-glacier);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          glacier
+        </code>
+        (24px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-icefield"
+    >
+      <code>
+        --meltdown-padding-icefield
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        32px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-icefield);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          icefield
+        </code>
+        (32px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-floe"
+    >
+      <code>
+        --meltdown-padding-floe
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        48px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-floe);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          floe
+        </code>
+        (48px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-tundra"
+    >
+      <code>
+        --meltdown-padding-tundra
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        64px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-tundra);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          tundra
+        </code>
+        (64px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-panel"
+    >
+      <code>
+        --meltdown-padding-panel
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        16px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-panel);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          snowbank
+        </code>
+        (16px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-padding-control"
+    >
+      <code>
+        --meltdown-padding-control
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        4px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-padding-control);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          flake
+        </code>
+        (4px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-snow-gap"
+    >
+      <code>
+        --meltdown-snow-gap
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        12px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-snow-gap);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          snowdrift
+        </code>
+        (12px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-gap-field"
+    >
+      <code>
+        --meltdown-gap-field
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        16px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-gap-field);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          snowbank
+        </code>
+        (16px)
+      </p>
+    </div>
+    <div class="spacing-row"
+         data-testid="alias---meltdown-gap-section"
+    >
+      <code>
+        --meltdown-gap-section
+      </code>
+      <span class="meltdown-figures"
+            data-testid="resolved-px"
+      >
+        24px
+      </span>
+      <div class="spacing-row__bar spacing-row__bar--alias"
+           style="width: var(--meltdown-gap-section);"
+      >
+      </div>
+      <p class="foundations__note">
+        Alias of
+        <code>
+          glacier
+        </code>
+        (24px)
+      </p>
+    </div>
+  </section>
+</div>
+`;

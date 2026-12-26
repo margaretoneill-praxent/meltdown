@@ -1,0 +1,498 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Foundations/Colors Palette play-test 1`] = `
+<div class="foundations">
+  <p class="foundations__intro">
+    Five core winter colors plus two semantic colors. Ratios are measured from the token values; text needs at least 4.5:1 (WCAG 2.1 AA).
+  </p>
+  <section class="foundations__section"
+           aria-labelledby="core-colors"
+  >
+    <h2 id="core-colors">
+      Core palette
+    </h2>
+    <ul class="foundations__grid">
+      <li class="foundations__card"
+          data-testid="swatch-glacierWhite"
+      >
+        <div class="swatch__chip"
+             style="background: var(--meltdown-glacier-white); color: var(--meltdown-midnight-slate);"
+        >
+          <span>
+            Aa
+          </span>
+          <span class="meltdown-figures">
+            #F0F4F8
+          </span>
+        </div>
+        <h3>
+          Glacier White
+        </h3>
+        <code>
+          --meltdown-glacier-white
+        </code>
+        <ul class="swatch__ratios"
+            aria-label="Glacier White contrast"
+        >
+          <li>
+            <span>
+              On Glacier White
+            </span>
+            <span>
+              same color
+            </span>
+          </li>
+          <li>
+            <span>
+              On Midnight Slate
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                13.05:1
+              </span>
+              <span class="badge badge--pass">
+                AA pass
+              </span>
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li class="foundations__card"
+          data-testid="swatch-frostBlue"
+      >
+        <div class="swatch__chip"
+             style="background: var(--meltdown-frost-blue); color: var(--meltdown-midnight-slate);"
+        >
+          <span>
+            Aa
+          </span>
+          <span class="meltdown-figures">
+            #A8C5DA
+          </span>
+        </div>
+        <h3>
+          Frost Blue
+        </h3>
+        <code>
+          --meltdown-frost-blue
+        </code>
+        <ul class="swatch__ratios"
+            aria-label="Frost Blue contrast"
+        >
+          <li>
+            <span>
+              On Glacier White
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                1.63:1
+              </span>
+              <span class="badge badge--fail">
+                AA fail
+              </span>
+            </span>
+          </li>
+          <li>
+            <span>
+              On Midnight Slate
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                8.01:1
+              </span>
+              <span class="badge badge--pass">
+                AA pass
+              </span>
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li class="foundations__card"
+          data-testid="swatch-iceBlue"
+      >
+        <div class="swatch__chip"
+             style="background: var(--meltdown-ice-blue); color: var(--meltdown-glacier-white);"
+        >
+          <span>
+            Aa
+          </span>
+          <span class="meltdown-figures">
+            #2F6E9B
+          </span>
+        </div>
+        <h3>
+          Ice Blue
+        </h3>
+        <code>
+          --meltdown-ice-blue
+        </code>
+        <ul class="swatch__ratios"
+            aria-label="Ice Blue contrast"
+        >
+          <li>
+            <span>
+              On Glacier White
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                4.97:1
+              </span>
+              <span class="badge badge--pass">
+                AA pass
+              </span>
+            </span>
+          </li>
+          <li>
+            <span>
+              On Midnight Slate
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                2.63:1
+              </span>
+              <span class="badge badge--fail">
+                AA fail
+              </span>
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li class="foundations__card"
+          data-testid="swatch-midnightSlate"
+      >
+        <div class="swatch__chip"
+             style="background: var(--meltdown-midnight-slate); color: var(--meltdown-glacier-white);"
+        >
+          <span>
+            Aa
+          </span>
+          <span class="meltdown-figures">
+            #1C2B3A
+          </span>
+        </div>
+        <h3>
+          Midnight Slate
+        </h3>
+        <code>
+          --meltdown-midnight-slate
+        </code>
+        <ul class="swatch__ratios"
+            aria-label="Midnight Slate contrast"
+        >
+          <li>
+            <span>
+              On Glacier White
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                13.05:1
+              </span>
+              <span class="badge badge--pass">
+                AA pass
+              </span>
+            </span>
+          </li>
+          <li>
+            <span>
+              On Midnight Slate
+            </span>
+            <span>
+              same color
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li class="foundations__card"
+          data-testid="swatch-arcticTeal"
+      >
+        <div class="swatch__chip"
+             style="background: var(--meltdown-arctic-teal); color: var(--meltdown-glacier-white);"
+        >
+          <span>
+            Aa
+          </span>
+          <span class="meltdown-figures">
+            #0F766E
+          </span>
+        </div>
+        <h3>
+          Arctic Teal
+        </h3>
+        <code>
+          --meltdown-arctic-teal
+        </code>
+        <ul class="swatch__ratios"
+            aria-label="Arctic Teal contrast"
+        >
+          <li>
+            <span>
+              On Glacier White
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                4.95:1
+              </span>
+              <span class="badge badge--pass">
+                AA pass
+              </span>
+            </span>
+          </li>
+          <li>
+            <span>
+              On Midnight Slate
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                2.64:1
+              </span>
+              <span class="badge badge--fail">
+                AA fail
+              </span>
+            </span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="semantic-colors"
+  >
+    <h2 id="semantic-colors">
+      Semantic colors
+    </h2>
+    <ul class="foundations__grid">
+      <li class="foundations__card"
+          data-testid="swatch-error"
+      >
+        <div class="swatch__chip"
+             style="background: var(--meltdown-color-error); color: var(--meltdown-glacier-white);"
+        >
+          <span>
+            Aa
+          </span>
+          <span class="meltdown-figures">
+            #B42318
+          </span>
+        </div>
+        <h3>
+          Error
+        </h3>
+        <code>
+          --meltdown-color-error
+        </code>
+        <ul class="swatch__ratios"
+            aria-label="Error contrast"
+        >
+          <li>
+            <span>
+              On Glacier White
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                5.95:1
+              </span>
+              <span class="badge badge--pass">
+                AA pass
+              </span>
+            </span>
+          </li>
+          <li>
+            <span>
+              On Midnight Slate
+            </span>
+            <span>
+              <span class="meltdown-figures">
+                2.19:1
+              </span>
+              <span class="badge badge--fail">
+                AA fail
+              </span>
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li class="foundations__card"
+          data-testid="swatch-mascotAccent"
+      >
+        <div class="swatch__chip"
+             style="background: var(--meltdown-mascot-accent); color: var(--meltdown-midnight-slate);"
+        >
+          <span>
+            Aa
+          </span>
+          <span class="meltdown-figures">
+            #F4A6B8
+          </span>
+        </div>
+        <h3>
+          Mascot Accent
+        </h3>
+        <code>
+          --meltdown-mascot-accent
+        </code>
+        <span class="badge badge--neutral">
+          Decorative only, never text
+        </span>
+        <p class="foundations__note">
+          Used for the yeti's tongue and cheeks inside the SVG.
+        </p>
+      </li>
+    </ul>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="pairings"
+  >
+    <h2 id="pairings">
+      Approved text pairings
+    </h2>
+    <table class="foundations__table">
+      <thead>
+        <tr>
+          <th scope="col">
+            Pairing
+          </th>
+          <th scope="col">
+            Ratio
+          </th>
+          <th scope="col">
+            Result
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Midnight Slate body text on Glacier White page background
+          </td>
+          <td class="meltdown-figures">
+            13.05:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Midnight Slate text on Frost Blue accent surfaces
+          </td>
+          <td class="meltdown-figures">
+            8.01:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Glacier White text on Ice Blue primary interactive controls
+          </td>
+          <td class="meltdown-figures">
+            4.97:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Glacier White text on Midnight Slate inverse surfaces
+          </td>
+          <td class="meltdown-figures">
+            13.05:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Glacier White text on Arctic Teal payoff highlight
+          </td>
+          <td class="meltdown-figures">
+            4.95:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Ice Blue link text on Glacier White page background
+          </td>
+          <td class="meltdown-figures">
+            4.97:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Error Color text on Glacier White page background
+          </td>
+          <td class="meltdown-figures">
+            5.95:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Error Color text on white surface (form fields)
+          </td>
+          <td class="meltdown-figures">
+            6.57:1
+          </td>
+          <td>
+            <span class="badge badge--pass">
+              AA pass
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="foundations__section"
+           aria-labelledby="non-text"
+  >
+    <h2 id="non-text">
+      Form field borders (non-text, 3:1 minimum)
+    </h2>
+    <table class="foundations__table">
+      <tbody>
+        <tr>
+          <td>
+            Field border on field background
+          </td>
+          <td class="meltdown-figures">
+            5.49:1
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Error border on field background
+          </td>
+          <td class="meltdown-figures">
+            6.57:1
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+`;
