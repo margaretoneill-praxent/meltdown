@@ -66,9 +66,11 @@ for (const label of FIELDS) {
         await field.evaluate((el: HTMLInputElement) => el.selectionStart),
       ).toBe(6);
 
-      await field.press("Home");
-      await field.press("ArrowRight");
-      await field.press("ArrowRight");
+      // Place the caret after "$1" without navigation keys: on macOS Chromium,
+      // Home scrolls a scrollable page instead of moving the caret.
+      await field.evaluate((el: HTMLInputElement) =>
+        el.setSelectionRange(2, 2),
+      );
       await field.pressSequentially("9");
       await expect(field).toHaveValue("$19,234");
       expect(

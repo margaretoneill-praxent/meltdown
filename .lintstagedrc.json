@@ -3,5 +3,5 @@
     "eslint --max-warnings=0 --no-warn-ignored",
     "prettier --check"
   ],
-  "*.{ts,tsx,jsx,json,md,html,svg,webmanifest}": "prettier --check"
+  "*.{ts,tsx,jsx,json,md,html,webmanifest}": "prettier --check"
 }

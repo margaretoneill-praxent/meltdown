@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "@storybook/test";
+import referenceArt from "./assets/yeti-reference.png";
 import { YetiMascot } from "./YetiMascot";
 
 const meta: Meta<typeof YetiMascot> = {
@@ -30,4 +31,18 @@ export const CustomTitle: Story = {
       within(canvasElement).getByRole("img", { name: "Friendly yeti" }),
     ).toBeVisible();
   },
+};
+export const SideBySideWithReference: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 32, alignItems: "flex-start" }}>
+      <figure style={{ margin: 0 }}>
+        <img src={referenceArt} alt="Reference yeti artwork" width={240} />
+        <figcaption>Reference artwork</figcaption>
+      </figure>
+      <figure style={{ margin: 0, width: 240 }}>
+        <YetiMascot size="lg" />
+        <figcaption>YetiMascot (lg)</figcaption>
+      </figure>
+    </div>
+  ),
 };

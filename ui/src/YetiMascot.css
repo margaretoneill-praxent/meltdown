@@ -1,90 +1,131 @@
 .meltdown-yeti {
+  --meltdown-yeti-outline-width: 2.25;
   display: inline-block;
   height: auto;
   overflow: visible;
 }
 .meltdown-yeti--sm {
+  --meltdown-yeti-outline-width: 1.75;
   width: var(--meltdown-spacing-floe);
 }
 .meltdown-yeti--md {
+  --meltdown-yeti-outline-width: 2.25;
   width: var(--meltdown-spacing-tundra);
 }
 .meltdown-yeti--lg {
+  --meltdown-yeti-outline-width: 3;
   width: calc(var(--meltdown-spacing-tundra) * 2);
 }
 
-.meltdown-yeti__fur {
-  fill: var(--meltdown-frost-blue);
+/* Every outlined shape shares one Midnight Slate stroke that does not scale with the SVG. */
+.meltdown-yeti__foot,
+.meltdown-yeti__arm-fur,
+.meltdown-yeti__hand,
+.meltdown-yeti__body,
+.meltdown-yeti__head,
+.meltdown-yeti__face,
+.meltdown-yeti__mouth,
+.meltdown-yeti__fang,
+.meltdown-yeti__eye,
+.meltdown-yeti__fringe-line,
+.meltdown-yeti__hand-line {
   stroke: var(--meltdown-midnight-slate);
-  stroke-width: 2;
-}
-.meltdown-yeti__horn {
-  fill: var(--meltdown-ice-blue);
-  stroke: var(--meltdown-midnight-slate);
-  stroke-width: 2;
+  stroke-width: var(--meltdown-yeti-outline-width);
   stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.meltdown-yeti__body,
+.meltdown-yeti__head,
+.meltdown-yeti__arm-fur,
+.meltdown-yeti__fringe {
+  fill: var(--meltdown-glacier-white);
+}
+.meltdown-yeti__face,
+.meltdown-yeti__hand,
+.meltdown-yeti__foot {
+  fill: var(--meltdown-frost-blue);
 }
 .meltdown-yeti__face {
-  fill: var(--meltdown-glacier-white);
-  stroke: var(--meltdown-midnight-slate);
-  stroke-width: 2;
-}
-.meltdown-yeti__cheek {
-  fill: var(--meltdown-ice-blue);
-  opacity: 0.35;
   stroke: none;
+}
+.meltdown-yeti__fringe {
+  stroke: none;
+}
+.meltdown-yeti__fringe-line {
+  fill: none;
+}
+.meltdown-yeti__fur-strokes,
+.meltdown-yeti__fur-stroke {
+  fill: none;
+  stroke: var(--meltdown-frost-blue);
+  stroke-width: var(--meltdown-yeti-outline-width);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.8;
+}
+.meltdown-yeti__hand-line {
+  fill: none;
+  stroke-width: calc(var(--meltdown-yeti-outline-width) * 0.6);
+}
+.meltdown-yeti__blush {
+  fill: none;
+  stroke: var(--meltdown-mascot-accent);
+  stroke-width: calc(var(--meltdown-yeti-outline-width) * 0.7);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 .meltdown-yeti__eye {
-  fill: var(--meltdown-midnight-slate);
-  stroke: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: meltdown-yeti-blink 5s infinite;
+  fill: none;
+  stroke-width: calc(var(--meltdown-yeti-outline-width) * 1.2);
 }
 .meltdown-yeti__mouth {
   fill: var(--meltdown-midnight-slate);
-  stroke: var(--meltdown-midnight-slate);
-  stroke-width: 2;
-  stroke-linejoin: round;
+}
+.meltdown-yeti__fang {
+  fill: var(--meltdown-white);
+  stroke-width: calc(var(--meltdown-yeti-outline-width) * 0.5);
 }
 .meltdown-yeti__tongue {
-  fill: var(--meltdown-ice-blue);
+  fill: var(--meltdown-mascot-accent);
   stroke: none;
 }
-.meltdown-yeti__snowflake path {
-  fill: none;
-  stroke: var(--meltdown-ice-blue);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
+
 .meltdown-yeti__bob {
   animation: meltdown-yeti-bob 4s ease-in-out infinite;
 }
-
+.meltdown-yeti__arm {
+  transform-box: view-box;
+  animation: meltdown-yeti-wave 2.4s ease-in-out infinite;
+}
+.meltdown-yeti__arm--left {
+  transform-origin: 52px 100px;
+}
+.meltdown-yeti__arm--right {
+  transform-origin: 148px 100px;
+  animation-direction: reverse;
+}
 @keyframes meltdown-yeti-bob {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-3%);
+    transform: translateY(-1.5%);
   }
 }
-
-@keyframes meltdown-yeti-blink {
+@keyframes meltdown-yeti-wave {
   0%,
-  92%,
   100% {
-    transform: scaleY(1);
+    transform: rotate(-3deg);
   }
-  96% {
-    transform: scaleY(0.1);
+  50% {
+    transform: rotate(3deg);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .meltdown-yeti__bob,
-  .meltdown-yeti__eye {
+  .meltdown-yeti__arm {
     animation: none;
   }
 }

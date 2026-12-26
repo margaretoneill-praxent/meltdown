@@ -65,3 +65,61 @@ describe("YetiMascot idle animation respects reduced motion (Req 3.5)", () => {
     expect(block).not.toBeNull();
   });
 });
+
+describe("YetiMascot is a hand-authored full-figure yeti (Req 3.5)", () => {
+  const groups = [
+    "body",
+    "fur-strokes",
+    "arms",
+    "hands",
+    "face",
+    "blush",
+    "eyes",
+    "mouth",
+    "fangs",
+    "tongue",
+    "feet",
+  ];
+
+  it.each(groups)("contains the %s group (Req 3.5)", (name) => {
+    const { container } = render(<YetiMascot />);
+    expect(container.querySelector(`.meltdown-yeti__${name}`)).not.toBeNull();
+  });
+
+  it("uses a 200 by 210 viewBox and embeds no raster image (Req 3.5)", () => {
+    const { container } = render(<YetiMascot />);
+    const svg = container.querySelector("svg") as SVGElement;
+    expect(svg.getAttribute("viewBox")).toBe("0 0 200 210");
+    expect(svg.querySelector("image")).toBeNull();
+    expect(svg.outerHTML).not.toMatch(/base64|data:/);
+  });
+
+  it("draws two raised arms, two closed-arc eyes and two fangs (Req 3.5)", () => {
+    const { container } = render(<YetiMascot />);
+    expect(container.querySelectorAll(".meltdown-yeti__arm")).toHaveLength(2);
+    expect(container.querySelectorAll(".meltdown-yeti__eye")).toHaveLength(2);
+    expect(container.querySelectorAll(".meltdown-yeti__fang")).toHaveLength(2);
+  });
+
+  it("colors the tongue and blush with the mascot accent token (Req 3.5, 3.4)", () => {
+    expect(css).toMatch(
+      /\.meltdown-yeti__tongue\s*\{[^}]*fill:\s*var\(--meltdown-mascot-accent\)/,
+    );
+    expect(css).toMatch(
+      /\.meltdown-yeti__blush[^{]*\{[^}]*stroke:\s*var\(--meltdown-mascot-accent\)/,
+    );
+  });
+
+  it("outlines every shape with Midnight Slate at one consistent width (Req 3.5)", () => {
+    expect(css).toMatch(/--meltdown-yeti-outline-width:\s*[\d.]+/);
+    expect(css).toMatch(/stroke:\s*var\(--meltdown-midnight-slate\)/);
+    expect(css).toMatch(/stroke-width:\s*var\(--meltdown-yeti-outline-width\)/);
+  });
+
+  it("animates a gentle arm wave that stops under reduced motion (Req 3.5)", () => {
+    expect(css).toMatch(/@keyframes meltdown-yeti-wave/);
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\)\s*\{[^@]*__arm[^@]*animation:\s*none/,
+    );
+  });
+});
