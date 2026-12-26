@@ -1,0 +1,149 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/MonthYearPicker Empty smoke-test 1`] = `
+<div class="meltdown-month-year">
+  <label class="meltdown-month-year__label"
+         for="_r_0_-native"
+  >
+    Reference month
+  </label>
+  <div class="meltdown-month-year__controls">
+    <input id="_r_0_-native"
+           class="meltdown-month-year__input"
+           min="1900-01"
+           max="2200-12"
+           type="month"
+           value
+    >
+    <div class="meltdown-month-year__field">
+      <label class="meltdown-month-year__hint"
+             for="_r_0_-typed"
+      >
+        Reference month, or type mm/yyyy
+      </label>
+      <input id="_r_0_-typed"
+             class="meltdown-month-year__input"
+             inputmode="numeric"
+             autocomplete="off"
+             placeholder="mm/yyyy"
+             type="text"
+             value
+      >
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/MonthYearPicker Filled play-test 1`] = `
+<div class="meltdown-month-year">
+  <label class="meltdown-month-year__label"
+         for="_r_1_-native"
+  >
+    Reference month
+  </label>
+  <div class="meltdown-month-year__controls">
+    <input id="_r_1_-native"
+           class="meltdown-month-year__input"
+           min="1900-01"
+           max="2200-12"
+           type="month"
+           value="2027-03"
+    >
+    <div class="meltdown-month-year__field">
+      <label class="meltdown-month-year__hint"
+             for="_r_1_-typed"
+      >
+        Reference month, or type mm/yyyy
+      </label>
+      <input id="_r_1_-typed"
+             class="meltdown-month-year__input"
+             inputmode="numeric"
+             autocomplete="off"
+             placeholder="mm/yyyy"
+             type="text"
+             value="03/2027"
+      >
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/MonthYearPicker InvalidEntry play-test 1`] = `
+<div class="meltdown-month-year">
+  <label class="meltdown-month-year__label"
+         for="_r_3_-native"
+  >
+    Reference month
+  </label>
+  <div class="meltdown-month-year__controls">
+    <input id="_r_3_-native"
+           class="meltdown-month-year__input"
+           min="1900-01"
+           max="2200-12"
+           type="month"
+           value
+           aria-invalid="true"
+           aria-describedby="_r_3_-errors"
+    >
+    <div class="meltdown-month-year__field">
+      <label class="meltdown-month-year__hint"
+             for="_r_3_-typed"
+      >
+        Reference month, or type mm/yyyy
+      </label>
+      <input id="_r_3_-typed"
+             class="meltdown-month-year__input"
+             inputmode="numeric"
+             autocomplete="off"
+             placeholder="mm/yyyy"
+             type="text"
+             value="13/2027"
+             aria-invalid="true"
+             aria-describedby="_r_3_-errors"
+      >
+    </div>
+  </div>
+  <ul role="list"
+      id="_r_3_-errors"
+      class="meltdown-month-year__errors"
+  >
+    <li>
+      Enter a month from 1 to 12 and a year from 1900 to 2200, as mm/yyyy.
+    </li>
+  </ul>
+</div>
+`;
+
+exports[`Components/MonthYearPicker TypedEntry play-test 1`] = `
+<div class="meltdown-month-year">
+  <label class="meltdown-month-year__label"
+         for="_r_2_-native"
+  >
+    Reference month
+  </label>
+  <div class="meltdown-month-year__controls">
+    <input id="_r_2_-native"
+           class="meltdown-month-year__input"
+           min="1900-01"
+           max="2200-12"
+           type="month"
+           value="2027-03"
+    >
+    <div class="meltdown-month-year__field">
+      <label class="meltdown-month-year__hint"
+             for="_r_2_-typed"
+      >
+        Reference month, or type mm/yyyy
+      </label>
+      <input id="_r_2_-typed"
+             class="meltdown-month-year__input"
+             inputmode="numeric"
+             autocomplete="off"
+             placeholder="mm/yyyy"
+             type="text"
+             value="03/2027"
+      >
+    </div>
+  </div>
+</div>
+`;

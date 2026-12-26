@@ -1,0 +1,44 @@
+.meltdown-money-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-spacing-flake);
+  color: var(--meltdown-color-text);
+}
+
+.meltdown-money-input__label {
+  color: var(--meltdown-color-heading);
+  font-weight: 600;
+}
+
+.meltdown-money-input__required {
+  margin-inline-start: var(--meltdown-spacing-flake);
+  color: var(--meltdown-color-text);
+}
+
+.meltdown-money-input__field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--meltdown-padding-icicle) var(--meltdown-padding-snowdrift);
+  border: 2px solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+  background: var(--meltdown-color-page);
+  color: var(--meltdown-color-text);
+  font: inherit;
+}
+
+.meltdown-money-input__field:focus-visible {
+  outline: 2px solid var(--meltdown-color-focus-ring);
+  outline-offset: var(--meltdown-spacing-flake);
+}
+
+.meltdown-money-input--error .meltdown-money-input__field {
+  border-color: var(--meltdown-color-text);
+  border-style: dashed;
+}
+
+.meltdown-money-input__errors {
+  margin: 0;
+  padding-inline-start: var(--meltdown-spacing-snowbank);
+  color: var(--meltdown-color-text);
+  font-weight: 600;
+}

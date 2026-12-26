@@ -1,0 +1,107 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/PercentInput Empty smoke-test 1`] = `
+<div class="meltdown-percent-input">
+  <label class="meltdown-percent-input__label"
+         for="_r_0_"
+  >
+    Annual interest rate
+  </label>
+  <input id="_r_0_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value
+  >
+</div>
+`;
+
+exports[`Components/PercentInput Filled play-test 1`] = `
+<div class="meltdown-percent-input">
+  <label class="meltdown-percent-input__label"
+         for="_r_2_"
+  >
+    Annual interest rate
+  </label>
+  <input id="_r_2_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value="5.125%"
+  >
+</div>
+`;
+
+exports[`Components/PercentInput OverMaximumError play-test 1`] = `
+<div class="meltdown-percent-input meltdown-percent-input--error">
+  <label class="meltdown-percent-input__label"
+         for="_r_4_"
+  >
+    Annual interest rate
+  </label>
+  <input id="_r_4_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="true"
+         type="text"
+         value="31"
+         aria-describedby="_r_4_-errors"
+  >
+  <ul id="_r_4_-errors"
+      role="list"
+      class="meltdown-percent-input__errors"
+  >
+    <li>
+      Enter a rate between 0% and 30%.
+    </li>
+  </ul>
+</div>
+`;
+
+exports[`Components/PercentInput Required play-test 1`] = `
+<div class="meltdown-percent-input">
+  <label class="meltdown-percent-input__label"
+         for="_r_1_"
+  >
+    Annual interest rate
+    <span class="meltdown-percent-input__required"
+          aria-hidden="true"
+    >
+      *
+    </span>
+  </label>
+  <input id="_r_1_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         required
+         aria-required="true"
+         aria-invalid="false"
+         type="text"
+         value
+  >
+</div>
+`;
+
+exports[`Components/PercentInput ZeroRate play-test 1`] = `
+<div class="meltdown-percent-input">
+  <label class="meltdown-percent-input__label"
+         for="_r_3_"
+  >
+    Annual interest rate
+  </label>
+  <input id="_r_3_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value="0%"
+  >
+</div>
+`;

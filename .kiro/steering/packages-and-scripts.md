@@ -1,0 +1,77 @@
+# Approved Packages and Canonical Scripts
+
+This file is the single source of truth for the npm packages approved for use in the Meltdown repository and for the canonical package scripts every workspace uses. **No package outside this list may be installed, and no script outside this set may be added to a workspace `package.json`, until this file is updated first.** Amendments follow the working agreements: propose the change, record the reason and the requirement it serves here, then install.
+
+## Approved npm packages
+
+Runtime:
+
+| Package | Workspace | Purpose |
+| --- | --- | --- |
+| `react` (19.x) | app, ui | UI runtime for the single-page Meltdown App and the Component Library |
+| `react-dom` (19.x) | app | DOM rendering for the Vite SPA |
+| `recharts` | ui | Line chart comparing baseline and accelerated balance trajectories in the Payoff Chart component |
+| `typescript` | root (dev) | Language and type-checking across all workspaces |
+
+Build and development:
+
+| Package | Workspace | Purpose |
+| --- | --- | --- |
+| `vite` | app, ui | Dev server with hot reload for the app and component builds |
+| `@vitejs/plugin-react` | app | React fast-refresh wiring for Vite |
+
+Test:
+
+| Package | Workspace | Purpose |
+| --- | --- | --- |
+| `vitest` | tokens, engine, ui, app | Unit and property test runner |
+| `@testing-library/react` | ui, app | Component behavior tests (RTL) |
+| `@testing-library/dom` | ui, app | RTL peer dependency for queries and events |
+| `@testing-library/user-event` | ui, app | User-interaction tests for inputs, tabs, and Calculate |
+| `@testing-library/jest-dom` | ui, app | DOM assertions used by component tests |
+| `jsdom` | ui, app | DOM environment for Vitest component tests |
+| `fast-check` | engine, ui | Property-based tests for the engine and mask/format helpers (≥100 iterations per property) |
+| `playwright` | app | End-to-end browser tests against the running Vite app |
+| `@playwright/test` | app | Playwright test harness and config |
+
+Component development:
+
+| Package | Workspace | Purpose |
+| --- | --- | --- |
+| `storybook` | ui | Component development environment for the Component Library |
+| `@storybook/react-vite` | ui | Storybook builder for React + Vite |
+| `@storybook/test` | ui | Interaction tests inside stories |
+| `@storybook/test-runner` | ui | Headless runner executing stories as tests, including visual snapshots |
+| `@storybook/addon-essentials` | ui | Controls, actions, viewport, and docs for the Component Library stories (Requirements 4.2, 4.3) |
+| `@storybook/addon-a11y` | ui | Automated accessibility checks in stories, backing the WCAG 2.1 AA requirements 3.2 and 3.7 |
+
+Quality and gates:
+
+| Package | Workspace | Purpose |
+| --- | --- | --- |
+| `husky` | root | Git hooks hosting the pre-commit gate |
+| `lint-staged` | root | Scoped lint/format on staged files inside the pre-commit gate |
+| `eslint` | root | Static analysis across all workspaces |
+| `prettier` | root | Formatting check applied by the `format` script |
+
+Transitive dependencies pulled in by these packages are acceptable; they are not separate approvals. Type-only peer packages required by the approved list (for example `@types/react`) may be added as needed for compilation, and are recorded here when installed. Nothing else is permitted without amending this file.
+
+## Canonical package scripts
+
+The root `package.json` defines the canonical scripts; workspaces may define same-named scripts that the root scripts delegate to. These names are fixed:
+
+| Script | Command shape | What it does |
+| --- | --- | --- |
+| `dev` | `npm run dev -w @meltdown/app` | Starts the app in local development mode with change detection and hot reload via Vite (Requirement 16.1). |
+| `storybook` | `npm run storybook -w @meltdown/ui` | Starts Storybook for the Component Library on a port distinct from the app dev server (app defaults to 5173, Storybook to 6006) (Requirement 16.2). |
+| `test:unit` | `npm run test:unit -ws --if-present` | Runs every workspace's unit and property suites (Vitest, fast-check), non-watch, exiting nonzero on failure (Requirement 16.8). |
+| `test:e2e` | `npm run test:e2e -w @meltdown/app` | Runs the Playwright end-to-end browser suite against the app as rendered in a browser (Requirement 16.8). |
+| `lint` | `eslint .` | Static analysis across the whole workspace tree; part of the pre-commit gate (Requirement 16.4). |
+| `format` | `prettier --check .` | Formatting check; write-mode runs (`prettier --write`) are a local convenience, never a script that relaxes the check. |
+| `prepare` | `husky` | Installs git hooks so the pre-commit gate is active after `npm install`. |
+
+Rules:
+
+- The pre-commit gate (husky + lint-staged) applies the React code review checklist defined in `.kiro/steering/react-code-review.md`, plus ESLint/Prettier, `test:unit`, and `test:e2e`, and blocks the commit when any leg fails (Requirement 16.4).
+- The pre-merge Spec Conformance Check (`scripts/spec-conformance.sh`) verifies each implemented requirement traces to spec artifacts and passing tests, and blocks merges toward `main` on gaps (Requirement 16.5).
+- No workspace invents script aliases for these entry points; CI, hooks, and documentation reference only the canonical names.

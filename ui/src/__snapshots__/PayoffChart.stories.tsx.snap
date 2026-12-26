@@ -1,0 +1,2905 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/PayoffChart BaselineVersusAccelerated play-test 1`] = `
+<figure class="meltdown-payoff-chart">
+  <div class="meltdown-payoff-chart__visual"
+       aria-hidden="true"
+  >
+    <div class="recharts-responsive-container"
+         style="width: 100%; height: 100%; min-width: 0px;"
+    >
+      <div class="recharts-wrapper"
+           style="position: relative; cursor: default; width: 100%; height: 100%; max-height: 320px; max-width: 1214px;"
+      >
+        <svg class="recharts-surface"
+             width="1214"
+             height="320"
+             viewbox="0 0 1214 320"
+             style="width: 100%; height: 100%;"
+        >
+          <title>
+          </title>
+          <desc>
+          </desc>
+          <defs>
+            <clipPath id="recharts1-clip">
+              <rect x="96"
+                    y="26"
+                    height="240"
+                    width="1102"
+              >
+              </rect>
+            </clipPath>
+          </defs>
+          <g class="recharts-cartesian-grid">
+            <g class="recharts-cartesian-grid-horizontal">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="266"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="206"
+                    x2="1198"
+                    y2="206"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="146"
+                    x2="1198"
+                    y2="146"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="86"
+                    x2="1198"
+                    y2="86"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="1198"
+                    y2="26"
+              >
+              </line>
+            </g>
+            <g class="recharts-cartesian-grid-vertical">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="96"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="371.5"
+                    y1="26"
+                    x2="371.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="647"
+                    y1="26"
+                    x2="647"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="922.5"
+                    y1="26"
+                    x2="922.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="1198"
+                    y1="26"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+            </g>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis">
+            <line orientation="bottom"
+                  width="1102"
+                  height="30"
+                  stroke="var(--meltdown-color-text)"
+                  x="96"
+                  y="266"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="266"
+                  x2="1198"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="96"
+                      y1="272"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="96"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="96"
+                         dy="0.71em"
+                  >
+                    2026
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="371.5"
+                      y1="272"
+                      x2="371.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="371.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="371.5"
+                         dy="0.71em"
+                  >
+                    2027
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="647"
+                      y1="272"
+                      x2="647"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="647"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="647"
+                         dy="0.71em"
+                  >
+                    2028
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="922.5"
+                      y1="272"
+                      x2="922.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="922.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="922.5"
+                         dy="0.71em"
+                  >
+                    2029
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="1198"
+                      y1="272"
+                      x2="1198"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="1198"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="1198"
+                         dy="0.71em"
+                  >
+                    2030
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="-12"
+                  x="647"
+                  y="308"
+                  class="recharts-text recharts-label"
+                  text-anchor="middle"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="647"
+                     dy="0em"
+              >
+                Year
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis">
+            <line orientation="left"
+                  width="80"
+                  height="240"
+                  stroke="var(--meltdown-color-text)"
+                  x="16"
+                  y="26"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="26"
+                  x2="96"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="266"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="266"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $0
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="206"
+                      x2="96"
+                      y2="206"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="206"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $60,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="146"
+                      x2="96"
+                      y2="146"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="146"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $120,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="86"
+                      x2="96"
+                      y2="86"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="86"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $180,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="26"
+                      x2="96"
+                      y2="26"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="26"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $240,000
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="5"
+                  transform="rotate(-90, 21, 146)"
+                  x="21"
+                  y="146"
+                  class="recharts-text recharts-label"
+                  text-anchor="start"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="21"
+                     dy="0.355em"
+              >
+                Remaining balance
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-baseline)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,26C187.833,46,279.667,66,371.5,86C463.333,106,555.167,126,647,146C738.833,166,830.667,186,922.5,206C1014.333,226,1106.167,246,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-accelerated)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,66C187.833,99.333,279.667,132.667,371.5,166C463.333,199.333,555.167,266,647,266C738.833,266,830.667,266,922.5,266C1014.333,266,1106.167,266,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+        </svg>
+        <div class="recharts-legend-wrapper"
+             style="position: absolute; width: 1182px; height: auto; left: 16px; top: 8px;"
+        >
+          <ul class="recharts-default-legend"
+              style="padding: 0px; margin: 0px; text-align: center;"
+          >
+            <li class="recharts-legend-item legend-item-0"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-baseline)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-baseline);"
+              >
+                Baseline
+              </span>
+            </li>
+            <li class="recharts-legend-item legend-item-1"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-accelerated)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-accelerated);"
+              >
+                Accelerated
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="meltdown-payoff-chart__table">
+    <caption>
+      Remaining balance by year: baseline versus accelerated payoff
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">
+          Year
+        </th>
+        <th scope="col">
+          Baseline balance
+        </th>
+        <th scope="col">
+          Accelerated balance
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">
+          2026
+        </th>
+        <td>
+          $240,000.00
+        </td>
+        <td>
+          $200,000.04
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2027
+        </th>
+        <td>
+          $180,000.00
+        </td>
+        <td>
+          $100,000.08
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2028
+        </th>
+        <td>
+          $120,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2029
+        </th>
+        <td>
+          $60,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2030
+        </th>
+        <td>
+          $0.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+`;
+
+exports[`Components/PayoffChart CustomCaption play-test 1`] = `
+<figure class="meltdown-payoff-chart">
+  <div class="meltdown-payoff-chart__visual"
+       aria-hidden="true"
+  >
+    <div class="recharts-responsive-container"
+         style="width: 100%; height: 100%; min-width: 0px;"
+    >
+      <div class="recharts-wrapper"
+           style="position: relative; cursor: default; width: 100%; height: 100%; max-height: 320px; max-width: 1214px;"
+      >
+        <svg class="recharts-surface"
+             width="1214"
+             height="320"
+             viewbox="0 0 1214 320"
+             style="width: 100%; height: 100%;"
+        >
+          <title>
+          </title>
+          <desc>
+          </desc>
+          <defs>
+            <clipPath id="recharts8-clip">
+              <rect x="96"
+                    y="26"
+                    height="240"
+                    width="1102"
+              >
+              </rect>
+            </clipPath>
+          </defs>
+          <g class="recharts-cartesian-grid">
+            <g class="recharts-cartesian-grid-horizontal">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="266"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="206"
+                    x2="1198"
+                    y2="206"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="146"
+                    x2="1198"
+                    y2="146"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="86"
+                    x2="1198"
+                    y2="86"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="1198"
+                    y2="26"
+              >
+              </line>
+            </g>
+            <g class="recharts-cartesian-grid-vertical">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="96"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="371.5"
+                    y1="26"
+                    x2="371.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="647"
+                    y1="26"
+                    x2="647"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="922.5"
+                    y1="26"
+                    x2="922.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="1198"
+                    y1="26"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+            </g>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis">
+            <line orientation="bottom"
+                  width="1102"
+                  height="30"
+                  stroke="var(--meltdown-color-text)"
+                  x="96"
+                  y="266"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="266"
+                  x2="1198"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="96"
+                      y1="272"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="96"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="96"
+                         dy="0.71em"
+                  >
+                    2026
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="371.5"
+                      y1="272"
+                      x2="371.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="371.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="371.5"
+                         dy="0.71em"
+                  >
+                    2027
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="647"
+                      y1="272"
+                      x2="647"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="647"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="647"
+                         dy="0.71em"
+                  >
+                    2028
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="922.5"
+                      y1="272"
+                      x2="922.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="922.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="922.5"
+                         dy="0.71em"
+                  >
+                    2029
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="1198"
+                      y1="272"
+                      x2="1198"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="1198"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="1198"
+                         dy="0.71em"
+                  >
+                    2030
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="-12"
+                  x="647"
+                  y="308"
+                  class="recharts-text recharts-label"
+                  text-anchor="middle"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="647"
+                     dy="0em"
+              >
+                Year
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis">
+            <line orientation="left"
+                  width="80"
+                  height="240"
+                  stroke="var(--meltdown-color-text)"
+                  x="16"
+                  y="26"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="26"
+                  x2="96"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="266"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="266"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $0
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="206"
+                      x2="96"
+                      y2="206"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="206"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $60,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="146"
+                      x2="96"
+                      y2="146"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="146"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $120,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="86"
+                      x2="96"
+                      y2="86"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="86"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $180,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="26"
+                      x2="96"
+                      y2="26"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="26"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $240,000
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="5"
+                  transform="rotate(-90, 21, 146)"
+                  x="21"
+                  y="146"
+                  class="recharts-text recharts-label"
+                  text-anchor="start"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="21"
+                     dy="0.355em"
+              >
+                Remaining balance
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-baseline)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,26C187.833,46,279.667,66,371.5,86C463.333,106,555.167,126,647,146C738.833,166,830.667,186,922.5,206C1014.333,226,1106.167,246,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-accelerated)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,66C187.833,99.333,279.667,132.667,371.5,166C463.333,199.333,555.167,266,647,266C738.833,266,830.667,266,922.5,266C1014.333,266,1106.167,266,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+        </svg>
+        <div class="recharts-legend-wrapper"
+             style="position: absolute; width: 1182px; height: auto; left: 16px; top: 8px;"
+        >
+          <ul class="recharts-default-legend"
+              style="padding: 0px; margin: 0px; text-align: center;"
+          >
+            <li class="recharts-legend-item legend-item-0"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-baseline)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-baseline);"
+              >
+                Baseline
+              </span>
+            </li>
+            <li class="recharts-legend-item legend-item-1"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-accelerated)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-accelerated);"
+              >
+                Accelerated
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="meltdown-payoff-chart__table">
+    <caption>
+      Balance by year for the sample loan
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">
+          Year
+        </th>
+        <th scope="col">
+          Baseline balance
+        </th>
+        <th scope="col">
+          Accelerated balance
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">
+          2026
+        </th>
+        <td>
+          $240,000.00
+        </td>
+        <td>
+          $200,000.04
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2027
+        </th>
+        <td>
+          $180,000.00
+        </td>
+        <td>
+          $100,000.08
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2028
+        </th>
+        <td>
+          $120,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2029
+        </th>
+        <td>
+          $60,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2030
+        </th>
+        <td>
+          $0.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+`;
+
+exports[`Components/PayoffChart Mobile360 smoke-test 1`] = `
+<figure class="meltdown-payoff-chart">
+  <div class="meltdown-payoff-chart__visual"
+       aria-hidden="true"
+  >
+    <div class="recharts-responsive-container"
+         style="width: 100%; height: 100%; min-width: 0px;"
+    >
+      <div class="recharts-wrapper"
+           style="position: relative; cursor: default; width: 100%; height: 100%; max-height: 320px; max-width: 1214px;"
+      >
+        <svg class="recharts-surface"
+             width="1214"
+             height="320"
+             viewbox="0 0 1214 320"
+             style="width: 100%; height: 100%;"
+        >
+          <title>
+          </title>
+          <desc>
+          </desc>
+          <defs>
+            <clipPath id="recharts15-clip">
+              <rect x="96"
+                    y="26"
+                    height="240"
+                    width="1102"
+              >
+              </rect>
+            </clipPath>
+          </defs>
+          <g class="recharts-cartesian-grid">
+            <g class="recharts-cartesian-grid-horizontal">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="266"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="206"
+                    x2="1198"
+                    y2="206"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="146"
+                    x2="1198"
+                    y2="146"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="86"
+                    x2="1198"
+                    y2="86"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="1198"
+                    y2="26"
+              >
+              </line>
+            </g>
+            <g class="recharts-cartesian-grid-vertical">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="96"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="371.5"
+                    y1="26"
+                    x2="371.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="647"
+                    y1="26"
+                    x2="647"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="922.5"
+                    y1="26"
+                    x2="922.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="1198"
+                    y1="26"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+            </g>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis">
+            <line orientation="bottom"
+                  width="1102"
+                  height="30"
+                  stroke="var(--meltdown-color-text)"
+                  x="96"
+                  y="266"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="266"
+                  x2="1198"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="96"
+                      y1="272"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="96"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="96"
+                         dy="0.71em"
+                  >
+                    2026
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="371.5"
+                      y1="272"
+                      x2="371.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="371.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="371.5"
+                         dy="0.71em"
+                  >
+                    2027
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="647"
+                      y1="272"
+                      x2="647"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="647"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="647"
+                         dy="0.71em"
+                  >
+                    2028
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="922.5"
+                      y1="272"
+                      x2="922.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="922.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="922.5"
+                         dy="0.71em"
+                  >
+                    2029
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="1198"
+                      y1="272"
+                      x2="1198"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="1198"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="1198"
+                         dy="0.71em"
+                  >
+                    2030
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="-12"
+                  x="647"
+                  y="308"
+                  class="recharts-text recharts-label"
+                  text-anchor="middle"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="647"
+                     dy="0em"
+              >
+                Year
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis">
+            <line orientation="left"
+                  width="80"
+                  height="240"
+                  stroke="var(--meltdown-color-text)"
+                  x="16"
+                  y="26"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="26"
+                  x2="96"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="266"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="266"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $0
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="206"
+                      x2="96"
+                      y2="206"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="206"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $60,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="146"
+                      x2="96"
+                      y2="146"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="146"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $120,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="86"
+                      x2="96"
+                      y2="86"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="86"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $180,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="26"
+                      x2="96"
+                      y2="26"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="26"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $240,000
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="5"
+                  transform="rotate(-90, 21, 146)"
+                  x="21"
+                  y="146"
+                  class="recharts-text recharts-label"
+                  text-anchor="start"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="21"
+                     dy="0.355em"
+              >
+                Remaining balance
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-baseline)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,26C187.833,46,279.667,66,371.5,86C463.333,106,555.167,126,647,146C738.833,166,830.667,186,922.5,206C1014.333,226,1106.167,246,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-accelerated)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,66C187.833,99.333,279.667,132.667,371.5,166C463.333,199.333,555.167,266,647,266C738.833,266,830.667,266,922.5,266C1014.333,266,1106.167,266,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+        </svg>
+        <div class="recharts-legend-wrapper"
+             style="position: absolute; width: 1182px; height: auto; left: 16px; top: 8px;"
+        >
+          <ul class="recharts-default-legend"
+              style="padding: 0px; margin: 0px; text-align: center;"
+          >
+            <li class="recharts-legend-item legend-item-0"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-baseline)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-baseline);"
+              >
+                Baseline
+              </span>
+            </li>
+            <li class="recharts-legend-item legend-item-1"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-accelerated)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-accelerated);"
+              >
+                Accelerated
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="meltdown-payoff-chart__table">
+    <caption>
+      Remaining balance by year: baseline versus accelerated payoff
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">
+          Year
+        </th>
+        <th scope="col">
+          Baseline balance
+        </th>
+        <th scope="col">
+          Accelerated balance
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">
+          2026
+        </th>
+        <td>
+          $240,000.00
+        </td>
+        <td>
+          $200,000.04
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2027
+        </th>
+        <td>
+          $180,000.00
+        </td>
+        <td>
+          $100,000.08
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2028
+        </th>
+        <td>
+          $120,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2029
+        </th>
+        <td>
+          $60,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2030
+        </th>
+        <td>
+          $0.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+`;
+
+exports[`Components/PayoffChart Tablet768 smoke-test 1`] = `
+<figure class="meltdown-payoff-chart">
+  <div class="meltdown-payoff-chart__visual"
+       aria-hidden="true"
+  >
+    <div class="recharts-responsive-container"
+         style="width: 100%; height: 100%; min-width: 0px;"
+    >
+      <div class="recharts-wrapper"
+           style="position: relative; cursor: default; width: 100%; height: 100%; max-height: 320px; max-width: 1214px;"
+      >
+        <svg class="recharts-surface"
+             width="1214"
+             height="320"
+             viewbox="0 0 1214 320"
+             style="width: 100%; height: 100%;"
+        >
+          <title>
+          </title>
+          <desc>
+          </desc>
+          <defs>
+            <clipPath id="recharts22-clip">
+              <rect x="96"
+                    y="26"
+                    height="240"
+                    width="1102"
+              >
+              </rect>
+            </clipPath>
+          </defs>
+          <g class="recharts-cartesian-grid">
+            <g class="recharts-cartesian-grid-horizontal">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="266"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="206"
+                    x2="1198"
+                    y2="206"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="146"
+                    x2="1198"
+                    y2="146"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="86"
+                    x2="1198"
+                    y2="86"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="1198"
+                    y2="26"
+              >
+              </line>
+            </g>
+            <g class="recharts-cartesian-grid-vertical">
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="96"
+                    y1="26"
+                    x2="96"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="371.5"
+                    y1="26"
+                    x2="371.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="647"
+                    y1="26"
+                    x2="647"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="922.5"
+                    y1="26"
+                    x2="922.5"
+                    y2="266"
+              >
+              </line>
+              <line stroke="var(--meltdown-color-border)"
+                    stroke-dasharray="3 3"
+                    fill="none"
+                    x="96"
+                    y="26"
+                    width="1102"
+                    height="240"
+                    x1="1198"
+                    y1="26"
+                    x2="1198"
+                    y2="266"
+              >
+              </line>
+            </g>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis">
+            <line orientation="bottom"
+                  width="1102"
+                  height="30"
+                  stroke="var(--meltdown-color-text)"
+                  x="96"
+                  y="266"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="266"
+                  x2="1198"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="96"
+                      y1="272"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="96"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="96"
+                         dy="0.71em"
+                  >
+                    2026
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="371.5"
+                      y1="272"
+                      x2="371.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="371.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="371.5"
+                         dy="0.71em"
+                  >
+                    2027
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="647"
+                      y1="272"
+                      x2="647"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="647"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="647"
+                         dy="0.71em"
+                  >
+                    2028
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="922.5"
+                      y1="272"
+                      x2="922.5"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="922.5"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="922.5"
+                         dy="0.71em"
+                  >
+                    2029
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="var(--meltdown-color-text)"
+                      x="96"
+                      y="266"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="1198"
+                      y1="272"
+                      x2="1198"
+                      y2="266"
+                >
+                </line>
+                <text orientation="bottom"
+                      width="1102"
+                      height="30"
+                      stroke="none"
+                      x="1198"
+                      y="274"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="1198"
+                         dy="0.71em"
+                  >
+                    2030
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="-12"
+                  x="647"
+                  y="308"
+                  class="recharts-text recharts-label"
+                  text-anchor="middle"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="647"
+                     dy="0em"
+              >
+                Year
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis">
+            <line orientation="left"
+                  width="80"
+                  height="240"
+                  stroke="var(--meltdown-color-text)"
+                  x="16"
+                  y="26"
+                  class="recharts-cartesian-axis-line"
+                  fill="none"
+                  x1="96"
+                  y1="26"
+                  x2="96"
+                  y2="266"
+            >
+            </line>
+            <g class="recharts-cartesian-axis-ticks">
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="266"
+                      x2="96"
+                      y2="266"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="266"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $0
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="206"
+                      x2="96"
+                      y2="206"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="206"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $60,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="146"
+                      x2="96"
+                      y2="146"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="146"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $120,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="86"
+                      x2="96"
+                      y2="86"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="86"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $180,000
+                  </tspan>
+                </text>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis-tick">
+                <line orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="var(--meltdown-color-text)"
+                      x="16"
+                      y="26"
+                      class="recharts-cartesian-axis-tick-line"
+                      fill="none"
+                      x1="90"
+                      y1="26"
+                      x2="96"
+                      y2="26"
+                >
+                </line>
+                <text orientation="left"
+                      width="80"
+                      height="240"
+                      stroke="none"
+                      x="88"
+                      y="26"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="var(--meltdown-color-text)"
+                >
+                  <tspan x="88"
+                         dy="0.355em"
+                  >
+                    $240,000
+                  </tspan>
+                </text>
+              </g>
+            </g>
+            <text offset="5"
+                  transform="rotate(-90, 21, 146)"
+                  x="21"
+                  y="146"
+                  class="recharts-text recharts-label"
+                  text-anchor="start"
+                  fill="var(--meltdown-color-text)"
+            >
+              <tspan x="21"
+                     dy="0.355em"
+              >
+                Remaining balance
+              </tspan>
+            </text>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-baseline)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,26C187.833,46,279.667,66,371.5,86C463.333,106,555.167,126,647,146C738.833,166,830.667,186,922.5,206C1014.333,226,1106.167,246,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+          <g class="recharts-layer recharts-line">
+            <path stroke="var(--meltdown-chart-accelerated)"
+                  stroke-width="2"
+                  width="1102"
+                  height="240"
+                  fill="none"
+                  class="recharts-curve recharts-line-curve"
+                  d="M96,66C187.833,99.333,279.667,132.667,371.5,166C463.333,199.333,555.167,266,647,266C738.833,266,830.667,266,922.5,266C1014.333,266,1106.167,266,1198,266"
+            >
+            </path>
+            <g class="recharts-layer">
+            </g>
+          </g>
+        </svg>
+        <div class="recharts-legend-wrapper"
+             style="position: absolute; width: 1182px; height: auto; left: 16px; top: 8px;"
+        >
+          <ul class="recharts-default-legend"
+              style="padding: 0px; margin: 0px; text-align: center;"
+          >
+            <li class="recharts-legend-item legend-item-0"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-baseline)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-baseline);"
+              >
+                Baseline
+              </span>
+            </li>
+            <li class="recharts-legend-item legend-item-1"
+                style="display: inline-block; margin-right: 10px;"
+            >
+              <svg class="recharts-surface"
+                   width="14"
+                   height="14"
+                   viewbox="0 0 32 32"
+                   style="display: inline-block; vertical-align: middle; margin-right: 4px;"
+              >
+                <title>
+                </title>
+                <desc>
+                </desc>
+                <path stroke-width="4"
+                      fill="none"
+                      stroke="var(--meltdown-chart-accelerated)"
+                      d="M0,16h10.666666666666666
+            A5.333333333333333,5.333333333333333,0,1,1,21.333333333333332,16
+            H32M21.333333333333332,16
+            A5.333333333333333,5.333333333333333,0,1,1,10.666666666666666,16"
+                      class="recharts-legend-icon"
+                >
+                </path>
+              </svg>
+              <span class="recharts-legend-item-text"
+                    style="color: var(--meltdown-chart-accelerated);"
+              >
+                Accelerated
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="meltdown-payoff-chart__table">
+    <caption>
+      Remaining balance by year: baseline versus accelerated payoff
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">
+          Year
+        </th>
+        <th scope="col">
+          Baseline balance
+        </th>
+        <th scope="col">
+          Accelerated balance
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">
+          2026
+        </th>
+        <td>
+          $240,000.00
+        </td>
+        <td>
+          $200,000.04
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2027
+        </th>
+        <td>
+          $180,000.00
+        </td>
+        <td>
+          $100,000.08
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2028
+        </th>
+        <td>
+          $120,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2029
+        </th>
+        <td>
+          $60,000.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          2030
+        </th>
+        <td>
+          $0.00
+        </td>
+        <td>
+          $0.00
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+`;

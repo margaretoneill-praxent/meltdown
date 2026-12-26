@@ -1,0 +1,22 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/ErrorList Empty play-test 1`] = `""`;
+
+exports[`Components/ErrorList MultipleMessages play-test 1`] = `
+<ul class="meltdown-error-list">
+  <li>
+    Enter a valid dollar amount.
+  </li>
+  <li>
+    Amount cannot be negative.
+  </li>
+</ul>
+`;
+
+exports[`Components/ErrorList SingleMessage play-test 1`] = `
+<ul class="meltdown-error-list">
+  <li>
+    Please correct the required inputs.
+  </li>
+</ul>
+`;

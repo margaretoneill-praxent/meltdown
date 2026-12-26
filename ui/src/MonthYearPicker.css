@@ -1,0 +1,55 @@
+.meltdown-month-year {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-spacing-icicle);
+  color: var(--meltdown-color-text);
+}
+
+.meltdown-month-year__label {
+  font-weight: bold;
+  color: var(--meltdown-color-heading);
+}
+
+.meltdown-month-year__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--meltdown-gap-field);
+}
+
+.meltdown-month-year__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-spacing-flake);
+}
+
+.meltdown-month-year__hint {
+  color: var(--meltdown-color-text);
+}
+
+.meltdown-month-year__input {
+  box-sizing: border-box;
+  padding: var(--meltdown-padding-icicle);
+  border: 1px solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+  background: var(--meltdown-color-page);
+  color: var(--meltdown-color-text);
+  font: inherit;
+}
+
+.meltdown-month-year__input:focus-visible {
+  outline: 2px solid var(--meltdown-color-focus-ring);
+  outline-offset: var(--meltdown-spacing-flake);
+}
+
+.meltdown-month-year__input[aria-invalid="true"] {
+  border-color: var(--meltdown-color-text);
+  border-width: 2px;
+}
+
+.meltdown-month-year__errors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--meltdown-color-text);
+  font-weight: bold;
+}
