@@ -1,290 +1,599 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Components/MonthYearPicker Empty smoke-test 1`] = `
-<div class="meltdown-month-year">
-  <label class="meltdown-month-year__label"
-         for="_r_0_-native"
-  >
-    Reference month
-  </label>
-  <div class="meltdown-month-year__controls">
-    <input id="_r_0_-native"
-           class="meltdown-month-year__input"
-           min="1900-01"
-           max="2200-12"
-           type="month"
-           value
+<div style="min-height: 22rem; max-width: 24rem;">
+  <div class="meltdown-month-year">
+    <label class="meltdown-month-year__label"
+           for="_r_0_"
     >
+      Reference month
+    </label>
     <div class="meltdown-month-year__field">
-      <label class="meltdown-month-year__hint"
-             for="_r_0_-typed"
-      >
-        Reference month, or type mm/yyyy
-      </label>
-      <input id="_r_0_-typed"
+      <input id="_r_0_"
              class="meltdown-month-year__input"
              inputmode="numeric"
              autocomplete="off"
-             placeholder="mm/yyyy"
+             placeholder="MM/YYYY"
              type="text"
              value
       >
+      <button type="button"
+              class="meltdown-month-year__calendar"
+              aria-label="Choose month and year"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+      >
+        <svg class="meltdown-month-year__icon"
+             viewbox="0 0 20 20"
+             aria-hidden="true"
+             focusable="false"
+        >
+          <rect x="2.5"
+                y="4"
+                width="15"
+                height="13"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </rect>
+          <line x1="2.5"
+                y1="8"
+                x2="17.5"
+                y2="8"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </line>
+          <line x1="6.5"
+                y1="2"
+                x2="6.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+          <line x1="13.5"
+                y1="2"
+                x2="13.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+        </svg>
+      </button>
     </div>
   </div>
 </div>
 `;
 
 exports[`Components/MonthYearPicker ErrorState play-test 1`] = `
-<div class="meltdown-month-year">
-  <label class="meltdown-month-year__label"
-         for="_r_4_-native"
-  >
-    Reference month
-  </label>
-  <div class="meltdown-month-year__controls">
-    <input id="_r_4_-native"
-           class="meltdown-month-year__input"
-           min="1900-01"
-           max="2200-12"
-           type="month"
-           value
-           aria-invalid="true"
-           aria-describedby="_r_4_-errors"
+<div style="min-height: 22rem; max-width: 24rem;">
+  <div class="meltdown-month-year">
+    <label class="meltdown-month-year__label"
+           for="_r_4_"
     >
+      Reference month
+    </label>
     <div class="meltdown-month-year__field">
-      <label class="meltdown-month-year__hint"
-             for="_r_4_-typed"
-      >
-        Reference month, or type mm/yyyy
-      </label>
-      <input id="_r_4_-typed"
+      <input id="_r_4_"
              class="meltdown-month-year__input"
              inputmode="numeric"
              autocomplete="off"
-             placeholder="mm/yyyy"
+             placeholder="MM/YYYY"
              type="text"
              value="13/2027"
              aria-invalid="true"
              aria-describedby="_r_4_-errors"
       >
-    </div>
-  </div>
-  <ul id="_r_4_-errors"
-      role="list"
-      class="meltdown-error-list"
-  >
-    <li class="meltdown-error-list__item">
-      <svg class="meltdown-error-list__icon"
-           viewbox="0 0 20 20"
-           aria-hidden="true"
-           focusable="false"
+      <button type="button"
+              class="meltdown-month-year__calendar"
+              aria-label="Choose month and year"
+              aria-haspopup="dialog"
+              aria-expanded="false"
       >
-        <circle cx="10"
-                cy="10"
-                r="9"
+        <svg class="meltdown-month-year__icon"
+             viewbox="0 0 20 20"
+             aria-hidden="true"
+             focusable="false"
+        >
+          <rect x="2.5"
+                y="4"
+                width="15"
+                height="13"
+                rx="2"
                 fill="none"
                 stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </rect>
+          <line x1="2.5"
+                y1="8"
+                x2="17.5"
+                y2="8"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </line>
+          <line x1="6.5"
+                y1="2"
+                x2="6.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+          <line x1="13.5"
+                y1="2"
+                x2="13.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+        </svg>
+      </button>
+    </div>
+    <ul id="_r_4_-errors"
+        role="list"
+        class="meltdown-error-list"
+    >
+      <li class="meltdown-error-list__item">
+        <svg class="meltdown-error-list__icon"
+             viewbox="0 0 20 20"
+             aria-hidden="true"
+             focusable="false"
+        >
+          <circle cx="10"
+                  cy="10"
+                  r="9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+          >
+          </circle>
+          <line x1="10"
+                y1="5.5"
+                x2="10"
+                y2="11"
+                stroke="currentColor"
                 stroke-width="2"
-        >
-        </circle>
-        <line x1="10"
-              y1="5.5"
-              x2="10"
-              y2="11"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-        >
-        </line>
-        <circle cx="10"
-                cy="14.5"
-                r="1.25"
-                fill="currentColor"
-        >
-        </circle>
-      </svg>
-      <span>
-        Enter a month from 1 to 12 and a year from 1900 to 2200, as mm/yyyy.
-      </span>
-    </li>
-  </ul>
+                stroke-linecap="round"
+          >
+          </line>
+          <circle cx="10"
+                  cy="14.5"
+                  r="1.25"
+                  fill="currentColor"
+          >
+          </circle>
+        </svg>
+        <span>
+          Enter a month from 1 to 12 and a year from 1900 to 2200, as MM/YYYY.
+        </span>
+      </li>
+    </ul>
+  </div>
 </div>
 `;
 
 exports[`Components/MonthYearPicker Filled play-test 1`] = `
-<div class="meltdown-month-year">
-  <label class="meltdown-month-year__label"
-         for="_r_1_-native"
-  >
-    Reference month
-  </label>
-  <div class="meltdown-month-year__controls">
-    <input id="_r_1_-native"
-           class="meltdown-month-year__input"
-           min="1900-01"
-           max="2200-12"
-           type="month"
-           value="2027-03"
+<div style="min-height: 22rem; max-width: 24rem;">
+  <div class="meltdown-month-year">
+    <label class="meltdown-month-year__label"
+           for="_r_1_"
     >
+      Reference month
+    </label>
     <div class="meltdown-month-year__field">
-      <label class="meltdown-month-year__hint"
-             for="_r_1_-typed"
-      >
-        Reference month, or type mm/yyyy
-      </label>
-      <input id="_r_1_-typed"
+      <input id="_r_1_"
              class="meltdown-month-year__input"
              inputmode="numeric"
              autocomplete="off"
-             placeholder="mm/yyyy"
+             placeholder="MM/YYYY"
              type="text"
              value="03/2027"
       >
+      <button type="button"
+              class="meltdown-month-year__calendar"
+              aria-label="Choose month and year"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+      >
+        <svg class="meltdown-month-year__icon"
+             viewbox="0 0 20 20"
+             aria-hidden="true"
+             focusable="false"
+        >
+          <rect x="2.5"
+                y="4"
+                width="15"
+                height="13"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </rect>
+          <line x1="2.5"
+                y1="8"
+                x2="17.5"
+                y2="8"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </line>
+          <line x1="6.5"
+                y1="2"
+                x2="6.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+          <line x1="13.5"
+                y1="2"
+                x2="13.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+        </svg>
+      </button>
     </div>
   </div>
 </div>
 `;
 
 exports[`Components/MonthYearPicker Focused play-test 1`] = `
-<div class="meltdown-month-year">
-  <label class="meltdown-month-year__label"
-         for="_r_5_-native"
-  >
-    Reference month
-  </label>
-  <div class="meltdown-month-year__controls">
-    <input id="_r_5_-native"
-           class="meltdown-month-year__input"
-           min="1900-01"
-           max="2200-12"
-           type="month"
-           value
+<div style="min-height: 22rem; max-width: 24rem;">
+  <div class="meltdown-month-year">
+    <label class="meltdown-month-year__label"
+           for="_r_5_"
     >
+      Reference month
+    </label>
     <div class="meltdown-month-year__field">
-      <label class="meltdown-month-year__hint"
-             for="_r_5_-typed"
-      >
-        Reference month, or type mm/yyyy
-      </label>
-      <input id="_r_5_-typed"
+      <input id="_r_5_"
              class="meltdown-month-year__input"
              inputmode="numeric"
              autocomplete="off"
-             placeholder="mm/yyyy"
+             placeholder="MM/YYYY"
              type="text"
              value
       >
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Components/MonthYearPicker InvalidEntry play-test 1`] = `
-<div class="meltdown-month-year">
-  <label class="meltdown-month-year__label"
-         for="_r_3_-native"
-  >
-    Reference month
-  </label>
-  <div class="meltdown-month-year__controls">
-    <input id="_r_3_-native"
-           class="meltdown-month-year__input"
-           min="1900-01"
-           max="2200-12"
-           type="month"
-           value
-           aria-invalid="true"
-           aria-describedby="_r_3_-errors"
-    >
-    <div class="meltdown-month-year__field">
-      <label class="meltdown-month-year__hint"
-             for="_r_3_-typed"
+      <button type="button"
+              class="meltdown-month-year__calendar"
+              aria-label="Choose month and year"
+              aria-haspopup="dialog"
+              aria-expanded="false"
       >
-        Reference month, or type mm/yyyy
-      </label>
-      <input id="_r_3_-typed"
-             class="meltdown-month-year__input"
-             inputmode="numeric"
-             autocomplete="off"
-             placeholder="mm/yyyy"
-             type="text"
-             value="13/2027"
-             aria-invalid="true"
-             aria-describedby="_r_3_-errors"
-      >
-    </div>
-  </div>
-  <ul id="_r_3_-errors"
-      role="list"
-      class="meltdown-error-list"
-  >
-    <li class="meltdown-error-list__item">
-      <svg class="meltdown-error-list__icon"
-           viewbox="0 0 20 20"
-           aria-hidden="true"
-           focusable="false"
-      >
-        <circle cx="10"
-                cy="10"
-                r="9"
+        <svg class="meltdown-month-year__icon"
+             viewbox="0 0 20 20"
+             aria-hidden="true"
+             focusable="false"
+        >
+          <rect x="2.5"
+                y="4"
+                width="15"
+                height="13"
+                rx="2"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
-        >
-        </circle>
-        <line x1="10"
-              y1="5.5"
-              x2="10"
-              y2="11"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-        >
-        </line>
-        <circle cx="10"
-                cy="14.5"
-                r="1.25"
-                fill="currentColor"
-        >
-        </circle>
-      </svg>
-      <span>
-        Enter a month from 1 to 12 and a year from 1900 to 2200, as mm/yyyy.
-      </span>
-    </li>
-  </ul>
+                stroke-width="1.5"
+          >
+          </rect>
+          <line x1="2.5"
+                y1="8"
+                x2="17.5"
+                y2="8"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </line>
+          <line x1="6.5"
+                y1="2"
+                x2="6.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+          <line x1="13.5"
+                y1="2"
+                x2="13.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+        </svg>
+      </button>
+    </div>
+  </div>
 </div>
 `;
 
-exports[`Components/MonthYearPicker TypedEntry play-test 1`] = `
-<div class="meltdown-month-year">
-  <label class="meltdown-month-year__label"
-         for="_r_2_-native"
-  >
-    Reference month
-  </label>
-  <div class="meltdown-month-year__controls">
-    <input id="_r_2_-native"
-           class="meltdown-month-year__input"
-           min="1900-01"
-           max="2200-12"
-           type="month"
-           value="2027-03"
+exports[`Components/MonthYearPicker PickerOpen play-test 1`] = `
+<div style="min-height: 22rem; max-width: 24rem;">
+  <div class="meltdown-month-year">
+    <label class="meltdown-month-year__label"
+           for="_r_3_"
     >
+      Reference month
+    </label>
     <div class="meltdown-month-year__field">
-      <label class="meltdown-month-year__hint"
-             for="_r_2_-typed"
-      >
-        Reference month, or type mm/yyyy
-      </label>
-      <input id="_r_2_-typed"
+      <input id="_r_3_"
              class="meltdown-month-year__input"
              inputmode="numeric"
              autocomplete="off"
-             placeholder="mm/yyyy"
+             placeholder="MM/YYYY"
              type="text"
              value="03/2027"
       >
+      <button type="button"
+              class="meltdown-month-year__calendar"
+              aria-label="Choose month and year"
+              aria-haspopup="dialog"
+              aria-expanded="true"
+              aria-controls="_r_3_-popover"
+      >
+        <svg class="meltdown-month-year__icon"
+             viewbox="0 0 20 20"
+             aria-hidden="true"
+             focusable="false"
+        >
+          <rect x="2.5"
+                y="4"
+                width="15"
+                height="13"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </rect>
+          <line x1="2.5"
+                y1="8"
+                x2="17.5"
+                y2="8"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </line>
+          <line x1="6.5"
+                y1="2"
+                x2="6.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+          <line x1="13.5"
+                y1="2"
+                x2="13.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+        </svg>
+      </button>
+      <div id="_r_3_-popover"
+           class="meltdown-month-year__popover"
+           role="dialog"
+           aria-modal="false"
+           aria-label="Reference month: choose month and year"
+      >
+        <div class="meltdown-month-year__nav">
+          <button type="button"
+                  class="meltdown-month-year__year-button"
+                  aria-label="Previous year"
+          >
+            <span aria-hidden="true">
+              ‹
+            </span>
+          </button>
+          <span class="meltdown-month-year__year"
+                aria-live="polite"
+          >
+            2027
+          </span>
+          <button type="button"
+                  class="meltdown-month-year__year-button"
+                  aria-label="Next year"
+          >
+            <span aria-hidden="true">
+              ›
+            </span>
+          </button>
+        </div>
+        <div class="meltdown-month-year__grid"
+             role="group"
+             aria-label="Months of 2027"
+        >
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="January 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Jan
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="February 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Feb
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="March 2027"
+                  aria-pressed="true"
+                  tabindex="0"
+          >
+            Mar
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="April 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Apr
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="May 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            May
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="June 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Jun
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="July 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Jul
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="August 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Aug
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="September 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Sep
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="October 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Oct
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="November 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Nov
+          </button>
+          <button type="button"
+                  class="meltdown-month-year__month"
+                  aria-label="December 2027"
+                  aria-pressed="false"
+                  tabindex="-1"
+          >
+            Dec
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/MonthYearPicker TypingFormatsLive play-test 1`] = `
+<div style="min-height: 22rem; max-width: 24rem;">
+  <div class="meltdown-month-year">
+    <label class="meltdown-month-year__label"
+           for="_r_2_"
+    >
+      Reference month
+    </label>
+    <div class="meltdown-month-year__field">
+      <input id="_r_2_"
+             class="meltdown-month-year__input"
+             inputmode="numeric"
+             autocomplete="off"
+             placeholder="MM/YYYY"
+             type="text"
+             value="03/2027"
+      >
+      <button type="button"
+              class="meltdown-month-year__calendar"
+              aria-label="Choose month and year"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+      >
+        <svg class="meltdown-month-year__icon"
+             viewbox="0 0 20 20"
+             aria-hidden="true"
+             focusable="false"
+        >
+          <rect x="2.5"
+                y="4"
+                width="15"
+                height="13"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </rect>
+          <line x1="2.5"
+                y1="8"
+                x2="17.5"
+                y2="8"
+                stroke="currentColor"
+                stroke-width="1.5"
+          >
+          </line>
+          <line x1="6.5"
+                y1="2"
+                x2="6.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+          <line x1="13.5"
+                y1="2"
+                x2="13.5"
+                y2="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+          >
+          </line>
+        </svg>
+      </button>
     </div>
   </div>
 </div>

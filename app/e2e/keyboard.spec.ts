@@ -12,8 +12,6 @@ interface Focused {
   outlineStyle: string;
   outlineWidth: number;
   focusVisible: boolean;
-  /** The month control's calendar button is a browser-drawn sub-control. */
-  nativeSubControl: boolean;
 }
 
 async function focused(page: Page): Promise<Focused> {
@@ -28,9 +26,6 @@ async function focused(page: Page): Promise<Focused> {
       outlineStyle: style.outlineStyle,
       outlineWidth: parseFloat(style.outlineWidth),
       focusVisible: el.matches(":focus-visible"),
-      nativeSubControl:
-        (el as HTMLInputElement).type === "month" &&
-        !el.matches(":focus-visible"),
     };
   });
 }
@@ -56,12 +51,9 @@ test("the whole flow works by keyboard with a visible focus ring at every stop (
     const f = await focused(page);
 
     // Every keyboard focus stop shows a visible outline (Req 3.7).
-    // The browser draws its own indicator on the month control's calendar button.
-    if (!f.nativeSubControl) {
-      expect(f.focusVisible, `focus-visible at "${f.label}"`).toBe(true);
-      expect(f.outlineStyle, `focus style at "${f.label}"`).not.toBe("none");
-      expect(f.outlineWidth, `focus width at "${f.label}"`).toBeGreaterThan(0);
-    }
+    expect(f.focusVisible, `focus-visible at "${f.label}"`).toBe(true);
+    expect(f.outlineStyle, `focus style at "${f.label}"`).not.toBe("none");
+    expect(f.outlineWidth, `focus width at "${f.label}"`).toBeGreaterThan(0);
 
     if (f.role === "tab") {
       sawTab = true;

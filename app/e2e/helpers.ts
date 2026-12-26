@@ -101,7 +101,7 @@ export async function fillShared(page: Page, s: Scenario): Promise<void> {
   }
   await page
     .getByLabel("Reference month and year (optional)", { exact: true })
-    .fill(`${String(s.refYear)}-${String(s.refMonth).padStart(2, "0")}`);
+    .fill(`${String(s.refMonth).padStart(2, "0")}/${String(s.refYear)}`);
 }
 
 export async function fillExtra(page: Page, dollars: number): Promise<void> {

@@ -831,6 +831,11 @@
         "executionId": "2b532dfa-2c9e-4207-8d70-9683bd0e4990",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798324736697
+      },
+      {
+        "executionId": "a6beae4f-64f9-4e31-98e3-86acd09ce3e4",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798327197452
       }
     ],
     "6.11 Rebuild MonthYearPicker as one masked `MM/YYYY` field with a calendar button and month-grid popover (previous/next year, arrow keys, Enter, Escape, focus returned to the field), with the Property 16 property test file and component tests and stories written first. _Property 16; Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_": [
@@ -918,6 +923,18 @@
         "executionId": "bc9f9ac1-8e9c-4509-a1a0-f275f65708b4",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798326927300
+      },
+      {
+        "executionId": "bc9f9ac1-8e9c-4509-a1a0-f275f65708b4",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798327140634
+      }
+    ],
+    "6.11 Rebuild MonthYearPicker as one masked `MM/YYYY` field with a calendar button and month-grid popover (previous/next year, arrow keys, Enter, Escape, focus returned to the field), with the Property 16 property test file, component tests and stories, and a Playwright E2E spec that types `032027` into the app's reference month field and sees `03/2027`, then picks a month in the popover by mouse and by keyboard and sees the field update, all written first. _Property 16; Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 16.8_": [
+      {
+        "executionId": "a6beae4f-64f9-4e31-98e3-86acd09ce3e4",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798327224486
       }
     ]
   }

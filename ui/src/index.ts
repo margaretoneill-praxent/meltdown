@@ -2,7 +2,12 @@ export { maskDecimalInput } from "./mask";
 export { formatMoney, parseMoney } from "./money";
 export { MoneyInput } from "./MoneyInput";
 export type { MoneyInputProps } from "./MoneyInput";
-export { MonthYearPicker, parseMonthYear } from "./MonthYearPicker";
+export {
+  MonthYearPicker,
+  formatMonthYear,
+  maskMonthYear,
+  parseMonthYear,
+} from "./MonthYearPicker";
 export type { MonthYear, MonthYearPickerProps } from "./MonthYearPicker";
 export { formatPercent, parsePercent } from "./percent";
 export { PercentInput } from "./PercentInput";

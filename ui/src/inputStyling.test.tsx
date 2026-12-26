@@ -186,15 +186,15 @@ describe("inputs link their error list by id (Req 5.3, 6.3, 7.5)", () => {
     expect(input.getAttribute("aria-describedby")).toBe(list.id);
   });
 
-  it("MonthYearPicker shows the shared ErrorList with icon and links both inputs", async () => {
+  it("MonthYearPicker shows the shared ErrorList with icon and links the field", async () => {
     const user = userEvent.setup();
     render(<MonthYearPicker label="Reference month" onChange={() => {}} />);
-    await user.type(screen.getByPlaceholderText("mm/yyyy"), "13/2027");
+    await user.type(screen.getByLabelText("Reference month"), "13/2027");
     const list = screen.getByRole("list");
     expect(list).toHaveClass("meltdown-error-list");
     expect(list.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     expect(
-      screen.getByPlaceholderText("mm/yyyy").getAttribute("aria-describedby"),
+      screen.getByLabelText("Reference month").getAttribute("aria-describedby"),
     ).toBe(list.id);
   });
 });

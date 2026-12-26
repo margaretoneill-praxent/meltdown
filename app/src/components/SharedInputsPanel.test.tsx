@@ -36,9 +36,14 @@ describe("SharedInputsPanel fields (Req 2.2)", () => {
     ]) {
       expect(screen.getByLabelText(name)).toBeInTheDocument();
     }
+    const reference = screen.getByLabelText(
+      "Reference month and year (optional)",
+    );
+    expect(reference).toHaveAttribute("type", "text");
+    expect(reference).toHaveAttribute("placeholder", "MM/YYYY");
     expect(
-      screen.getByLabelText("Reference month and year (optional)"),
-    ).toHaveAttribute("type", "month");
+      screen.getByRole("button", { name: "Choose month and year" }),
+    ).toBeInTheDocument();
   });
 
   it("groups fields in labeled fieldsets (Req 2.2)", () => {
@@ -121,7 +126,10 @@ describe("SharedInputsPanel shared state wiring (Req 2.5)", () => {
   it("emits a reference month (Req 2.2) and year from the picker", async () => {
     const user = userEvent.setup();
     render(<Harness />);
-    await user.type(screen.getByLabelText(/or type mm\/yyyy/), "03/2026");
+    await user.type(
+      screen.getByLabelText("Reference month and year (optional)"),
+      "032026",
+    );
     expect(stateOf().reference).toEqual({ month: 3, year: 2026 });
   });
 

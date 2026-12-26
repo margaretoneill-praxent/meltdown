@@ -64,7 +64,7 @@ test("inputs are restored after a reload (Req 1.2, 1.3)", async ({ page }) => {
   await expect(page.getByLabel(/Loan term in months/)).toHaveValue("360");
   await expect(
     page.getByLabel("Reference month and year (optional)", { exact: true }),
-  ).toHaveValue("2025-01");
+  ).toHaveValue("01/2025");
   await expect(page.getByLabel("Extra principal per month")).toHaveValue(
     "$200.00",
   );
@@ -127,9 +127,6 @@ test("Clear all inputs empties every field and removes the storage key (Req 2.6)
   }
   await expect(
     page.getByLabel("Reference month and year (optional)", { exact: true }),
-  ).toHaveValue("");
-  await expect(
-    page.getByLabel(/Reference month and year.*mm\/yyyy/),
   ).toHaveValue("");
   await expect
     .poll(() => page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY))

@@ -1,214 +1,410 @@
 import { useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import fc from "fast-check";
-import { MonthYearPicker, parseMonthYear } from "./MonthYearPicker";
+import { describe, expect, it, vi } from "vitest";
+import { MonthYearPicker } from "./MonthYearPicker";
 
 type MY = { month: number; year: number } | null;
 
+const NOW = new Date(2026, 4, 15); // May 2026
+
 function setup(initial?: MY) {
   const onChange = vi.fn<(v: MY) => void>();
-  render(
+  const view = render(
     <MonthYearPicker
       label="Reference month"
       value={initial}
       onChange={onChange}
+      now={NOW}
     />,
   );
-  const native = screen.getByLabelText("Reference month") as HTMLInputElement;
-  const typed = screen.getByLabelText(/or type mm\/yyyy/i) as HTMLInputElement;
-  return { onChange, native, typed };
+  const field = screen.getByLabelText("Reference month") as HTMLInputElement;
+  return { onChange, field, ...view };
 }
 
-describe("parseMonthYear (Req 7.2, 7.3, 7.4)", () => {
-  it("accepts mm/yyyy and m/yyyy", () => {
-    expect(parseMonthYear("03/2026")).toEqual({ month: 3, year: 2026 });
-    expect(parseMonthYear("3/2026")).toEqual({ month: 3, year: 2026 });
-    expect(parseMonthYear(" 12/1900 ")).toEqual({ month: 12, year: 1900 });
-    expect(parseMonthYear("1/2200")).toEqual({ month: 1, year: 2200 });
-  });
+const calendarButton = () =>
+  screen.getByRole("button", { name: "Choose month and year" });
 
-  it("rejects out-of-range and malformed text", () => {
-    for (const bad of [
-      "",
-      "13/2026",
-      "0/2026",
-      "00/2026",
-      "3/26",
-      "3/1899",
-      "3/2201",
-      "3-2026",
-      "ab/cdef",
-      "3/20266",
-      "003/2026",
-    ]) {
-      expect(parseMonthYear(bad)).toBeNull();
-    }
-  });
-
-  it("round-trips every valid month and year (Req 7.4)", () => {
-    fc.assert(
-      fc.property(
-        fc.integer({ min: 1, max: 12 }),
-        fc.integer({ min: 1900, max: 2200 }),
-        (month, year) => {
-          const text = `${String(month).padStart(2, "0")}/${year}`;
-          expect(parseMonthYear(text)).toEqual({ month, year });
-        },
-      ),
-      { numRuns: 100 },
-    );
-  });
-});
-
-describe("MonthYearPicker native control (Req 7.1)", () => {
-  it("renders a labeled native input of type month", () => {
-    const { native } = setup();
-    expect(native.type).toBe("month");
+describe("MonthYearPicker is one masked field (Req 7.1)", () => {
+  it("renders a single labeled text field with the MM/YYYY placeholder and no native month input", () => {
+    const { field, container } = setup();
+    expect(screen.getAllByRole("textbox")).toHaveLength(1);
+    expect(field.type).toBe("text");
+    expect(field).toHaveAttribute("placeholder", "MM/YYYY");
+    expect(field).toHaveAttribute("inputmode", "numeric");
+    expect(container.querySelector('input[type="month"]')).toBeNull();
+    expect(screen.queryByLabelText(/or type/i)).toBeNull();
     expect(screen.getByText("Reference month").tagName).toBe("LABEL");
   });
 
-  it("emits a month/year object when a month is selected (Req 7.4)", () => {
-    const { native, onChange } = setup();
-    fireEvent.change(native, { target: { value: "2026-03" } });
-    expect(onChange).toHaveBeenLastCalledWith({ month: 3, year: 2026 });
+  it("has a calendar button named 'Choose month and year' (Req 7.1)", () => {
+    setup();
+    expect(calendarButton()).toHaveAttribute("type", "button");
   });
 
-  it("emits null without an error when the native value is cleared", () => {
-    const { native, onChange } = setup({ month: 3, year: 2026 });
-    fireEvent.change(native, { target: { value: "" } });
+  it("shows the supplied value as MM/YYYY (Req 7.1)", () => {
+    const { field } = setup({ month: 7, year: 2031 });
+    expect(field.value).toBe("07/2031");
+  });
+});
+
+describe("MonthYearPicker typing (Req 7.2, 7.6)", () => {
+  it("formats key by key: 0, 03/, 03/2, 03/20, 03/202, 03/2027 (Req 7.2)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.click(field);
+    const steps: Array<[string, string]> = [
+      ["0", "0"],
+      ["3", "03/"],
+      ["2", "03/2"],
+      ["0", "03/20"],
+      ["2", "03/202"],
+      ["7", "03/2027"],
+    ];
+    for (const [key, expected] of steps) {
+      await user.keyboard(key);
+      expect(field.value).toBe(expected);
+    }
+  });
+
+  it("turns a first digit 2 to 9 into 0N/ (Req 7.2)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.type(field, "3");
+    expect(field.value).toBe("03/");
+  });
+
+  it("ignores letters, extra digits, and a doubled slash (Req 7.2)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.type(field, "03a/");
+    expect(field.value).toBe("03/");
+    await user.type(field, "20279/x");
+    expect(field.value).toBe("03/2027");
+  });
+
+  it("emits null while incomplete and the value once complete (Req 7.2, 7.6)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setup();
+    await user.type(field, "03/202");
     expect(onChange).toHaveBeenLastCalledWith(null);
+    await user.type(field, "7");
+    expect(onChange).toHaveBeenLastCalledWith({ month: 3, year: 2027 });
+  });
+
+  it.each(["3/2027", "03/2027", "032027"])(
+    "pastes %j as 03/2027 (Req 7.2)",
+    async (pasted) => {
+      const user = userEvent.setup();
+      const { field, onChange } = setup();
+      await user.click(field);
+      await user.paste(pasted);
+      expect(field.value).toBe("03/2027");
+      expect(onChange).toHaveBeenLastCalledWith({ month: 3, year: 2027 });
+    },
+  );
+
+  it("backspace over the slash deletes the month digit before it (Req 7.2)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.type(field, "03");
+    expect(field.value).toBe("03/");
+    await user.keyboard("{Backspace}");
+    expect(field.value).toBe("0");
+  });
+
+  it("backspace over a mid-field slash deletes the month digit and keeps the caret (Req 7.2)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup({ month: 3, year: 2027 });
+    field.focus();
+    field.setSelectionRange(3, 3);
+    await user.keyboard("{Backspace}");
+    expect(field.value).toBe("02/027");
+    expect(field.selectionStart).toBe(1);
+  });
+
+  it("keeps the caret after the typed digit when editing mid-field (Req 7.2)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup({ month: 3, year: 2027 });
+    field.focus();
+    field.setSelectionRange(5, 5);
+    await user.keyboard("9");
+    expect(field.value).toBe("03/2092");
+    expect(field.selectionStart).toBe(6);
+  });
+});
+
+describe("MonthYearPicker error state (Req 7.5)", () => {
+  it("flags an incomplete entry on blur through the shared ErrorList (Req 7.5)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.type(field, "03/20");
     expect(screen.queryByRole("list")).toBeNull();
-  });
-
-  it("shows the supplied value in both controls", () => {
-    const { native, typed } = setup({ month: 7, year: 2031 });
-    expect(native.value).toBe("2031-07");
-    expect(typed.value).toBe("07/2031");
-  });
-});
-
-describe("MonthYearPicker typed entry (Req 7.2, 7.4)", () => {
-  it("treats typed mm/yyyy like a native selection and syncs the native control", async () => {
-    const user = userEvent.setup();
-    const { native, typed, onChange } = setup();
-    await user.type(typed, "03/2026");
-    expect(onChange).toHaveBeenLastCalledWith({ month: 3, year: 2026 });
-    expect(native.value).toBe("2026-03");
-  });
-
-  it("accepts m/yyyy", async () => {
-    const user = userEvent.setup();
-    const { typed, onChange } = setup();
-    await user.type(typed, "3/2026");
-    expect(onChange).toHaveBeenLastCalledWith({ month: 3, year: 2026 });
-  });
-
-  it("syncs the typed control when the native control changes", () => {
-    const { native, typed } = setup();
-    fireEvent.change(native, { target: { value: "2027-11" } });
-    expect(typed.value).toBe("11/2027");
-  });
-});
-
-describe("MonthYearPicker error state (Req 7.3)", () => {
-  it("flags an invalid typed entry, links the message, and emits null", async () => {
-    const user = userEvent.setup();
-    const { typed, native, onChange } = setup();
-    await user.type(typed, "13/2026");
-    expect(onChange).toHaveBeenLastCalledWith(null);
-    expect(typed).toHaveAttribute("aria-invalid", "true");
-    expect(native).toHaveAttribute("aria-invalid", "true");
+    await user.tab();
+    await user.tab();
     const list = screen.getByRole("list");
+    expect(list).toHaveClass("meltdown-error-list");
     expect(list).toHaveTextContent(/month/i);
-    expect(typed.getAttribute("aria-describedby")).toBe(list.id);
-    expect(native.getAttribute("aria-describedby")).toBe(list.id);
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(field.getAttribute("aria-describedby")).toBe(list.id);
   });
 
-  it("rejects years outside 1900 to 2200", async () => {
-    const user = userEvent.setup();
-    const { typed, onChange } = setup();
-    await user.type(typed, "03/2300");
-    expect(onChange).toHaveBeenLastCalledWith(null);
-    expect(screen.getByRole("list")).toBeInTheDocument();
-  });
+  it.each(["00/2026", "13/2026", "03/1899", "03/2201"])(
+    "flags %j as invalid and emits null (Req 7.5, 7.6)",
+    async (text) => {
+      const user = userEvent.setup();
+      const { field, onChange } = setup();
+      await user.type(field, text);
+      await user.tab();
+      expect(onChange).toHaveBeenLastCalledWith(null);
+      expect(screen.getByRole("list")).toBeInTheDocument();
+      expect(field).toHaveAttribute("aria-invalid", "true");
+    },
+  );
 
-  it("clears the error once the entry becomes valid", async () => {
+  it("clears the error once the entry becomes valid (Req 7.5)", async () => {
     const user = userEvent.setup();
-    const { typed, onChange } = setup();
-    await user.type(typed, "13/2026");
-    await user.clear(typed);
-    await user.type(typed, "12/2026");
+    const { field, onChange } = setup();
+    await user.type(field, "13/2026");
+    await user.clear(field);
+    await user.type(field, "12/2026");
     expect(screen.queryByRole("list")).toBeNull();
-    expect(typed).not.toHaveAttribute("aria-invalid", "true");
+    expect(field).not.toHaveAttribute("aria-invalid", "true");
     expect(onChange).toHaveBeenLastCalledWith({ month: 12, year: 2026 });
   });
 
-  it("clears the error when a month is picked natively", async () => {
+  it("does not flag an empty field on blur (Req 7.5)", async () => {
     const user = userEvent.setup();
-    const { typed, native } = setup();
-    await user.type(typed, "99/2026");
-    fireEvent.change(native, { target: { value: "2026-05" } });
-    expect(screen.queryByRole("list")).toBeNull();
-    expect(typed.value).toBe("05/2026");
-  });
-
-  it("does not flag an empty typed entry", async () => {
-    const user = userEvent.setup();
-    const { typed, onChange } = setup();
-    await user.type(typed, "3");
-    await user.clear(typed);
-    expect(onChange).toHaveBeenLastCalledWith(null);
+    const { field } = setup();
+    await user.click(field);
+    await user.tab();
     expect(screen.queryByRole("list")).toBeNull();
   });
 });
 
-describe("MonthYearPicker controlled value (Req 7.4)", () => {
+describe("MonthYearPicker popover (Req 7.3, 7.4)", () => {
+  it("toggles a non-modal dialog from the calendar button (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setup();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(calendarButton()).toHaveAttribute("aria-expanded", "false");
+    await user.click(calendarButton());
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveAttribute("aria-modal", "false");
+    expect(dialog).toHaveAccessibleName();
+    expect(calendarButton()).toHaveAttribute("aria-expanded", "true");
+    await user.click(calendarButton());
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("shows year navigation and twelve month buttons named with month and year (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    expect(screen.getByText("2027")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Previous year" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Next year" }),
+    ).toBeInTheDocument();
+    const months = screen
+      .getAllByRole("button", { name: /\d{4}$/ })
+      .filter((b) => b.closest("[role=dialog]"));
+    expect(months).toHaveLength(12);
+    expect(screen.getByRole("button", { name: "March 2027" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "April 2027" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+  });
+
+  it("opens on the field's value and focuses the selected month (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    expect(screen.getByRole("button", { name: "March 2027" })).toHaveFocus();
+  });
+
+  it("opens on the injected current month when the field is empty or invalid (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.click(calendarButton());
+    expect(screen.getByText("2026")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "May 2026" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    await user.type(field, "13/2027");
+    await user.click(calendarButton());
+    expect(screen.getByRole("button", { name: "May 2026" })).toHaveFocus();
+  });
+
+  it("moves between years with the previous and next buttons (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    await user.click(screen.getByRole("button", { name: "Next year" }));
+    expect(screen.getByRole("button", { name: "March 2028" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Previous year" }));
+    await user.click(screen.getByRole("button", { name: "Previous year" }));
+    expect(screen.getByRole("button", { name: "March 2026" })).toBeVisible();
+  });
+
+  it("picking a month by mouse fills the field, emits, closes, and returns focus (Req 7.3, 7.6)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    await user.click(screen.getByRole("button", { name: "June 2027" }));
+    expect(field.value).toBe("06/2027");
+    expect(onChange).toHaveBeenLastCalledWith({ month: 6, year: 2027 });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(field).toHaveFocus();
+  });
+
+  it("picks a month in another year after using the next-year button (Req 7.3)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.click(calendarButton());
+    await user.click(screen.getByRole("button", { name: "Next year" }));
+    await user.click(screen.getByRole("button", { name: "January 2027" }));
+    expect(field.value).toBe("01/2027");
+  });
+
+  it("arrow keys move one month left and right and four months up and down (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setup({ month: 6, year: 2027 });
+    await user.click(calendarButton());
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("button", { name: "July 2027" })).toHaveFocus();
+    await user.keyboard("{ArrowLeft}{ArrowLeft}");
+    expect(screen.getByRole("button", { name: "May 2027" })).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(
+      screen.getByRole("button", { name: "September 2027" }),
+    ).toHaveFocus();
+    await user.keyboard("{ArrowUp}");
+    expect(screen.getByRole("button", { name: "May 2027" })).toHaveFocus();
+  });
+
+  it("arrow keys wrap into the previous and next year at the edges (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setup({ month: 1, year: 2027 });
+    await user.click(calendarButton());
+    await user.keyboard("{ArrowLeft}");
+    expect(screen.getByText("2026")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "December 2026" })).toHaveFocus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("button", { name: "January 2027" })).toHaveFocus();
+    await user.keyboard("{ArrowUp}");
+    expect(
+      screen.getByRole("button", { name: "September 2026" }),
+    ).toHaveFocus();
+    await user.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}");
+    expect(
+      screen.getByRole("button", { name: "September 2027" }),
+    ).toHaveFocus();
+  });
+
+  it("Enter picks the focused month (Req 7.3, 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(field.value).toBe("07/2027");
+    expect(onChange).toHaveBeenLastCalledWith({ month: 7, year: 2027 });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(field).toHaveFocus();
+  });
+
+  it("Space picks the focused month (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    await user.keyboard("{ArrowRight} ");
+    expect(field.value).toBe("04/2027");
+  });
+
+  it("Escape closes without changing the value and returns focus to the field (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    await user.keyboard("{ArrowRight}{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(field.value).toBe("03/2027");
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field).toHaveFocus();
+  });
+
+  it("clicking outside closes the popover and returns focus to the field (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setup({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    await user.click(document.body);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(field.value).toBe("03/2027");
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field).toHaveFocus();
+  });
+
+  it("picking a month clears an earlier error (Req 7.3, 7.5)", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.type(field, "13/2027");
+    expect(screen.getByRole("list")).toBeInTheDocument();
+    await user.click(calendarButton());
+    await user.click(screen.getByRole("button", { name: "May 2026" }));
+    expect(screen.queryByRole("list")).toBeNull();
+    expect(field.value).toBe("05/2026");
+  });
+});
+
+describe("MonthYearPicker controlled value (Req 2.6, 7.6)", () => {
+  function Host({ start = null }: { start?: MY }) {
+    const [v, setV] = useState<MY>(start);
+    return (
+      <>
+        <button onClick={() => setV({ month: 2, year: 2030 })}>set</button>
+        <button onClick={() => setV(null)}>reset</button>
+        <MonthYearPicker
+          label="Reference month"
+          value={v}
+          onChange={setV}
+          now={NOW}
+        />
+      </>
+    );
+  }
+
   it("follows value changes from the parent", () => {
-    function Host() {
-      const [v, setV] = useState<MY>(null);
-      return (
-        <>
-          <button onClick={() => setV({ month: 2, year: 2030 })}>set</button>
-          <MonthYearPicker label="Reference month" value={v} onChange={setV} />
-        </>
-      );
-    }
     render(<Host />);
     fireEvent.click(screen.getByText("set"));
     expect(
       (screen.getByLabelText("Reference month") as HTMLInputElement).value,
-    ).toBe("2030-02");
-    expect(
-      (screen.getByLabelText(/or type mm\/yyyy/i) as HTMLInputElement).value,
     ).toBe("02/2030");
   });
-});
 
-describe("MonthYearPicker controlled reset (Req 2.6, 7.4)", () => {
-  function Host() {
-    const [v, setV] = useState<MY>({ month: 2, year: 2030 });
-    return (
-      <>
-        <button onClick={() => setV(null)}>reset</button>
-        <MonthYearPicker label="Reference month" value={v} onChange={setV} />
-      </>
-    );
-  }
-  it("clears both controls when the parent sets value to null", () => {
-    render(<Host />);
+  it("clears the field when the parent sets value to null", () => {
+    render(<Host start={{ month: 2, year: 2030 }} />);
     fireEvent.click(screen.getByText("reset"));
     expect(
       (screen.getByLabelText("Reference month") as HTMLInputElement).value,
     ).toBe("");
-    expect(
-      (screen.getByLabelText(/or type mm\/yyyy/i) as HTMLInputElement).value,
-    ).toBe("");
   });
-  it("keeps an in-progress typed draft when uncontrolled", async () => {
+
+  it("keeps an in-progress draft when the parent keeps the value null", async () => {
     const user = userEvent.setup();
-    const { typed } = setup();
-    await user.type(typed, "02/2030");
-    expect(typed.value).toBe("02/2030");
+    render(<Host />);
+    const field = screen.getByLabelText("Reference month") as HTMLInputElement;
+    await user.type(field, "03/20");
+    expect(field.value).toBe("03/20");
+  });
+
+  it("keeps an uncontrolled draft", async () => {
+    const user = userEvent.setup();
+    const { field } = setup();
+    await user.type(field, "02/2030");
+    expect(field.value).toBe("02/2030");
   });
 });

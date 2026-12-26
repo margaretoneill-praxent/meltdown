@@ -124,10 +124,11 @@ describe("App keyboard operability (Req 3.7)", () => {
     for (const el of interactive) {
       expect(el, el.outerHTML).toHaveAccessibleName();
     }
-    // The native month input has no ARIA role in jsdom, so check it directly.
-    const month = document.querySelector('input[type="month"]');
-    expect(month).not.toBeNull();
-    expect(month).toHaveAccessibleName();
+    // The reference month is one text field plus a named calendar button.
+    expect(document.querySelector('input[type="month"]')).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Choose month and year" }),
+    ).toHaveAccessibleName();
   });
 });
 
@@ -142,7 +143,7 @@ describe("focus-visible styles (Req 3.7)", () => {
     ["TabbedToolSwitcher.css", "tab"],
     ["MoneyInput.css", "money input"],
     ["PercentInput.css", "percent input"],
-    ["MonthYearPicker.css", "month input"],
+    ["MonthYearPicker.css", "month/year field and popover"],
   ])("%s defines :focus-visible for the %s using tokens (Req 3.7)", (file) => {
     const rule = css(file).match(/[^{}]*:focus-visible[^{]*\{[^}]*\}/);
     expect(rule).not.toBeNull();
