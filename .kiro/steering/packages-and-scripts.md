@@ -45,6 +45,13 @@ Component development:
 | `@storybook/addon-essentials` | ui        | Controls, actions, viewport, and docs for the Component Library stories (Requirements 4.2, 4.3) |
 | `@storybook/addon-a11y`       | ui        | Automated accessibility checks in stories, backing the WCAG 2.1 AA requirements 3.2 and 3.7     |
 
+Fonts:
+
+| Package                        | Workspace | Purpose                                                                                             |
+| ------------------------------ | --------- | --------------------------------------------------------------------------------------------------- |
+| `@fontsource-variable/fredoka` | tokens    | Self-hosted Brand Fonts: Fredoka for title and headings, Inter for body text and figures (Req 3.11) |
+| `@fontsource-variable/inter`   | tokens    | Self-hosted Brand Fonts: Fredoka for title and headings, Inter for body text and figures (Req 3.11) |
+
 Quality and gates:
 
 | Package       | Workspace | Purpose                                                       |
@@ -58,17 +65,19 @@ Transitive dependencies pulled in by these packages are acceptable; they are not
 
 ## Canonical package scripts
 
-The root `package.json` defines the canonical scripts; workspaces may define same-named scripts that the root scripts delegate to. These names are fixed:
+The root `package.json` defines the canonical scripts; workspaces may define same-named scripts that the root scripts delegate to. These names are fixed (`dev`, `storybook`, `storybook:build`, `storybook:test`, `test:unit`, `test:e2e`, `lint`, `format`, `prepare`):
 
-| Script      | Command shape                        | What it does                                                                                                                                        |
-| ----------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dev`       | `npm run dev -w @meltdown/app`       | Starts the app in local development mode with change detection and hot reload via Vite (Requirement 16.1).                                          |
-| `storybook` | `npm run storybook -w @meltdown/ui`  | Starts Storybook for the Component Library on a port distinct from the app dev server (app defaults to 5173, Storybook to 6006) (Requirement 16.2). |
-| `test:unit` | `npm run test:unit -ws --if-present` | Runs every workspace's unit and property suites (Vitest, fast-check), non-watch, exiting nonzero on failure (Requirement 16.8).                     |
-| `test:e2e`  | `npm run test:e2e -w @meltdown/app`  | Runs the Playwright end-to-end browser suite against the app as rendered in a browser (Requirement 16.8).                                           |
-| `lint`      | `eslint .`                           | Static analysis across the whole workspace tree; part of the pre-commit gate (Requirement 16.4).                                                    |
-| `format`    | `prettier --check .`                 | Formatting check; write-mode runs (`prettier --write`) are a local convenience, never a script that relaxes the check.                              |
-| `prepare`   | `husky`                              | Installs git hooks so the pre-commit gate is active after `npm install`.                                                                            |
+| Script            | Command shape                             | What it does                                                                                                                                                                                              |
+| ----------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dev`             | `npm run dev -w @meltdown/app`            | Starts the app in local development mode with change detection and hot reload via Vite (Requirement 16.1).                                                                                                |
+| `storybook`       | `npm run storybook -w @meltdown/ui`       | Starts Storybook for the Component Library on a port distinct from the app dev server (app defaults to 5173, Storybook to 6006) (Requirement 16.2).                                                       |
+| `storybook:build` | `npm run build-storybook -w @meltdown/ui` | Builds the static Storybook for the Component Library (Requirement 16.9).                                                                                                                                 |
+| `storybook:test`  | `npm run test-storybook -w @meltdown/ui`  | Runs the Storybook test runner (`test-storybook --url http://localhost:6006`) against a running Storybook on port 6006 (Requirement 16.9). The `test-storybook` script is a ui workspace delegate script. |
+| `test:unit`       | `npm run test:unit -ws --if-present`      | Runs every workspace's unit and property suites (Vitest, fast-check), non-watch, exiting nonzero on failure (Requirement 16.8).                                                                           |
+| `test:e2e`        | `npm run test:e2e -w @meltdown/app`       | Runs the Playwright end-to-end browser suite against the app as rendered in a browser (Requirement 16.8).                                                                                                 |
+| `lint`            | `eslint .`                                | Static analysis across the whole workspace tree; part of the pre-commit gate (Requirement 16.4).                                                                                                          |
+| `format`          | `prettier --check .`                      | Formatting check; write-mode runs (`prettier --write`) are a local convenience, never a script that relaxes the check.                                                                                    |
+| `prepare`         | `husky`                                   | Installs git hooks so the pre-commit gate is active after `npm install`.                                                                                                                                  |
 
 Rules:
 

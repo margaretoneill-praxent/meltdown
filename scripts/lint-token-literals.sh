@@ -43,7 +43,7 @@ while IFS= read -r file; do
 done < <(find "$repo_root" \
   \( -path "$repo_root/node_modules" -o -path "$repo_root/.git" \
      -o -name dist -o -path "$repo_root/dist" -o -path "$repo_root/build" \
-     -o -path "$repo_root/coverage" \) -prune \
+     -o -path "$repo_root/coverage" -o -name storybook-static \) -prune \
   -o -type f \( -name '*.css' -o -name '*.ts' -o -name '*.tsx' \
      -o -name '*.js' -o -name '*.jsx' -o -name '*.mjs' \) -print)
 

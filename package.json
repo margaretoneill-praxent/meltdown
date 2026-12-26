@@ -12,6 +12,8 @@
   "scripts": {
     "dev": "npm run dev -w @meltdown/app",
     "storybook": "npm run storybook -w @meltdown/ui",
+    "storybook:build": "npm run build-storybook -w @meltdown/ui",
+    "storybook:test": "npm run test-storybook -w @meltdown/ui",
     "test:unit": "npm run test:unit -ws --if-present",
     "test:e2e": "npm run test:e2e -w @meltdown/app",
     "lint": "eslint .",

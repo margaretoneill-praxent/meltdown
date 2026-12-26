@@ -58,9 +58,30 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
 
 ### 5. Repository Gates
 
-- [-] 5.1 Wire the husky pre-commit gate running the React code review checklist, ESLint/Prettier, the unit suite, and the Playwright E2E suite, blocking commits on failure. _Requirements: 16.4_
-- [ ] 5.2 Implement the pre-merge Spec Conformance Check script that cross-references requirement IDs in test names against the spec artifacts and blocks merges to `main` on gaps, with a fixture-repo dry-run test. _Requirements: 16.5, 16.8_
-- [ ] 5.3 Author the Playwright E2E suite: shared inputs with labeled fields, P&I derivation visible in results, tab switching with preserved amounts, Calculate on both tools showing Interest Saved / PMI Avoided / fewer payments / payoff date, PMI Request Date conditional display, yeti mascot and chart with data table, aria-live announcement, empty state, reset, localStorage restore, storage-failure graceful degradation, responsive layout at 360px and 768px, favicon/title/manifest, disclaimer, and zero outbound network calls. _Requirements: 1.1, 1.2, 1.4, 1.5, 2.6, 2.7, 2.8, 2.10, 3.5, 3.6, 3.7, 3.8, 3.10, 9.2, 9.3, 9.4, 10.3, 11.1, 12.1, 15.1, 16.8_
+- [x] 5.1 Wire the husky pre-commit gate running the React code review checklist, ESLint/Prettier, the unit suite, and the Playwright E2E suite, blocking commits on failure. _Requirements: 16.4_
+- [~] 5.2 Implement the pre-merge Spec Conformance Check script that cross-references requirement IDs in test names against the spec artifacts and blocks merges to `main` on gaps, with a fixture-repo dry-run test. _Requirements: 16.5, 16.8_
+- [x] 5.3 Author the Playwright E2E suite: shared inputs with labeled fields, P&I derivation visible in results, tab switching with preserved amounts, Calculate on both tools showing Interest Saved / PMI Avoided / fewer payments / payoff date, PMI Request Date conditional display, yeti mascot and chart with data table, aria-live announcement, empty state, reset, localStorage restore, storage-failure graceful degradation, responsive layout at 360px and 768px, favicon/title/manifest, disclaimer, and zero outbound network calls. _Requirements: 1.1, 1.2, 1.4, 1.5, 2.6, 2.7, 2.8, 2.10, 3.5, 3.6, 3.7, 3.8, 3.10, 9.2, 9.3, 9.4, 10.3, 11.1, 12.1, 15.1, 16.8_
+
+### 6. Design Library Rework (Product-Owner Review After Each Component)
+
+- [-] 6.1 Move the Yeti Reference Artwork from `app/public/Joyful Snowy Yeti Cartoon.png` to `ui/src/assets/yeti-reference.png` so it no longer ships with the app; amend `.kiro/steering/packages-and-scripts.md` to approve `@fontsource-variable/fredoka` and `@fontsource-variable/inter` (tokens workspace) and the `storybook:build` and `storybook:test` root scripts; then install the fonts and add the two scripts. _Requirements: 3.5, 3.11, 16.3, 16.9_
+- [~] 6.2 Rework the tokens and add the Storybook Foundations section, tests first: Brand Font tokens and `fonts.css` applied to Storybook and the app (Fredoka for title and headings, Inter with tabular figures for everything else), the Error Color and mascot accent color with contrast tests, border-width, radius, and focus-ring tokens, a static test rejecting `dashed`/`dotted` borders and dashed chart strokes, and Foundations stories for Colors, Typography (real labels, inputs, an error message, and result figures in both fonts), Spacing, and Breakpoints. _Requirements: 3.1, 3.2, 3.3, 3.4, 3.11, 3.12, 4.7_
+- [~] 6.3 Product-owner review checkpoint: Foundations (palette, Error Color, Brand Fonts, spacing) approved in Storybook before any component rework starts. _Requirements: 3.1, 3.11, 4.7_
+- [~] 6.4 Replace `CalculateButton` with a general `Button` component, tests and stories first: caller-supplied label, solid visible border, single offset focus ring, never disabled; keep the app compiling by rendering `<Button>Calculate</Button>`. _Requirements: 4.2, 9.5, 3.12, 3.14_
+- [~] 6.5 Product-owner review checkpoint: Button approved in Storybook. _Requirements: 4.2, 9.5_
+- [~] 6.6 Rework error messages and input styling across MoneyInput, PercentInput, MonthYearPicker, and TabbedToolSwitcher, tests first: ErrorList as unbulleted Error Color lines with an icon and a spacing token gap below the input, Error Color input border in the error state, solid borders only, and exactly one solid offset focus ring per control. _Requirements: 3.12, 3.13, 3.14, 5.3, 6.3, 7.5_
+- [~] 6.7 Product-owner review checkpoint: error messages, input borders, and focus rings approved in Storybook. _Requirements: 3.13, 3.14_
+- [~] 6.8 Rework MoneyInput to format as you type (`$1,234,567`, at most two decimals, caret preserved), normalizing to `$#,###.##` on blur, with the Property 14 property test file and updated component tests and stories written first. _Property 14; Requirements: 5.1, 5.2, 5.5_
+- [~] 6.9 Rework PercentInput to format as you type with a trailing `%` (at most four decimals, caret before the `%`), trimming trailing zeros on blur, with the Property 15 property test file and updated component tests and stories written first. _Property 15; Requirements: 6.1, 6.2, 6.4_
+- [~] 6.10 Product-owner review checkpoint: live masking in MoneyInput and PercentInput approved in Storybook. _Requirements: 5.1, 6.1_
+- [~] 6.11 Rebuild MonthYearPicker as one masked `MM/YYYY` field with a calendar button and month-grid popover (previous/next year, arrow keys, Enter, Escape, focus returned to the field), with the Property 16 property test file and component tests and stories written first. _Property 16; Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
+- [~] 6.12 Product-owner review checkpoint: Month/Year Picker approved in Storybook. _Requirements: 7.1, 7.4_
+- [~] 6.13 Redraw YetiMascot as an SVG from the Yeti Reference Artwork using palette variables and the mascot accent color, keep the reduced-motion idle animation, update its tests and stories, and regenerate the favicons and manifest icons from it with `scripts/generate-favicons.mjs`. _Requirements: 3.5, 12.2, 12.3_
+- [~] 6.14 Product-owner review checkpoint: yeti mascot and favicons approved in Storybook and the browser tab. _Requirements: 3.5, 12.2_
+- [~] 6.15 Rework PayoffChart, tests and stories first: monthly points with straight segments, accelerated line ending at payoff with a marker, compact currency ticks, axis titles clear of tick labels, solid gridlines, Brand Font legend and labels at a readable size, no unused space below the plot, and the accessible yearly data table kept. _Requirements: 3.6, 3.15, 3.11, 3.12_
+- [~] 6.16 Product-owner review checkpoint: Payoff Chart approved in Storybook. _Requirements: 3.6, 3.15_
+- [~] 6.17 Integrate the approved components into the app: swap in Button and the new MonthYearPicker, apply the Brand Fonts, update app unit tests, Playwright specs, and Storybook snapshots for the new behavior, run every suite green, and commit through the pre-commit gate. _Requirements: 2.2, 4.6, 9.5, 16.8_
+- [~] 6.18 Product-owner review checkpoint: full app approved in the browser at 360px and 768px. _Requirements: 3.8, 3.11_
 
 ## Task Dependency Graph
 
@@ -106,7 +127,25 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
       "id": 5,
       "tasks": ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"]
     },
-    { "id": 6, "tasks": ["5.1", "5.2", "5.3"] }
+    { "id": 6, "tasks": ["5.1", "5.3"] },
+    { "id": 7, "tasks": ["6.1"] },
+    { "id": 8, "tasks": ["6.2"] },
+    { "id": 9, "tasks": ["6.3"] },
+    { "id": 10, "tasks": ["6.4"] },
+    { "id": 11, "tasks": ["6.5"] },
+    { "id": 12, "tasks": ["6.6"] },
+    { "id": 13, "tasks": ["6.7"] },
+    { "id": 14, "tasks": ["6.8", "6.9"] },
+    { "id": 15, "tasks": ["6.10"] },
+    { "id": 16, "tasks": ["6.11"] },
+    { "id": 17, "tasks": ["6.12"] },
+    { "id": 18, "tasks": ["6.13"] },
+    { "id": 19, "tasks": ["6.14"] },
+    { "id": 20, "tasks": ["6.15"] },
+    { "id": 21, "tasks": ["6.16"] },
+    { "id": 22, "tasks": ["6.17"] },
+    { "id": 23, "tasks": ["6.18"] },
+    { "id": 24, "tasks": ["5.2"] }
   ]
 }
 ```
@@ -118,3 +157,5 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
 - The P&I derivation (total minus escrow minus PMI) lives in the app layer, not the engine; task 2.1 types it as `piPaymentPennies` and task 4.3 computes it before invoking the engine.
 - The PMI Request Date (80% threshold) is computed by the engine and displayed conditionally by task 4.4 per Requirements 11.1–11.2.
 - The collaboration-log hooks and existing spec artifacts are already in place and are not duplicated as tasks.
+- Section 6 reworks the design library after the product owner rejected the first version. Each review checkpoint task (6.3, 6.5, 6.7, 6.10, 6.12, 6.14, 6.16, 6.18) is completed only on the product owner's explicit approval, per the review rule in `.kiro/steering/working-agreements.md`.
+- Task 5.2 runs last because the Spec Conformance Check cross-references test names, which section 6 changes. A draft `scripts/spec-conformance.mjs` from an interrupted run exists and may be reused or replaced.

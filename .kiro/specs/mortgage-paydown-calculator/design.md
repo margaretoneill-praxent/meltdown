@@ -10,13 +10,20 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is out
 
 - **Workspace layout over a single package.** Separate `tokens`, `engine`, `ui`, and `app` workspaces keep the build order enforceable: tokens and engine ship with green tests before `ui`, and `ui` ships with green tests and stories before the app screens consume them (Requirements 4.1, 4.6).
 - **Total monthly payment as the primary input.** The user enters the full amount they pay each month; the app derives P&I as Total Monthly Payment minus Escrow minus PMI before passing it to the engine. Field labels explicitly name all components so users who have been thinking in total payment aren't misled (Requirements 2.2, 2.10, 8.2).
-- **Integer-only money.** Balances, payments, PMI, escrow, extra principal, lump sums, and results are integer pennies (`number`, safe below 2^53). Interest uses BigInt intermediate products: `interestPennies = roundHalfUp(balance * rateTenThousandths / 12 / 10000)` computed as an exact BigInt division with half-up remainder handling, so no floating point ever touches a dollar amount (Requirements 5.5, 6.4, 8.1–8.5).
+- **Integer-only money.** Balances, payments, PMI, escrow, extra principal, lump sums, and results are integer pennies (`number`, safe below 2^53). Interest uses BigInt intermediate products: `interestPennies = roundHalfUp(balance * rateTenThousandths / (12 * 100 * 10000))`, because `rateTenThousandths` is the percentage times 10,000 (5.125% is 51250), computed as an exact BigInt division with half-up remainder handling, so no floating point ever touches a dollar amount (Requirements 5.5, 6.4, 8.1–8.5).
 - **Engine purity.** The engine takes one input object and returns one result object; dates come from the supplied reference month/year, never from `Date.now()` inside the engine (Requirement 8.16). The app layer owns the "default to current month" rule (Requirement 2.9).
 - **Mascot and chart are first-class UI.** The Yeti Mascot and the Payoff Chart are always-rendered components in the `ui` package. The chart includes an accessible summary data table alongside the visual (Requirements 3.5, 3.6, 4.2).
 - **PMI termination logic.** The engine derives the PMI cutoff as the earlier of: (a) the first baseline-scheduled month at or below 78% of Original Home Value, (b) the midpoint of Loan Term Months. If neither is provided, PMI runs for the life of the schedule. The app separately computes the PMI Request Date (80% of Original Home Value) and displays it in results when eligible (Requirements 8.7–8.9, 8.13, 11.1).
 - **Mobile-first responsive layout.** The tokens library defines breakpoint custom properties; the layout uses fluid, mobile-first CSS with a single-column base that expands to multi-column at wider viewpoints. No JS breakpoint detection is used (Requirements 3.8, 3.9).
 - **localStorage graceful degradation.** The persistence module wraps every read and write in try/catch; if the browser rejects storage (private mode, quota), the app continues silently (Requirement 1.5).
 - **Zero-percent rate.** The engine accepts rateTenThousandths = 0 as valid; every month's interest is zero and payments reduce principal by the full P&I amount (Requirement 8.18, 6.5).
+- **Design library rework, reviewed one component at a time.** The first component library was built without product-owner review and rejected. Every visual component is now reworked to the amended requirements and stops for the product owner's approval in Storybook before the next component starts and before the app consumes it (see the review rule in `.kiro/steering/working-agreements.md`).
+- **Brand Fonts, self-hosted.** Fredoka (title and headings) and Inter (everything else, with `font-variant-numeric: tabular-nums` on figures) come from the `@fontsource-variable/fredoka` and `@fontsource-variable/inter` packages, imported once by the tokens package, so Vite bundles the font files and serves them from the app's own origin. No Google Fonts or other third-party request is made, which keeps the privacy guarantee of Requirement 1.4 and its Playwright test intact. Font families are tokens (`--meltdown-font-heading`, `--meltdown-font-body`) with system sans-serif fallbacks (Requirement 3.11).
+- **Format as you type.** Money and Percent Inputs reformat on every input event instead of on blur. The displayed text is rebuilt from the masked value (`$` plus comma groups, or a trailing `%`), and the caret is restored by counting the significant characters (digits and the decimal point) to the left of the caret before formatting and placing the caret after the same count in the new text. Blur only normalizes decimals (`$1,234.50`, `5.125%`) (Requirements 5.1, 5.2, 6.1, 6.2).
+- **One Month/Year field with a custom popover.** The native `<input type="month">` cannot display `MM/YYYY`, so the Month/Year Picker is a single masked text field plus a calendar button that opens a small month grid with previous and next year controls. It is built from plain React and ARIA (dialog with a grid of month buttons), with no new package (Requirements 7.1–7.6).
+- **Generic Button.** `CalculateButton` becomes a general `Button` with a caller-supplied label, a solid border, and no disabled state; the app renders it with the label "Calculate" (Requirements 4.2, 9.5).
+- **Errors and focus.** Error messages render as unbulleted lines in the Error Color with an icon, separated from the input by a spacing token, and the input border turns the Error Color. Every control has one solid focus ring with an offset. All borders, outlines, and gridlines are solid (Requirements 3.12–3.14).
+- **Yeti from the reference artwork.** The Yeti Mascot is redrawn as an SVG from `ui/src/assets/yeti-reference.png`, which is kept out of `app/public/` so it never ships with the app. The favicons are regenerated from the new SVG (Requirements 3.5, 12.2).
 - **Steering files as the process home.** Spec-first change flow, tests-first authorship, commit message conventions, the React code review checklist applied by the pre-commit gate, the approved package list, canonical scripts, and the Repository Safeguards policy live in `.kiro/steering/*.md` and are in context for every coding turn (Requirements 16.3, 16.4).
 
 ## Architecture
@@ -28,7 +35,7 @@ flowchart TD
     TS[Tabbed Tool Switcher]
     EP[Extra Principal Tool]
     LS[Lump Sum Tool]
-    CB[Calculate Button]
+    CB[Button labeled Calculate]
     RES[Result Display\nInterest Saved · PMI Avoided\nFewer Payments · Payoff Date\nPMI Request Date · aria-live]
     CHT[Payoff Chart + Data Table]
     MAS[Yeti Mascot]
@@ -69,11 +76,15 @@ The app holds shared mortgage inputs in one state store above the tabs; each tab
 
 ```
 /                      root package.json (workspaces, canonical scripts, husky)
-  tokens/             winter.css (palette, spacing, breakpoints) + tokens.test
+  tokens/             winter.css (palette, fonts, spacing, borders,
+                     breakpoints) + fonts.css + tokens.test
   engine/             src/{schedule,pmi,results}.ts + unit & property tests
   ui/                 src/{MoneyInput,PercentInput,MonthYearPicker,
-                         TabbedToolSwitcher,ErrorList,CalculateButton,
+                         TabbedToolSwitcher,ErrorList,Button,
                          YetiMascot,PayoffChart}.tsx
+                     + src/foundations/*.stories.tsx (Colors, Typography,
+                       Spacing, Breakpoints)
+                     + src/assets/yeti-reference.png (design reference only)
                      + .storybook/ + stories/ + Vitest/RTL tests
   app/                Vite SPA: SharedInputsPanel, tools, ResultDisplay,
                      PayoffChartWrapper, DisclaimerFooter,
@@ -140,14 +151,14 @@ Row invariants: `interestPennies + principalPennies ≤ piPaymentPennies + extra
 
 ### UI component interfaces
 
-- `MoneyInput({ required?: boolean; label: string; onChange(pennies: number | null): void })` — masks to digits plus at most one decimal point; formats display as `$#,###.##`; renders `ErrorList` below when invalid; shows required marker; emits pennies (Requirements 5.1–5.5).
-- `PercentInput({ required?: boolean; label: string; onChange(scaled: number | null): void })` — same masking; preserves up to four decimals; accepts zero; emits scaled-by-ten-thousand; error on negative or >30% (Requirements 6.1–6.5).
-- `MonthYearPicker({ label: string; onChange(val: { month: number; year: number } | null): void })` — renders `<input type="month">`; also accepts typed `mm/yyyy`; validates and emits a month/year object (Requirements 7.1–7.4).
+- `MoneyInput({ required?: boolean; label: string; value?: number | null; onChange(pennies: number | null): void; errors?: string[] })` — formats as you type (`$1,234,567`, at most two decimals) with caret preservation; normalizes to `$#,###.##` on blur; error border and `ErrorList` below when invalid; required marker; emits pennies (Requirements 5.1–5.5, 3.13).
+- `PercentInput({ required?: boolean; label: string; value?: number | null; onChange(scaled: number | null): void; errors?: string[] })` — formats as you type with a trailing `%` (at most four decimals) and caret preservation; trims trailing zeros on blur; accepts zero; emits scaled-by-ten-thousand; error above 30% (Requirements 6.1–6.5, 3.13).
+- `MonthYearPicker({ label: string; value?: { month: number; year: number } | null; onChange(val: { month: number; year: number } | null): void })` — one masked `MM/YYYY` text field plus a calendar button opening a month-grid popover (dialog role, previous/next year buttons, arrow-key navigation, Enter to pick, Escape to close, focus returned to the field); validates and emits a month/year object (Requirements 7.1–7.6).
 - `TabbedToolSwitcher({ tabs: { id: string; label: string }[]; activeId: string; onSelect(id: string): void })` — renders only the active tab's children (Requirements 2.3, 2.4).
-- `ErrorList({ messages: string[] })` — renders error messages below an input or tool.
-- `CalculateButton({ onClick(): void })` — never disabled (Requirement 9.5).
-- `YetiMascot()` — inline SVG, palette variables only, idle animation (Requirement 3.5).
-- `PayoffChart({ baseline: Row[]; accelerated: Row[]; summaryRows: SummaryRow[] })` — Recharts line chart of both balance trajectories plus a visually hidden summary `<table>` containing the same data for screen readers (Requirement 3.6).
+- `ErrorList({ messages: string[]; id?: string })` — unbulleted lines in the Error Color, each with an error icon, spaced from the control above by a spacing token (Requirement 3.13).
+- `Button({ children: ReactNode; onClick(): void; variant?: 'primary' | 'secondary' })` — native button with a solid border and a single offset focus ring, never disabled; the app's Calculate Button is `<Button>Calculate</Button>` (Requirements 4.2, 9.5, 3.14).
+- `YetiMascot({ size?: 'sm' | 'md' | 'lg'; title?: string })` — inline SVG redrawn from the Yeti Reference Artwork, palette variables only (including the mascot accent color for tongue and cheeks), gentle idle animation disabled under reduced motion (Requirement 3.5).
+- `PayoffChart({ baseline: Row[]; accelerated: Row[]; caption?: string })` — Recharts line chart with monthly points, straight (`linear`) segments, the accelerated line ending at payoff with a marker, compact currency ticks (`$240K`), non-overlapping axis titles, solid gridlines, and Brand Font text; plus a visually hidden yearly summary `<table>` for screen readers (Requirements 3.6, 3.15).
 
 App-only components: `SharedInputsPanel`, `ExtraPrincipalTool`, `LumpSumTool`, `ResultDisplay` (with aria-live and PMI Request Date conditional), `DisclaimerFooter`, and the persistence/PII-scrub layer.
 
@@ -159,7 +170,11 @@ App-only components: `SharedInputsPanel`, `ExtraPrincipalTool`, `LumpSumTool`, `
 - Spacing and padding scale as winter-named properties (`--meltdown-snow-gap`, etc.)
 - Responsive breakpoints (`--meltdown-breakpoint-sm: 480px`, `--meltdown-breakpoint-md: 768px`, `--meltdown-breakpoint-lg: 1024px`)
 
-A tokens unit test asserts palette pairings meet WCAG 2.1 AA contrast; a lint rule rejects hard-coded literals outside the tokens file. The layout uses `@container` or `@media` queries referencing the breakpoint variables — mobile-first, single-column base, expanding to side-by-side shared inputs + results at `md` and above (Requirements 3.1–3.4, 3.8, 3.9).
+- Two semantic colors: an Error Color (a cool-leaning red meeting 4.5:1 as text on Glacier White) and a mascot accent pink for the yeti's tongue and cheeks (decorative, used only inside the SVG)
+- Font tokens `--meltdown-font-heading` (Fredoka) and `--meltdown-font-body` (Inter), each with a system sans-serif fallback, loaded by `tokens/fonts.css` from the self-hosted Fontsource packages
+- Border and focus tokens: border width, radius, and a focus ring width and offset, so components carry no `1px`/`2px` literals
+
+A tokens unit test asserts palette pairings meet WCAG 2.1 AA contrast; a lint rule rejects hard-coded literals outside the tokens file; a static test rejects `dashed` and `dotted` anywhere in component and app CSS and in chart `strokeDasharray` props (Requirement 3.12). The layout uses `@container` or `@media` queries referencing the breakpoint variables — mobile-first, single-column base, expanding to side-by-side shared inputs + results at `md` and above (Requirements 3.1–3.4, 3.8, 3.9).
 
 ### Persistence and PII scrubbing
 
@@ -167,7 +182,7 @@ A single persistence module wraps all localStorage calls in try/catch (Requireme
 
 ### Branding assets
 
-`public/` ships `favicon-32.png` and `favicon-180.png` (yeti face, palette colors), `site.webmanifest` referencing both for browser tabs and mobile home screens, and `yeti-og.svg` for sharing previews. The `<head>` links all three. The `YetiMascot` SVG source doubles as the design reference for the favicon artwork (Requirements 12.1–12.3).
+`public/` ships `favicon-32.png` and `favicon-180.png` (yeti face, palette colors), `site.webmanifest` referencing both for browser tabs and mobile home screens, and `yeti-og.svg` for sharing previews. The `<head>` links all three. The redrawn `YetiMascot` SVG is the source for the favicon artwork; `scripts/generate-favicons.mjs` regenerates the PNGs from it (Requirements 3.5, 12.1–12.3).
 
 ## Data Models
 
@@ -189,7 +204,9 @@ A single persistence module wraps all localStorage calls in try/catch (Requireme
 - **Engine unit tests (Vitest)**: P&I derivation, pennies rounding (half-up), final-payment absorption, escrow exclusion, PMI 78%/midpoint cutoffs, no-cutoff case, PMI request date computation, lump-sum payoff, zero-extra equivalence, zero-rate schedule, reference-date mapping, both error unions (Requirements 8.x).
 - **Engine property tests (fast-check, ≥100 iterations)**: the correctness properties below.
 - **Component tests (Vitest + RTL)**: masking, formatting, error messages, required markers, month/year picker native and typed modes, tab switching, aria-live announcement, Calculate always enabled (Requirements 5.x, 6.x, 7.x, 2.3–2.5, 9.5).
-- **Storybook**: stories for every `ui` component demonstrating all states; `@storybook/test` interaction tests and visual snapshots (Requirements 4.3, 4.4).
+- **Storybook**: stories for every `ui` component demonstrating all states; Foundations pages for colors, typography, spacing, and breakpoints; `@storybook/test` interaction tests and visual snapshots, run through the root `storybook:test` script (Requirements 4.3, 4.4, 4.7, 16.9).
+- **Design-system static tests**: no `dashed`/`dotted` borders or dashed chart strokes; font tokens applied to headings and body; no font URL pointing at a third-party origin (Requirements 3.11, 3.12).
+- **Product-owner review**: each reworked visual component stops after its stories for the product owner's approval in Storybook, recorded as its own review task in `tasks.md`.
 - **E2E (Playwright)**: shared inputs, P&I derivation visible in results, tab switching with preserved amounts, Calculate both tools, Interest Saved, PMI Avoided, fewer payments, payoff date, PMI Request Date conditional display, yeti mascot and chart + data table present, aria-live announcement, empty state, reset, localStorage restore and storage-failure graceful degradation, responsive layout at 360px and 768px viewports, favicon/title/manifest, disclaimer, zero outbound network calls (Requirements 1.x, 2.x, 3.x, 9.x, 10.x, 11.x, 12.x, 15.1).
 - **Repository gates**: husky pre-commit applying the React code review checklist from `.kiro/steering/react-code-review.md`, ESLint/Prettier, unit, Playwright E2E; pre-merge Spec Conformance Check; safeguard port and removal of `.claude` (Requirements 16.3–16.8).
 - **Not property-based**: layout presence, breakpoint behavior, Storybook port, scripts, disclosure text, persistence restore, tab-state, palette contrast, keyboard/focus accessibility, branding assets, README existence are example/integration/browser tests.
@@ -216,7 +233,7 @@ For every generated valid engine input, every schedule row satisfies interest pe
 
 ### Property 5: Interest reference-model equivalence
 
-For every generated row of every generated schedule, the engine's interest pennies equal an independent BigInt reference computing roundHalfUp(balance × rateTenThousandths / 12 / 10000); for zero rate, every row's interest is zero. **Validates: Requirements 8.3, 8.18**
+For every generated row of every generated schedule, the engine's interest pennies equal an independent BigInt reference computing roundHalfUp(balance × rateTenThousandths / (12 × 100 × 10000)); for zero rate, every row's interest is zero. **Validates: Requirements 8.3, 8.18**
 
 ### Property 6: Terminal closure and schedule bounds
 
@@ -249,3 +266,15 @@ For every generated valid input, repeated engine invocations return deeply equal
 ### Property 13: Calendar mapping reference model
 
 For every generated valid input, row k's calendar month and year equal the reference month advanced by k minus one months, and the reported payoff date equals the final row's calendar month and year. **Validates: Requirements 8.17, 9.3, 10.3**
+
+### Property 14: Live money formatting
+
+For every string a user can type, the as-you-type money formatter produces text that starts with `$`, groups the integer part with commas, has at most two decimal digits, parses back to the same pennies as the masked digits, and is unchanged when formatted again; for every caret position, the number of digits and decimal points to the left of the restored caret equals the number to the left of the original caret. **Validates: Requirements 5.1, 5.5**
+
+### Property 15: Live percent formatting
+
+For every string a user can type, the as-you-type percent formatter produces text ending in `%` with at most four decimal digits, parses back to the same scaled value as the masked digits, and is unchanged when formatted again; the restored caret never sits after the `%` and keeps the same count of digits and decimal points to its left. **Validates: Requirements 6.1, 6.4**
+
+### Property 16: Month/year mask round trip
+
+For every valid month (1 to 12) and four-digit year, formatting gives exactly `MM/YYYY` with a zero-padded month and parsing that text returns the same month and year; for every typed string, the mask output contains only digits and at most one slash at position three, and masking it again changes nothing. **Validates: Requirements 7.1, 7.2, 7.6**

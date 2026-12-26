@@ -1,13 +1,9 @@
 #!/usr/bin/env bash
-# Spec Conformance Check (pre-merge gate).
+# Spec Conformance Check (pre-merge gate, Requirement 16.5).
 #
-# Verifies that each implemented requirement traces to spec artifacts and
-# passing tests: it cross-references requirement IDs cited in test names
-# against .kiro/specs/*/requirements.md and blocks merges to `main` on gaps.
-#
-# Implemented in a later task of the Meltdown spec; this scaffold exits 0 so
-# the repository can bootstrap before the gate lands.
+# Thin wrapper around scripts/spec-conformance.mjs; see that file's header for
+# what is checked, the options (--root <dir>, --run-tests) and exit codes.
+# Run by .husky/pre-merge-commit and by .husky/pre-push for pushes to main.
 set -euo pipefail
 
-echo "spec-conformance: not yet implemented (scaffold placeholder)"
-exit 0
+exec node "$(dirname "$0")/spec-conformance.mjs" "$@"

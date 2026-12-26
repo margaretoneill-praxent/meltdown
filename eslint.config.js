@@ -118,6 +118,7 @@ export default [
       "build/**",
       "coverage/**",
       "storybook-static/**",
+      "**/storybook-static/**",
       "playwright-report/**",
       "test-results/**",
     ],

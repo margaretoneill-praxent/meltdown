@@ -77,7 +77,11 @@ def inline_code(value):
 
 def fenced(value):
     """Render text as a fenced block, which Prettier leaves verbatim."""
-    text = str(value).replace("\r\n", "\n").rstrip()
+    # Prettier trims whitespace-only lines inside fences, so strip trailing
+    # whitespace per line up front to keep appended entries format-stable.
+    text = "\n".join(
+        line.rstrip() for line in str(value).replace("\r\n", "\n").split("\n")
+    ).rstrip()
     fence = "`" * max(3, longest_backtick_run(text) + 1)
     return "%stext\n%s\n%s" % (fence, text, fence)
 

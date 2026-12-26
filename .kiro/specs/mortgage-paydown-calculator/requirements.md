@@ -18,10 +18,14 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 - **Storybook**: The component development environment used to display, interact with, and test Component Library components.
 - **Money Input**: A shared text input component for currency values with masking and currency formatting.
 - **Percent Input**: A shared text input component for percentage values with masking and percentage formatting.
-- **Month/Year Picker**: A shared input component that accepts a month and year via a native `<input type="month">` control or typed `mm/yyyy` entry.
+- **Month/Year Picker**: A shared single-field input component that displays a numeric `MM/YYYY` value, which the user can type directly (masked as they type) and/or pick from a month-and-year calendar popover opened from the same field.
 - **Tabbed Tool Switcher**: A shared component that renders labeled tabs and displays only the tool component associated with the selected tab.
 - **Shared Inputs Panel**: The mortgage input area rendered outside and above the Tabbed Tool Switcher, whose values feed every tab's tool.
-- **Calculate Button**: The always-enabled action control that triggers result computation for the active tool.
+- **Button**: The shared, general-purpose button component of the Component Library, with a caller-supplied label and a visible solid border.
+- **Calculate Button**: The always-enabled Button, labeled "Calculate", that triggers result computation for the active tool.
+- **Brand Fonts**: The two self-hosted typefaces of the design system: Fredoka for the app title and headings, and Inter for body text, labels, inputs, and all numeric figures.
+- **Error Color**: The semantic palette color used for error message text, error icons, and the border of an input in an error state.
+- **Yeti Reference Artwork**: The product owner's yeti illustration stored at `ui/src/assets/yeti-reference.png`, which the Yeti Mascot SVG is drawn from.
 - **Total Monthly Payment**: The full amount the user pays each month, covering principal, interest, escrow, and PMI.
 - **P&I Payment**: The principal-and-interest portion of the Total Monthly Payment, derived by the app as Total Monthly Payment minus Escrow minus PMI.
 - **Escrow**: The optional portion of the Total Monthly Payment held for property taxes and homeowner's insurance; does not reduce the loan balance.
@@ -88,7 +92,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 #### Acceptance Criteria
 
-3.1 THE Meltdown App SHALL use a cool blue winter palette of approximately five core colors.
+3.1 THE Meltdown App SHALL use a cool blue winter palette of five core colors plus two semantic colors: an Error Color and a mascot accent color for the yeti's tongue and cheeks.
 
 3.2 THE Meltdown App SHALL apply palette colors only in combinations that satisfy WCAG 2.1 AA contrast ratios wherever text or meaningful controls appear.
 
@@ -96,7 +100,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 3.4 THE Meltdown App and Component Library SHALL contain no hard-coded color, padding, spacing, or breakpoint literals outside the CSS variables library.
 
-3.5 THE Meltdown App SHALL display a happy yeti mascot character styled with palette variables.
+3.5 THE Meltdown App SHALL display a happy yeti mascot drawn as a scalable SVG from the Yeti Reference Artwork (white shaggy fur; gray-blue face, hands, and feet; closed happy eyes; an open smile with two small fangs and a pink tongue), styled with palette variables.
 
 3.6 THE Meltdown App SHALL display a line chart comparing the baseline and accelerated balance trajectories over time, accompanied by a summary data table containing the same data for screen-reader accessibility.
 
@@ -108,6 +112,16 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 3.10 WHEN the Calculate Button produces results, THE Meltdown App SHALL announce those results to assistive technologies via an `aria-live` region on the result display area.
 
+3.11 THE Meltdown App and Component Library SHALL render the app title and headings in Fredoka and all other text, including labels, inputs, error messages, results, and chart text, in Inter with tabular figures for numeric values, delivering both Brand Fonts from the app's own origin with no request to any third-party font service.
+
+3.12 THE Meltdown App and Component Library SHALL draw every border, outline, and gridline as a solid line, never dashed or dotted.
+
+3.13 WHEN an input is in an error state, THE Component Library SHALL draw the input border in the Error Color and show each error message in the Error Color with an error icon, as separate unbulleted lines separated from the input by a spacing token gap.
+
+3.14 WHEN an interactive control receives keyboard focus, THE Component Library SHALL show exactly one solid focus ring in palette colors, offset from the control's border.
+
+3.15 THE Payoff Chart SHALL plot monthly balance points connected by straight line segments, end the accelerated line at its payoff month with a visible payoff marker instead of continuing along zero, label the balance axis with compact currency values (for example `$240K`), place axis titles so they never overlap tick labels, use solid gridlines, render its legend and labels in the Brand Fonts at a readable size, and leave no unused vertical space below the plot.
+
 ### Requirement 4: Component Library and Storybook
 
 **User Story:** As the developer, I want shared components built and validated in a Storybook-backed component library before they are used by the app, so shared UI is tested once and reused.
@@ -116,7 +130,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 4.1 THE Meltdown Repository SHALL maintain a Component Library in which shared UI components are implemented and tested before import into the Meltdown App.
 
-4.2 THE Component Library SHALL provide the Money Input, Percent Input, Month/Year Picker, Tabbed Tool Switcher, Error Message List, Calculate Button, Yeti Mascot, and Payoff Chart components.
+4.2 THE Component Library SHALL provide the Money Input, Percent Input, Month/Year Picker, Tabbed Tool Switcher, Error Message List, Button, Yeti Mascot, and Payoff Chart components.
 
 4.3 THE Meltdown Repository SHALL run Storybook for the Component Library on a port distinct from the app development server.
 
@@ -126,15 +140,17 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 4.6 THE Meltdown Repository SHALL implement the CSS variables library and the Component Library components, with their passing tests and Storybook stories, before implementing the Meltdown App screens that consume them.
 
+4.7 THE Storybook SHALL include a Foundations section documenting the design tokens: color swatches with each color's name, custom property, value, and contrast ratios; a typography specimen of both Brand Fonts; the spacing and padding scale; and the responsive breakpoints, all read from the tokens package so the pages stay in sync with the CSS.
+
 ### Requirement 5: Money Input Component
 
 **User Story:** As a user, I want currency inputs that only accept valid numeric text and always show properly formatted currency, with clear errors.
 
 #### Acceptance Criteria
 
-5.1 WHEN the user types into a Money Input, THE Money Input SHALL accept only digit characters and at most one decimal point, masking all other characters.
+5.1 WHEN the user types into a Money Input, THE Money Input SHALL format the value as it is typed, accepting only digits and at most one decimal point with at most two decimal places, showing the leading dollar sign and comma thousands separators immediately (for example typing `1234567` shows `$1,234,567`), and keeping the cursor immediately after the last character the user entered.
 
-5.2 THE Money Input SHALL display a formatted value using a leading dollar sign, thousands separators (commas), and exactly two decimal places.
+5.2 WHEN a Money Input holding a value loses focus, THE Money Input SHALL display that value with a leading dollar sign, comma thousands separators, and exactly two decimal places (for example `$1,234.50`).
 
 5.3 WHEN a Money Input holds a negative or otherwise invalid value, THEN THE Money Input SHALL enter an error state and display one or more error messages directly below the input box.
 
@@ -148,9 +164,9 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 #### Acceptance Criteria
 
-6.1 WHEN the user types into a Percent Input, THE Percent Input SHALL accept only digit characters and at most one decimal point, masking all other characters.
+6.1 WHEN the user types into a Percent Input, THE Percent Input SHALL format the value as it is typed, accepting only digits and at most one decimal point with at most four decimal places, showing a trailing percent sign immediately, and keeping the cursor immediately after the last character the user entered, before the percent sign.
 
-6.2 THE Percent Input SHALL display the entered percentage with a percent sign while preserving up to four decimal places of entered precision.
+6.2 WHEN a Percent Input holding a value loses focus, THE Percent Input SHALL display the entered percentage with a percent sign, preserving up to four decimal places of entered precision and trimming trailing zeros.
 
 6.3 WHEN the entered annual interest rate is negative or greater than 30 percent, THEN THE Percent Input SHALL enter an error state and display one or more error messages directly below the input box.
 
@@ -160,17 +176,21 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 ### Requirement 7: Month/Year Picker Component
 
-**User Story:** As a user, I want a convenient month and year picker that lets me type or select a date without friction.
+**User Story:** As a user, I want one month and year field that I can either type into or pick from, so entering a date is quick either way.
 
 #### Acceptance Criteria
 
-7.1 THE Month/Year Picker SHALL render a native `<input type="month">` control as its primary interaction.
+7.1 THE Month/Year Picker SHALL render a single text field that displays its value in numeric `MM/YYYY` format, with a calendar button inside or beside that field that opens a month-and-year picker popover.
 
-7.2 THE Month/Year Picker SHALL also accept a typed entry in `mm/yyyy` format, treating it as equivalent to selecting that month and year from the native control.
+7.2 WHEN the user types into the Month/Year Picker field, THE Month/Year Picker SHALL accept only digits, insert the slash automatically after the month (for example typing `032027` shows `03/2027`), and treat a complete typed entry as equivalent to picking that month and year.
 
-7.3 WHEN the entered or selected month/year is invalid, THEN THE Month/Year Picker SHALL enter an error state and display an error message directly below the control.
+7.3 WHEN the user picks a month and year in the popover, THE Month/Year Picker SHALL fill the field with that value in `MM/YYYY` format, close the popover, and return focus to the field.
 
-7.4 THE Month/Year Picker SHALL expose its current value to consumers as a `{ month: number; year: number }` object.
+7.4 THE Month/Year Picker popover SHALL show the twelve months of one year with controls to move to the previous and next year, open on the field's current value (or the current month when empty), be fully operable by keyboard (arrow keys to move between months, Enter to pick, Escape to close), and expose its month buttons with accessible names that include the month and year.
+
+7.5 WHEN the entered or picked month/year is invalid, THEN THE Month/Year Picker SHALL enter an error state and display an error message below the field.
+
+7.6 THE Month/Year Picker SHALL expose its current value to consumers as a `{ month: number; year: number }` object, or null when empty or invalid.
 
 ### Requirement 8: Amortization Engine Math
 
@@ -315,3 +335,5 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 16.7 WHEN a destructive shell command, credential-bearing command, or unvetted package install is attempted, THEN THE Repository Safeguards SHALL block or flag that command.
 
 16.8 THE Meltdown Repository SHALL include unit tests for the Amortization Engine and Component Library components, Storybook interaction and visual tests for Component Library components, and end-to-end browser tests exercising the Meltdown App UI as rendered in a browser.
+
+16.9 THE Meltdown Repository SHALL provide root package scripts that build the static Storybook (`storybook:build`) and run every story's interaction tests and snapshots against a running Storybook (`storybook:test`).
