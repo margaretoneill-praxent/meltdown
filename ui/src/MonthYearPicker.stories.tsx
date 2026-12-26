@@ -30,6 +30,7 @@ export const TypedEntry: Story = {
     await expect(
       canvasElement.querySelector('input[type="month"]'),
     ).toHaveValue("2027-03");
+    (document.activeElement as HTMLElement | null)?.blur();
   },
 };
 
@@ -39,5 +40,26 @@ export const InvalidEntry: Story = {
     await userEvent.type(typed, "13/2027");
     await expect(typed).toHaveAttribute("aria-invalid", "true");
     await expect(within(canvasElement).getByRole("list")).toBeInTheDocument();
+    (document.activeElement as HTMLElement | null)?.blur();
+  },
+};
+
+export const ErrorState: Story = {
+  play: async ({ canvasElement }) => {
+    const typed = within(canvasElement).getByPlaceholderText("mm/yyyy");
+    await userEvent.type(typed, "13/2027");
+    await expect(typed).toHaveAttribute("aria-invalid", "true");
+    await expect(within(canvasElement).getByRole("list")).toBeInTheDocument();
+    (document.activeElement as HTMLElement | null)?.blur();
+  },
+};
+
+export const Focused: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(
+      within(canvasElement).getByPlaceholderText("mm/yyyy"),
+    ).toHaveFocus();
   },
 };

@@ -47,6 +47,16 @@ export const KeyboardNavigation: Story = {
     await userEvent.keyboard("{Home}");
     await expect(canvas.getByText("Extra principal tool")).toBeInTheDocument();
     await expect(canvas.queryByText("Lump sum tool")).toBeNull();
+    (document.activeElement as HTMLElement | null)?.blur();
+  },
+};
+
+export const Focused: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.tab();
+    await expect(
+      within(canvasElement).getByRole("tab", { name: "Extra Principal" }),
+    ).toHaveFocus();
   },
 };
 

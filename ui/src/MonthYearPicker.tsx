@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import { ErrorList } from "./ErrorList";
 import "./MonthYearPicker.css";
 
 export type MonthYear = { month: number; year: number };
@@ -133,11 +134,7 @@ export function MonthYearPicker({
           />
         </div>
       </div>
-      {invalid && (
-        <ul role="list" id={errorId} className="meltdown-month-year__errors">
-          <li>{ERROR_MESSAGE}</li>
-        </ul>
-      )}
+      <ErrorList id={errorId} messages={invalid ? [ERROR_MESSAGE] : []} />
     </div>
   );
 }

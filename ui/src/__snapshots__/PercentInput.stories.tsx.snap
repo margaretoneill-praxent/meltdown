@@ -18,6 +18,98 @@ exports[`Components/PercentInput Empty smoke-test 1`] = `
 </div>
 `;
 
+exports[`Components/PercentInput ErrorState play-test 1`] = `
+<div class="meltdown-percent-input meltdown-percent-input--error">
+  <label class="meltdown-percent-input__label"
+         for="_r_5_"
+  >
+    Annual interest rate
+  </label>
+  <input id="_r_5_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="true"
+         aria-describedby="_r_5_-errors"
+         type="text"
+         value="35%"
+  >
+  <ul id="_r_5_-errors"
+      role="list"
+      class="meltdown-error-list"
+  >
+    <li class="meltdown-error-list__item">
+      <svg class="meltdown-error-list__icon"
+           viewbox="0 0 20 20"
+           aria-hidden="true"
+           focusable="false"
+      >
+        <circle cx="10"
+                cy="10"
+                r="9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+        >
+        </circle>
+        <line x1="10"
+              y1="5.5"
+              x2="10"
+              y2="11"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+        >
+        </line>
+        <circle cx="10"
+                cy="14.5"
+                r="1.25"
+                fill="currentColor"
+        >
+        </circle>
+      </svg>
+      <span>
+        Enter a rate between 0% and 30%.
+      </span>
+    </li>
+    <li class="meltdown-error-list__item">
+      <svg class="meltdown-error-list__icon"
+           viewbox="0 0 20 20"
+           aria-hidden="true"
+           focusable="false"
+      >
+        <circle cx="10"
+                cy="10"
+                r="9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+        >
+        </circle>
+        <line x1="10"
+              y1="5.5"
+              x2="10"
+              y2="11"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+        >
+        </line>
+        <circle cx="10"
+                cy="14.5"
+                r="1.25"
+                fill="currentColor"
+        >
+        </circle>
+      </svg>
+      <span>
+        Enter a rate from 0% to 30%.
+      </span>
+    </li>
+  </ul>
+</div>
+`;
+
 exports[`Components/PercentInput Filled play-test 1`] = `
 <div class="meltdown-percent-input">
   <label class="meltdown-percent-input__label"
@@ -36,6 +128,24 @@ exports[`Components/PercentInput Filled play-test 1`] = `
 </div>
 `;
 
+exports[`Components/PercentInput Focused play-test 1`] = `
+<div class="meltdown-percent-input">
+  <label class="meltdown-percent-input__label"
+         for="_r_6_"
+  >
+    Annual interest rate
+  </label>
+  <input id="_r_6_"
+         class="meltdown-percent-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value
+  >
+</div>
+`;
+
 exports[`Components/PercentInput OverMaximumError play-test 1`] = `
 <div class="meltdown-percent-input meltdown-percent-input--error">
   <label class="meltdown-percent-input__label"
@@ -49,14 +159,46 @@ exports[`Components/PercentInput OverMaximumError play-test 1`] = `
          autocomplete="off"
          aria-invalid="true"
          type="text"
-         value="31"
+         value="31%"
          aria-describedby="_r_4_-errors"
   >
   <ul id="_r_4_-errors"
+      role="list"
       class="meltdown-error-list"
   >
-    <li>
-      Enter a rate between 0% and 30%.
+    <li class="meltdown-error-list__item">
+      <svg class="meltdown-error-list__icon"
+           viewbox="0 0 20 20"
+           aria-hidden="true"
+           focusable="false"
+      >
+        <circle cx="10"
+                cy="10"
+                r="9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+        >
+        </circle>
+        <line x1="10"
+              y1="5.5"
+              x2="10"
+              y2="11"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+        >
+        </line>
+        <circle cx="10"
+                cy="14.5"
+                r="1.25"
+                fill="currentColor"
+        >
+        </circle>
+      </svg>
+      <span>
+        Enter a rate between 0% and 30%.
+      </span>
     </li>
   </ul>
 </div>

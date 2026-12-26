@@ -53,3 +53,22 @@ export const MaskAndFormat: Story = {
     await expect(input).toHaveValue("$1,234.50");
   },
 };
+
+export const Focused: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.tab();
+    await expect(
+      within(canvasElement).getByLabelText(/Loan balance/),
+    ).toHaveFocus();
+  },
+};
+
+export const FocusedWithError: Story = {
+  args: { value: 100000, errors: ["Amount cannot be negative."] },
+  play: async ({ canvasElement }) => {
+    await userEvent.tab();
+    await expect(
+      within(canvasElement).getByLabelText(/Loan balance/),
+    ).toHaveFocus();
+  },
+};

@@ -3,35 +3,40 @@
   flex-direction: column;
   gap: var(--meltdown-spacing-flake);
   color: var(--meltdown-color-text);
+  font-family: var(--meltdown-font-body);
 }
 
 .meltdown-money-input__label {
   color: var(--meltdown-color-heading);
-  font-weight: 600;
+  font-size: var(--meltdown-font-size-label);
+  font-weight: var(--meltdown-font-weight-label);
+  line-height: var(--meltdown-line-height-label);
 }
 
 .meltdown-money-input__required {
   margin-inline-start: var(--meltdown-spacing-flake);
-  color: var(--meltdown-color-text);
+  color: var(--meltdown-color-primary);
 }
 
 .meltdown-money-input__field {
   box-sizing: border-box;
   width: 100%;
   padding: var(--meltdown-padding-icicle) var(--meltdown-padding-snowdrift);
-  border: 2px solid var(--meltdown-color-border);
+  border: var(--meltdown-border-width) solid var(--meltdown-color-field-border);
   border-radius: var(--meltdown-radius-igloo);
-  background: var(--meltdown-color-page);
+  background: var(--meltdown-color-field);
   color: var(--meltdown-color-text);
-  font: inherit;
+  font-family: var(--meltdown-font-body);
+  font-size: var(--meltdown-font-size-body);
+  line-height: var(--meltdown-line-height-body);
 }
 
 .meltdown-money-input__field:focus-visible {
-  outline: 2px solid var(--meltdown-color-focus-ring);
-  outline-offset: var(--meltdown-spacing-flake);
+  outline: var(--meltdown-focus-ring-width) solid
+    var(--meltdown-color-focus-ring);
+  outline-offset: var(--meltdown-focus-ring-offset);
 }
 
 .meltdown-money-input--error .meltdown-money-input__field {
-  border-color: var(--meltdown-color-error);
-  border-style: solid;
+  border: var(--meltdown-border-width-strong) solid var(--meltdown-color-error);
 }

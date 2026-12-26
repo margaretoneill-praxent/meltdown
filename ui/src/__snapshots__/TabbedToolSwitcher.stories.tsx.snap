@@ -38,6 +38,44 @@ exports[`Components/TabbedToolSwitcher ExtraPrincipalActive smoke-test 1`] = `
 </div>
 `;
 
+exports[`Components/TabbedToolSwitcher Focused play-test 1`] = `
+<div class="meltdown-tabs">
+  <div role="tablist"
+       class="meltdown-tabs__list"
+  >
+    <button type="button"
+            role="tab"
+            id="_r_3_-tab-extra"
+            aria-selected="true"
+            aria-controls="_r_3_-panel-extra"
+            tabindex="0"
+            class="meltdown-tabs__tab"
+    >
+      Extra Principal
+    </button>
+    <button type="button"
+            role="tab"
+            id="_r_3_-tab-lump"
+            aria-selected="false"
+            aria-controls="_r_3_-panel-lump"
+            tabindex="-1"
+            class="meltdown-tabs__tab"
+    >
+      Lump Sum
+    </button>
+  </div>
+  <div role="tabpanel"
+       id="_r_3_-panel-extra"
+       aria-labelledby="_r_3_-tab-extra"
+       class="meltdown-tabs__panel"
+  >
+    <p>
+      Extra principal tool
+    </p>
+  </div>
+</div>
+`;
+
 exports[`Components/TabbedToolSwitcher KeyboardNavigation play-test 1`] = `
 <div class="meltdown-tabs">
   <div role="tablist"
@@ -121,44 +159,6 @@ exports[`Components/TabbedToolSwitcher Mobile360 smoke-test 1`] = `
   >
     <button type="button"
             role="tab"
-            id="_r_3_-tab-extra"
-            aria-selected="true"
-            aria-controls="_r_3_-panel-extra"
-            tabindex="0"
-            class="meltdown-tabs__tab"
-    >
-      Extra Principal
-    </button>
-    <button type="button"
-            role="tab"
-            id="_r_3_-tab-lump"
-            aria-selected="false"
-            aria-controls="_r_3_-panel-lump"
-            tabindex="-1"
-            class="meltdown-tabs__tab"
-    >
-      Lump Sum
-    </button>
-  </div>
-  <div role="tabpanel"
-       id="_r_3_-panel-extra"
-       aria-labelledby="_r_3_-tab-extra"
-       class="meltdown-tabs__panel"
-  >
-    <p>
-      Extra principal tool
-    </p>
-  </div>
-</div>
-`;
-
-exports[`Components/TabbedToolSwitcher Tablet768 smoke-test 1`] = `
-<div class="meltdown-tabs">
-  <div role="tablist"
-       class="meltdown-tabs__list"
-  >
-    <button type="button"
-            role="tab"
             id="_r_4_-tab-extra"
             aria-selected="true"
             aria-controls="_r_4_-panel-extra"
@@ -181,6 +181,44 @@ exports[`Components/TabbedToolSwitcher Tablet768 smoke-test 1`] = `
   <div role="tabpanel"
        id="_r_4_-panel-extra"
        aria-labelledby="_r_4_-tab-extra"
+       class="meltdown-tabs__panel"
+  >
+    <p>
+      Extra principal tool
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Components/TabbedToolSwitcher Tablet768 smoke-test 1`] = `
+<div class="meltdown-tabs">
+  <div role="tablist"
+       class="meltdown-tabs__list"
+  >
+    <button type="button"
+            role="tab"
+            id="_r_5_-tab-extra"
+            aria-selected="true"
+            aria-controls="_r_5_-panel-extra"
+            tabindex="0"
+            class="meltdown-tabs__tab"
+    >
+      Extra Principal
+    </button>
+    <button type="button"
+            role="tab"
+            id="_r_5_-tab-lump"
+            aria-selected="false"
+            aria-controls="_r_5_-panel-lump"
+            tabindex="-1"
+            class="meltdown-tabs__tab"
+    >
+      Lump Sum
+    </button>
+  </div>
+  <div role="tabpanel"
+       id="_r_5_-panel-extra"
+       aria-labelledby="_r_5_-tab-extra"
        class="meltdown-tabs__panel"
   >
     <p>

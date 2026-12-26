@@ -25,7 +25,7 @@ export const SingleMessage: Story = {
   },
 };
 
-export const MultipleMessages: Story = {
+export const MultipleErrors: Story = {
   args: {
     messages: ["Enter a valid dollar amount.", "Amount cannot be negative."],
   },

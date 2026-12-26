@@ -47,5 +47,29 @@ export const OverMaximumError: Story = {
     await userEvent.type(input, "31");
     await expect(input).toHaveAttribute("aria-invalid", "true");
     await expect(within(canvasElement).getByRole("list")).toBeInTheDocument();
+    (document.activeElement as HTMLElement | null)?.blur();
+  },
+};
+
+export const ErrorState: Story = {
+  args: { value: 350000, errors: ["Enter a rate from 0% to 30%."] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByLabelText(/Annual interest rate/)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+    await expect(
+      canvas.getByText("Enter a rate from 0% to 30%."),
+    ).toBeInTheDocument();
+  },
+};
+
+export const Focused: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.tab();
+    await expect(
+      within(canvasElement).getByLabelText(/Annual interest rate/),
+    ).toHaveFocus();
   },
 };

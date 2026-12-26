@@ -34,6 +34,83 @@ exports[`Components/MonthYearPicker Empty smoke-test 1`] = `
 </div>
 `;
 
+exports[`Components/MonthYearPicker ErrorState play-test 1`] = `
+<div class="meltdown-month-year">
+  <label class="meltdown-month-year__label"
+         for="_r_4_-native"
+  >
+    Reference month
+  </label>
+  <div class="meltdown-month-year__controls">
+    <input id="_r_4_-native"
+           class="meltdown-month-year__input"
+           min="1900-01"
+           max="2200-12"
+           type="month"
+           value
+           aria-invalid="true"
+           aria-describedby="_r_4_-errors"
+    >
+    <div class="meltdown-month-year__field">
+      <label class="meltdown-month-year__hint"
+             for="_r_4_-typed"
+      >
+        Reference month, or type mm/yyyy
+      </label>
+      <input id="_r_4_-typed"
+             class="meltdown-month-year__input"
+             inputmode="numeric"
+             autocomplete="off"
+             placeholder="mm/yyyy"
+             type="text"
+             value="13/2027"
+             aria-invalid="true"
+             aria-describedby="_r_4_-errors"
+      >
+    </div>
+  </div>
+  <ul id="_r_4_-errors"
+      role="list"
+      class="meltdown-error-list"
+  >
+    <li class="meltdown-error-list__item">
+      <svg class="meltdown-error-list__icon"
+           viewbox="0 0 20 20"
+           aria-hidden="true"
+           focusable="false"
+      >
+        <circle cx="10"
+                cy="10"
+                r="9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+        >
+        </circle>
+        <line x1="10"
+              y1="5.5"
+              x2="10"
+              y2="11"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+        >
+        </line>
+        <circle cx="10"
+                cy="14.5"
+                r="1.25"
+                fill="currentColor"
+        >
+        </circle>
+      </svg>
+      <span>
+        Enter a month from 1 to 12 and a year from 1900 to 2200, as mm/yyyy.
+      </span>
+    </li>
+  </ul>
+</div>
+`;
+
 exports[`Components/MonthYearPicker Filled play-test 1`] = `
 <div class="meltdown-month-year">
   <label class="meltdown-month-year__label"
@@ -62,6 +139,40 @@ exports[`Components/MonthYearPicker Filled play-test 1`] = `
              placeholder="mm/yyyy"
              type="text"
              value="03/2027"
+      >
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/MonthYearPicker Focused play-test 1`] = `
+<div class="meltdown-month-year">
+  <label class="meltdown-month-year__label"
+         for="_r_5_-native"
+  >
+    Reference month
+  </label>
+  <div class="meltdown-month-year__controls">
+    <input id="_r_5_-native"
+           class="meltdown-month-year__input"
+           min="1900-01"
+           max="2200-12"
+           type="month"
+           value
+    >
+    <div class="meltdown-month-year__field">
+      <label class="meltdown-month-year__hint"
+             for="_r_5_-typed"
+      >
+        Reference month, or type mm/yyyy
+      </label>
+      <input id="_r_5_-typed"
+             class="meltdown-month-year__input"
+             inputmode="numeric"
+             autocomplete="off"
+             placeholder="mm/yyyy"
+             type="text"
+             value
       >
     </div>
   </div>
@@ -103,12 +214,43 @@ exports[`Components/MonthYearPicker InvalidEntry play-test 1`] = `
       >
     </div>
   </div>
-  <ul role="list"
-      id="_r_3_-errors"
-      class="meltdown-month-year__errors"
+  <ul id="_r_3_-errors"
+      role="list"
+      class="meltdown-error-list"
   >
-    <li>
-      Enter a month from 1 to 12 and a year from 1900 to 2200, as mm/yyyy.
+    <li class="meltdown-error-list__item">
+      <svg class="meltdown-error-list__icon"
+           viewbox="0 0 20 20"
+           aria-hidden="true"
+           focusable="false"
+      >
+        <circle cx="10"
+                cy="10"
+                r="9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+        >
+        </circle>
+        <line x1="10"
+              y1="5.5"
+              x2="10"
+              y2="11"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+        >
+        </line>
+        <circle cx="10"
+                cy="14.5"
+                r="1.25"
+                fill="currentColor"
+        >
+        </circle>
+      </svg>
+      <span>
+        Enter a month from 1 to 12 and a year from 1900 to 2200, as mm/yyyy.
+      </span>
     </li>
   </ul>
 </div>
