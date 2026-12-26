@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Capture key agent actions to collaboration log",
+      "trigger": "PostToolUse",
+      "matcher": "fs_write|str_replace|fs_append|delete_file|execute_bash|control_bash_process|create_artifact|smart_relocate|semantic_rename",
+      "action": {
+        "type": "command",
+        "command": "/usr/bin/python3 /Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/hooks/collab_log_capture.py action"
+      }
+    }
+  ]
+}

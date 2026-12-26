@@ -1,0 +1,22 @@
+{
+  "name": "@meltdown/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Winter design tokens: palette, spacing, and breakpoint CSS custom properties shared by the app and component library.",
+  "type": "module",
+  "main": "./winter.css",
+  "exports": {
+    ".": "./winter.css",
+    "./winter.css": "./winter.css"
+  },
+  "files": [
+    "winter.css"
+  ],
+  "scripts": {
+    "test:unit": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.4"
+  }
+}

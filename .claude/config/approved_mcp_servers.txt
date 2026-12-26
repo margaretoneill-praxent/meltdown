@@ -1,0 +1,11 @@
+# Approved MCP server names — add one server name per line before use
+# Add one server name per line exactly as it appears in error messages.
+# For client projects, add client-specific servers below these defaults.
+
+# Praxent internal servers — pre-approved for all Praxent engineers
+scheduled-tasks
+github
+slack
+asana
+granola
+linear

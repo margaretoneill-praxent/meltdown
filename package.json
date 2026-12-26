@@ -1,0 +1,28 @@
+{
+  "name": "meltdown",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Meltdown mortgage paydown calculator (client-only SPA)",
+  "workspaces": [
+    "tokens",
+    "engine",
+    "ui",
+    "app"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @meltdown/app",
+    "storybook": "npm run storybook -w @meltdown/ui",
+    "test:unit": "npm run test:unit -ws --if-present",
+    "test:e2e": "npm run test:e2e -w @meltdown/app",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

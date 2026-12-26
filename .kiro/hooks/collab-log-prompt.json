@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Capture user prompts to collaboration log",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "/usr/bin/python3 /Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/hooks/collab_log_capture.py prompt"
+      }
+    }
+  ]
+}

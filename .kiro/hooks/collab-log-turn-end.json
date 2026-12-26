@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Mark agent turn completion in collaboration log",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "/usr/bin/python3 /Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/hooks/collab_log_capture.py turn"
+      }
+    }
+  ]
+}
