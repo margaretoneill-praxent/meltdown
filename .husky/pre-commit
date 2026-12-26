@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# Pre-commit gate (Requirement 16.4). Any failing step blocks the commit.
+set -e
+
+npx lint-staged
+npm run lint
+npm run format
+bash scripts/lint-token-literals.sh
+bash scripts/react-review-check.sh
+npm run test:unit
+npm run test:e2e
