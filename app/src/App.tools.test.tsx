@@ -52,7 +52,7 @@ describe("App tabbed tools (Req 2.3, 2.4)", () => {
     render(<App />);
     const input = screen.getByLabelText(/Extra principal per month/i);
     await user.type(input, "-50");
-    expect(input).toHaveValue("50");
+    expect(input).toHaveValue("$50");
   });
 });
 

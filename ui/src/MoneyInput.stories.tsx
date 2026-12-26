@@ -44,13 +44,28 @@ export const ErrorState: Story = {
   },
 };
 
-export const MaskAndFormat: Story = {
+export const TypingFormatsLive: Story = {
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText(/Loan balance/);
-    await userEvent.type(input, "abc1234.5x");
-    await expect(input).toHaveValue("1234.5");
+    await userEvent.click(input);
+    const steps: [string, string][] = [
+      ["1", "$1"],
+      ["2", "$12"],
+      ["3", "$123"],
+      ["4", "$1,234"],
+      ["5", "$12,345"],
+      ["6", "$123,456"],
+      ["7", "$1,234,567"],
+      [".", "$1,234,567."],
+      ["5", "$1,234,567.5"],
+      ["a", "$1,234,567.5"],
+    ];
+    for (const [key, shown] of steps) {
+      await userEvent.keyboard(key);
+      await expect(input).toHaveValue(shown);
+    }
     await userEvent.tab();
-    await expect(input).toHaveValue("$1,234.50");
+    await expect(input).toHaveValue("$1,234,567.50");
   },
 };
 

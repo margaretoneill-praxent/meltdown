@@ -63,7 +63,7 @@ describe("Clear/Reset control (Req 2.6)", () => {
     await user.type(balance, "1000");
     await user.type(escrow, ".");
     await user.type(term, "601");
-    expect(escrow).toHaveValue(".");
+    expect(escrow).toHaveValue("$.");
     expect(stateOf().escrowPennies).toBeNull();
 
     await user.click(screen.getByRole("button", { name: /clear all inputs/i }));

@@ -126,7 +126,7 @@ exports[`Components/MoneyInput FocusedWithError play-test 1`] = `
          aria-invalid="true"
          aria-describedby="_r_6_-errors"
          type="text"
-         value="1000.00"
+         value="$1,000.00"
   >
   <ul id="_r_6_-errors"
       role="list"
@@ -170,24 +170,6 @@ exports[`Components/MoneyInput FocusedWithError play-test 1`] = `
 </div>
 `;
 
-exports[`Components/MoneyInput MaskAndFormat play-test 1`] = `
-<div class="meltdown-money-input">
-  <label class="meltdown-money-input__label"
-         for="_r_4_"
-  >
-    Loan balance
-  </label>
-  <input id="_r_4_"
-         class="meltdown-money-input__field"
-         inputmode="decimal"
-         autocomplete="off"
-         aria-invalid="false"
-         type="text"
-         value="$1,234.50"
-  >
-</div>
-`;
-
 exports[`Components/MoneyInput Required play-test 1`] = `
 <div class="meltdown-money-input">
   <label class="meltdown-money-input__label"
@@ -209,6 +191,24 @@ exports[`Components/MoneyInput Required play-test 1`] = `
          aria-invalid="false"
          type="text"
          value
+  >
+</div>
+`;
+
+exports[`Components/MoneyInput TypingFormatsLive play-test 1`] = `
+<div class="meltdown-money-input">
+  <label class="meltdown-money-input__label"
+         for="_r_4_"
+  >
+    Loan balance
+  </label>
+  <input id="_r_4_"
+         class="meltdown-money-input__field"
+         inputmode="decimal"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value="$1,234,567.50"
   >
 </div>
 `;

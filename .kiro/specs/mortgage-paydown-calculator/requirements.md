@@ -21,7 +21,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 - **Month/Year Picker**: A shared single-field input component that displays a numeric `MM/YYYY` value, which the user can type directly (masked as they type) and/or pick from a month-and-year calendar popover opened from the same field.
 - **Tabbed Tool Switcher**: A shared component that renders labeled tabs and displays only the tool component associated with the selected tab.
 - **Shared Inputs Panel**: The mortgage input area rendered outside and above the Tabbed Tool Switcher, whose values feed every tab's tool.
-- **Button**: The shared, general-purpose button component of the Component Library, with a caller-supplied label and a visible solid border.
+- **Button**: The shared, general-purpose button component of the Component Library, with a single visual style, a visible solid border, and a label that the caller must always supply (there is no default label).
 - **Calculate Button**: The always-enabled Button, labeled "Calculate", that triggers result computation for the active tool.
 - **Brand Fonts**: The two self-hosted typefaces of the design system: Fredoka for the app title and headings, and Inter for body text, labels, inputs, and all numeric figures.
 - **Error Color**: The semantic palette color used for error message text, error icons, and the border of an input in an error state.
@@ -120,7 +120,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 3.14 WHEN an interactive control receives keyboard focus, THE Component Library SHALL show exactly one solid focus ring in palette colors, offset from the control's border.
 
-3.15 THE Payoff Chart SHALL plot monthly balance points connected by straight line segments, end the accelerated line at its payoff month with a visible payoff marker instead of continuing along zero, label the balance axis with compact currency values (for example `$240K`), place axis titles so they never overlap tick labels, use solid gridlines, render its legend and labels in the Brand Fonts at a readable size, and leave no unused vertical space below the plot.
+3.15 THE Payoff Chart SHALL plot monthly balance points connected by straight line segments, end the accelerated line at its payoff month with a visible payoff marker instead of continuing along zero, label the balance axis with compact currency values (for example `$240K`), place axis titles so they never overlap tick labels (the balance axis title sits above the axis, unrotated), keep horizontal-axis tick labels from overlapping vertical-axis tick labels where the axes meet, center the legend horizontally under the plot area rather than the whole chart box, use solid gridlines, render its legend and labels in the Brand Fonts at a readable size, leave no unused vertical space below the plot, and report zero automated accessibility violations in Storybook.
 
 ### Requirement 4: Component Library and Storybook
 

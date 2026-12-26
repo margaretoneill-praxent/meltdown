@@ -1,6 +1,13 @@
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import type { ChangeEvent } from "react";
-import { maskDecimalInput } from "./mask";
+import { formatMoneyLive } from "./liveFormat";
 import { formatMoney, parseMoney } from "./money";
 import { ErrorList } from "./ErrorList";
 import "./MoneyInput.css";
@@ -23,7 +30,7 @@ function displayFor(value: number | null | undefined): string {
   return value == null ? "" : formatMoney(value);
 }
 
-/** Currency input: masked while typing, `$#,###.##` when blurred, emits pennies. (Req 5.1-5.5) */
+/** Currency input: formatted as you type, normalized to `$#,###.##` on blur, emits pennies. (Req 5.1-5.5) */
 export function MoneyInput({
   label,
   required = false,
@@ -36,7 +43,19 @@ export function MoneyInput({
   const inputId = id ?? generatedId;
   const errorsId = `${inputId}-errors`;
   const [text, setText] = useState(() => displayFor(value));
-  const [focused, setFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const pendingCaret = useRef<number | null>(null);
+  const [renderCount, rerender] = useReducer((n: number) => n + 1, 0);
+
+  // Restore the caret after React writes the reformatted text.
+  useLayoutEffect(() => {
+    if (pendingCaret.current === null) return;
+    inputRef.current?.setSelectionRange(
+      pendingCaret.current,
+      pendingCaret.current,
+    );
+    pendingCaret.current = null;
+  }, [text, renderCount]);
 
   // Sync external value changes (e.g. Clear/Reset) while the user is not editing.
   // Only reacts when the `value` prop itself changes, so uncontrolled use keeps its text.
@@ -55,21 +74,31 @@ export function MoneyInput({
   const invalid = messages.length > 0;
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const masked = maskDecimalInput(event.target.value);
-    setText(masked);
-    onChange(parseMoney(masked));
-  }
-
-  function handleFocus() {
-    setFocused(true);
-    // Drop the dollar sign and commas for editing.
-    setText((current) =>
-      parseMoney(current) === null ? current : current.replace(/[$,]/g, ""),
-    );
+    const target = event.target;
+    let raw = target.value;
+    let caret = target.selectionStart ?? raw.length;
+    const inputType = (event.nativeEvent as InputEvent).inputType;
+    let result = formatMoneyLive(raw, caret);
+    // Deleting a comma changes nothing after reformatting, so delete the
+    // neighboring digit instead of leaving the caret stuck.
+    if (result.text === text && raw.length === text.length - 1) {
+      if (inputType === "deleteContentBackward" && caret > 0) {
+        raw = raw.slice(0, caret - 1) + raw.slice(caret);
+        caret -= 1;
+        result = formatMoneyLive(raw, caret);
+      } else if (inputType === "deleteContentForward") {
+        raw = raw.slice(0, caret) + raw.slice(caret + 1);
+        result = formatMoneyLive(raw, caret);
+      }
+    }
+    pendingCaret.current = result.caret;
+    setText(result.text);
+    onChange(parseMoney(result.text));
+    // An ignored key leaves the text unchanged; still re-render to restore the caret.
+    rerender();
   }
 
   function handleBlur() {
-    setFocused(false);
     setText((current) => {
       const pennies = parseMoney(current);
       return pennies === null ? current : formatMoney(pennies);
@@ -89,6 +118,7 @@ export function MoneyInput({
         )}
       </label>
       <input
+        ref={inputRef}
         id={inputId}
         className="meltdown-money-input__field"
         type="text"
@@ -100,7 +130,6 @@ export function MoneyInput({
         aria-invalid={invalid ? "true" : "false"}
         aria-describedby={invalid ? errorsId : undefined}
         onChange={handleChange}
-        onFocus={handleFocus}
         onBlur={handleBlur}
       />
       <ErrorList id={errorsId} messages={messages} />

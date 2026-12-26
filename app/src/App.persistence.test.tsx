@@ -66,7 +66,7 @@ describe("App persistence wiring (Req 1.2, 1.3)", () => {
       render(<App />);
       const balance = screen.getByLabelText(/Current loan balance/);
       await user.type(balance, "1000");
-      expect(balance).toHaveValue("1000");
+      expect(balance).toHaveValue("$1,000");
     } finally {
       Storage.prototype.setItem = original;
     }
