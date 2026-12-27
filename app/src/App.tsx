@@ -71,7 +71,11 @@ export function App({ now = systemNow }: AppProps = {}) {
 
   // Reset empties everything but restores the Start Month to the current
   // month (Req 2.6, 2.9).
+  // Bumping the key remounts the tool fields, so an unparseable draft (whose
+  // value is already null) is cleared too (Req 2.6).
+  const [resetCount, setResetCount] = useState(0);
   const handleReset = useCallback(() => {
+    setResetCount((n) => n + 1);
     const fresh = createInitialState(now());
     pristine.current = fresh;
     resetTo(fresh);
@@ -148,12 +152,14 @@ export function App({ now = systemNow }: AppProps = {}) {
             {(id) =>
               id === "extra" ? (
                 <ExtraPrincipalTool
+                  key={resetCount}
                   value={inputs.extraPrincipalPennies}
                   onChange={(v) => setField("extraPrincipalPennies", v)}
                   warnings={warnings}
                 />
               ) : (
                 <LumpSumTool
+                  key={resetCount}
                   value={inputs.lumpSumPennies}
                   onChange={(v) => setField("lumpSumPennies", v)}
                   warnings={warnings}

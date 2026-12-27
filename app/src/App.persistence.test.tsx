@@ -124,6 +124,33 @@ describe("App Clear/Reset (Req 2.6)", () => {
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
+  it.each([
+    ["Extra Principal", "Extra principal per month", null],
+    ["Lump Sum", "Lump sum amount", "Lump Sum"],
+  ])(
+    "clears an unparseable draft and a valid amount in the %s tool (Req 2.6, review W5)",
+    async (_name, label, tab) => {
+      const user = userEvent.setup();
+      render(<App />);
+      if (tab) await user.click(screen.getByRole("tab", { name: tab }));
+      const field = screen.getByLabelText(new RegExp(label));
+
+      await user.type(field, ".");
+      expect(field).toHaveValue("$.");
+      await user.click(
+        screen.getByRole("button", { name: /clear all inputs/i }),
+      );
+      expect(screen.getByLabelText(new RegExp(label))).toHaveValue("");
+
+      await user.type(screen.getByLabelText(new RegExp(label)), "250");
+      expect(screen.getByLabelText(new RegExp(label))).toHaveValue("$250");
+      await user.click(
+        screen.getByRole("button", { name: /clear all inputs/i }),
+      );
+      expect(screen.getByLabelText(new RegExp(label))).toHaveValue("");
+    },
+  );
+
   it("restores the Start Month to the current month, not empty, and clears storage (Req 2.6, 2.9)", async () => {
     const user = userEvent.setup();
     render(<App now={NOW} />);

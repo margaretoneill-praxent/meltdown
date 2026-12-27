@@ -149,6 +149,28 @@ test("Clear all inputs empties every field and removes the storage key (Req 2.6)
   ).toBeNull();
 });
 
+for (const [name, label, tab] of [
+  ["Extra Principal", "Extra principal per month", null],
+  ["Lump Sum", "Lump sum amount (one time)", "Lump Sum"],
+] as const) {
+  test(`Clear all inputs empties an unparseable draft and a valid amount in the ${name} tool (Req 2.6)`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    if (tab) await page.getByRole("tab", { name: tab }).click();
+
+    await page.getByLabel(label).pressSequentially(".");
+    await expect(page.getByLabel(label)).toHaveValue("$.");
+    await page.getByRole("button", { name: "Clear all inputs" }).click();
+    await expect(page.getByLabel(label)).toHaveValue("");
+
+    await page.getByLabel(label).pressSequentially("250");
+    await expect(page.getByLabel(label)).toHaveValue("$250");
+    await page.getByRole("button", { name: "Clear all inputs" }).click();
+    await expect(page.getByLabel(label)).toHaveValue("");
+  });
+}
+
 test("a loan name with five digits is rejected and not persisted (Req 14.2)", async ({
   page,
 }) => {
