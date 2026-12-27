@@ -61,6 +61,8 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 1.5 WHEN the browser rejects a localStorage write due to storage quota or private-browsing restrictions, THEN THE Meltdown App SHALL continue operating normally without persistence and without displaying an error to the user.
 
+1.6 WHEN an unexpected error prevents the app from rendering, THEN THE Meltdown App SHALL show a friendly message with a Reload button instead of a blank page, and SHALL NOT send the error to any network endpoint.
+
 ### Requirement 2: Layout with Shared Inputs and Tabbed Tools
 
 **User Story:** As a user, I want to enter my mortgage details once and then switch between the extra-principal and lump-sum tools without losing my entries.
@@ -189,7 +191,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 7.3 WHEN the user picks a month and year in the popover, THE Month/Year Picker SHALL fill the field with that value in `MM/YYYY` format, close the popover, and return focus to the field.
 
-7.4 THE Month/Year Picker popover SHALL show the twelve months of one year with controls to move to the previous and next year, open on the field's current value (or the current month when empty), be fully operable by keyboard (arrow keys to move between months, Enter to pick, Escape to close), and expose its month buttons with accessible names that include the month and year.
+7.4 THE Month/Year Picker popover SHALL show the twelve months of one year with controls to move to the previous and next year, open on the field's current value (or the current month when empty), be fully operable by keyboard (arrow keys to move between months, Enter to pick, Escape to close), close when keyboard focus leaves the popover, and expose its month buttons with accessible names that include the month and year.
 
 7.5 WHEN the entered or picked month/year is invalid, THEN THE Month/Year Picker SHALL enter an error state and display an error message below the field.
 
@@ -249,7 +251,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 9.3 WHEN the Calculate Button is activated with valid inputs, THE Extra Principal tool SHALL display the number of fewer payments expressed in both months and years, and the calendar month and year in which the loan would be paid off.
 
-9.4 WHEN any required input is empty or any input is in an error state, THEN the active tool SHALL display a warning message beginning "Please correct the required inputs" while leaving the Calculate Button enabled.
+9.4 WHEN any required input is empty or any input is in an error state, THEN the active tool SHALL display a warning message beginning "Please correct the required inputs" while leaving the Calculate Button enabled, and SHALL move keyboard focus to that warning when it appears after the Calculate Button is activated.
 
 9.5 THE Calculate Button SHALL remain enabled at all times.
 
@@ -296,6 +298,8 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 13.1 THE Meltdown Repository SHALL contain a `README.md` at the root that includes sections covering: what Meltdown is and what problem it solves for the user; the APIs or libraries integrated and how they serve the product; how to run the app locally including the development server command and a link to any live deployment; the product and technical decisions made and the reasoning behind them; and what the author would change or add with more time.
 
 13.2 THE README SHALL note biweekly payment support and multi-debt snowball/avalanche planning as planned Phase 2 additions.
+
+13.3 THE Meltdown Repository SHALL contain a `CODEBASE.md` beside `README.md`, linked from the README, with an annotated directory tree showing every workspace and its main source folders and files with a one-line purpose for each, and an automated test SHALL fail whenever a workspace or source folder exists that the tree does not list.
 
 ### Requirement 14: PII Protection
 

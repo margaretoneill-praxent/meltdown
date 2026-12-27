@@ -2,7 +2,7 @@
 # Token-literal lint gate for TypeScript/TSX/JSX sources (Requirements 3.3, 3.4).
 #
 # ESLint cannot parse .ts/.tsx/.jsx files until the typescript-eslint parser is
-# approved and installed (see eslint.config.js for the JS/CSS halves of this
+# approved and installed (see eslint.config.mjs for the JS/CSS halves of this
 # gate), so this regex scan covers the same banned patterns for those files:
 #   - hex color literals (#rgb / #rrggbb / #rrggbbaa)
 #   - rgb()/rgba() color functions
