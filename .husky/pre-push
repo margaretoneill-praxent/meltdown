@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# Pre-push gate (Requirement 16.5). Runs the Spec Conformance Check only when a
+# push targets main; pushes to other branches skip it. Git passes one line per
+# ref on stdin: <local ref> <local sha> <remote ref> <remote sha>.
+set -e
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    bash scripts/spec-conformance.sh --run-tests
+    exit 0
+  fi
+done
+
+exit 0

@@ -1,0 +1,19 @@
+{
+  "exemptions": [
+    {
+      "id": "4.1",
+      "reason": "Process rule about build order (Component Library tested before app use). It is locked in design.md as the binding build order and enforced by the working agreements' spec-first change flow and the product-owner review tasks, not by a test.",
+      "verifiedBy": ".kiro/specs/mortgage-paydown-calculator/design.md"
+    },
+    {
+      "id": "4.5",
+      "reason": "Process rule requiring each new UI element to be classified in design.md before implementation. design.md holds the library/app-only classification and the working agreements (design before structure) require it; a test cannot observe authoring order.",
+      "verifiedBy": ".kiro/specs/mortgage-paydown-calculator/design.md"
+    },
+    {
+      "id": "4.6",
+      "reason": "Process rule that tokens and Component Library, with tests and stories, precede the app screens. design.md locks the build order and the working agreements (tasks before work, product-owner review) enforce it; history order is not testable at runtime.",
+      "verifiedBy": ".kiro/specs/mortgage-paydown-calculator/design.md"
+    }
+  ]
+}

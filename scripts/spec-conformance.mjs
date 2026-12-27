@@ -18,12 +18,20 @@
  *   bash scripts/spec-conformance.sh [--root <dir>] [--run-tests]
  *
  * --root <dir>   Repository root to check (default: the repository containing this script).
- * --run-tests    Also run `npm run test:unit` and `npm run test:e2e`; fail if either fails.
+ * --run-tests    Also run `npm run test:unit` and then `npm run test:e2e`; fail if
+ *                either fails. The suites are skipped when the traceability check
+ *                has already failed, because the merge is blocked either way.
  *
- * How it runs: the husky hooks `.husky/pre-merge-commit` and `.husky/pre-push`
- * (pushes to `main` only) run `bash scripts/spec-conformance.sh --run-tests`.
- * Git has no local server-side merge hook; once the repo is on GitHub, a CI job
- * should run the same command on pull requests toward `main`.
+ * How it runs: two husky hooks run `bash scripts/spec-conformance.sh --run-tests`:
+ *   - `.husky/pre-merge-commit` runs on every local merge that creates a merge
+ *     commit (`git merge --no-ff`, or any non-fast-forward merge), including a
+ *     merge into `main`. A failing check aborts the merge commit.
+ *   - `.husky/pre-push` runs the same command only when a push targets
+ *     `refs/heads/main`; pushes to other branches skip it.
+ * A fast-forward merge creates no merge commit, so git skips pre-merge-commit;
+ * the pre-push hook still covers pushing that result to `main`. Git has no
+ * local server-side merge hook; once the repo is on GitHub, a CI job should run
+ * the same command on pull requests toward `main`.
  *
  * Exit codes: 0 conformant, 1 gaps / stale references / failing suites, 2 usage error.
  */
@@ -84,7 +92,9 @@ export function parseSpecIds(root) {
     const file = join(specsDir, spec.name, "requirements.md");
     if (!spec.isDirectory() || !existsSync(file)) continue;
     for (const line of readFileSync(file, "utf8").split("\n")) {
-      const m = /^(\d+\.\d+)\s+(?:THE|WHEN|WHERE|IF|WHILE|UNLESS)\b/.exec(line);
+      // Criterion lines start with their ID (for example `8.3 THE ...`). Any
+      // wording is accepted so a criterion is never silently dropped.
+      const m = /^(\d+\.\d+)\s+\S/.exec(line);
       if (m) ids.set(m[1], spec.name);
     }
   }
@@ -275,7 +285,11 @@ function main() {
   const r = check(root);
   console.log(report(root, r));
   let ok = !r.missing.length && !r.stale.length && !r.problems.length;
-  if (opts.runTests) {
+  if (opts.runTests && !ok) {
+    console.log(
+      "spec-conformance: skipping test suites, the check already failed",
+    );
+  } else if (opts.runTests) {
     const unit = runSuite(root, "test:unit");
     const e2e = unit && runSuite(root, "test:e2e");
     if (!unit || !e2e) {

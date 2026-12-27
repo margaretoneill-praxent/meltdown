@@ -61,6 +61,13 @@ Quality and gates:
 | `eslint`      | root      | Static analysis across all workspaces                         |
 | `prettier`    | root      | Formatting check applied by the `format` script               |
 
+Type-only peers (recorded when installed):
+
+| Package            | Workspace | Purpose                                            |
+| ------------------ | --------- | -------------------------------------------------- |
+| `@types/react`     | app, ui   | Type declarations for `react` (type-only peer)     |
+| `@types/react-dom` | app, ui   | Type declarations for `react-dom` (type-only peer) |
+
 Transitive dependencies pulled in by these packages are acceptable; they are not separate approvals. Type-only peer packages required by the approved list (for example `@types/react`) may be added as needed for compilation, and are recorded here when installed. Nothing else is permitted without amending this file.
 
 ## Canonical package scripts

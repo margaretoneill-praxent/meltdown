@@ -93,6 +93,10 @@ npx test-storybook --url http://localhost:6006
 
 Playwright browsers may need a one-time install: `npx playwright install chromium`.
 
+### Merge gate
+
+`bash scripts/spec-conformance.sh --run-tests` checks that every requirement is traced by a test, then runs the unit and end-to-end suites. The `pre-merge-commit` hook runs it on merges, and the `pre-push` hook runs it for pushes to `main`. Once the repo is on GitHub, CI would run the same command.
+
 ## Product decisions
 
 <!-- OWNER: rewrite this section in your own voice. -->

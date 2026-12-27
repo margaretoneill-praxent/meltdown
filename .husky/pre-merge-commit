@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# Pre-merge gate (Requirement 16.5). Runs for every merge that creates a merge
+# commit, including merges into main. A failing check aborts the merge.
+set -e
+
+bash scripts/spec-conformance.sh --run-tests
