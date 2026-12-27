@@ -699,6 +699,21 @@
         "executionId": "2b532dfa-2c9e-4207-8d70-9683bd0e4990",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798324736439
+      },
+      {
+        "executionId": "8087d5ea-ff6d-4057-ac9c-f53f1f5f7ea9",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798333999367
+      },
+      {
+        "executionId": "13dc06a0-bb42-4e91-8051-774feecf18b3",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798334342584
+      },
+      {
+        "executionId": "13dc06a0-bb42-4e91-8051-774feecf18b3",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798334661865
       }
     ],
     "5.3 Author the Playwright E2E suite: shared inputs with labeled fields, P&I derivation visible in results, tab switching with preserved amounts, Calculate on both tools showing Interest Saved / PMI Avoided / fewer payments / payoff date, PMI Request Date conditional display, yeti mascot and chart with data table, aria-live announcement, empty state, reset, localStorage restore, storage-failure graceful degradation, responsive layout at 360px and 768px, favicon/title/manifest, disclaimer, and zero outbound network calls. _Requirements: 1.1, 1.2, 1.4, 1.5, 2.6, 2.7, 2.8, 2.10, 3.5, 3.6, 3.7, 3.8, 3.10, 9.2, 9.3, 9.4, 10.3, 11.1, 12.1, 15.1, 16.8_": [
@@ -1028,6 +1043,18 @@
         "executionId": "adbfc087-5678-4600-8648-e9ff3adfdf83",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798332763603
+      },
+      {
+        "executionId": "10b8bbaf-c924-45d3-8f05-e8053e38b28b",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798333231240
+      }
+    ],
+    "6.18 Product-owner review checkpoint: full app approved in the browser at 360px and 768px, including the 6.19 chart legend and fewer-payments changes. _Requirements: 3.8, 3.11, 3.15, 3.16_": [
+      {
+        "executionId": "8087d5ea-ff6d-4057-ac9c-f53f1f5f7ea9",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798333977285
       }
     ]
   }

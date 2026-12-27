@@ -7928,3 +7928,1043 @@ Tool: **execute_bash**
 Tool: **execute_bash**
 
 - command: `npx prettier --write .kiro/specs/mortgage-paydown-calculator/tasks.meta.json ui/src/PayoffChart.test.tsx > /tmp/final/prettier2.txt 2>&1; npm run format > /tmp/final/format.txt 2>&1; echo format $?; npm run test:e2e > /tmp/final/e2e.txt 2>&1; echo e2e $?; grep -n "passed\|failed" /tmp/final/e2e.txt > /tmp/final/e2ecounts.txt; git status --short > /tmp/final/status2.txt`
+
+### 2026-12-26 19:38:21 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git add .kiro/specs/mortgage-paydown-calculator/design.md .kiro/specs/mortgage-paydown-calculator/requirements.md .kiro/specs/mortgage-paydown-calculator/tasks.md .kiro/specs/mortgage-paydown-calculator/tasks.meta.json COLLABORATION_LOG.md app/e2e/calculate.spec.ts app/e2e/helpers.ts app/src/appStyles.test.ts app/src/calc/formatResults.test.ts app/src/calc/formatResults.ts app/src/components/Resul ...[truncated]`
+
+---
+
+### 2026-12-26 19:38:53 - Agent turn complete
+
+### 2026-12-26 19:51:33 - User prompt
+
+```text
+3.
+
+And, everythng looks good, except one thing.  the date picker is honestly misleading.  I think it shoujld show the current mon/year.  the text, 'payoff date' is strange..because that'snot what this is.  this is the START date for the enw payment amount
+```
+
+### 2026-12-26 19:51:48 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/requirements.md`
+
+### 2026-12-26 19:51:49 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/requirements.md`
+
+### 2026-12-26 19:51:51 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/requirements.md`
+
+### 2026-12-26 19:51:53 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/requirements.md`
+
+### 2026-12-26 19:52:05 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/design.md`
+
+### 2026-12-26 19:52:07 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/design.md`
+
+### 2026-12-26 19:52:11 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/tasks.md`
+
+### 2026-12-26 19:52:13 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/specs/mortgage-paydown-calculator/tasks.md`
+
+### 2026-12-26 19:52:46 - Agent action
+
+Tool: **execute_bash**
+
+- command: `mkdir -p /tmp/start && git status --short > /tmp/start/status.txt; grep -rniE "reference|payoff date" app/src app/e2e ui/src --include=*.ts --include=*.tsx -l > /tmp/start/files.txt; cat /tmp/start/status.txt /tmp/start/files.txt`
+
+### 2026-12-26 19:52:47 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -nE "6\.19|6\.20|Start Month|under the plot" .kiro/specs/mortgage-paydown-calculator/tasks.md .kiro/specs/mortgage-paydown-calculator/design.md > /tmp/start/spec.txt; cat /tmp/start/spec.txt`
+
+### 2026-12-26 19:52:49 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -rniE "reference|payoff date|under the plot|useMortgageInputs|<App" app/src app/e2e ui/src -l --include="*.ts" --include="*.tsx" > /tmp/start/files.txt; cat /tmp/start/files.txt`
+
+### 2026-12-26 19:52:51 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -rniE "reference|payoff date|under the plot|<App|referenceMonth" app/src app/e2e ui/src/PayoffChart* ui/src/PayoffChart.stories.tsx --include="*.ts" --include="*.tsx" > /tmp/start/hits.txt; wc -l /tmp/start/hits.txt; cat /tmp/start/hits.txt`
+
+### 2026-12-26 19:52:54 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -rniE "legend|center" ui/src/PayoffChart.test.tsx ui/src/PayoffChart.css ui/src/PayoffChart.tsx app/e2e/responsive.spec.ts > /tmp/start/legend.txt; cat /tmp/start/legend.txt; grep -rniE "plot area|below the plot|under the plot" app ui/src .kiro/specs --include="*" -l --exclude-dir=node_modules --exclude-dir=dist > /tmp/start/plot.txt; cat /tmp/start/plot.txt`
+
+### 2026-12-26 19:53:04 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -rnE "initialState|ReferenceMonth|useMortgageInputs|mortgageInputsReducer" app/src > /tmp/start/is.txt; cat /tmp/start/is.txt`
+
+### 2026-12-26 19:53:09 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cat > /tmp/start/edit.mjs <<'EOF' EOF rm /tmp/start/edit.mjs; echo ok`
+
+### 2026-12-26 19:53:12 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/components/SharedInputsPanel.test.tsx`
+
+### 2026-12-26 19:53:15 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/components/SharedInputsPanel.test.tsx`
+
+### 2026-12-26 19:53:17 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/components/SharedInputsPanel.test.tsx`
+
+### 2026-12-26 19:53:21 - Agent action
+
+Tool: **execute_bash**
+
+- command: `sed -n 55,80p app/src/state/persistence.test.ts; sed -n 140,180p app/src/state/persistence.test.ts; sed -n 215,235p app/src/state/persistence.test.ts; sed -n 60,135p app/src/App.accessibility.test.tsx; sed -n 118,155p app/src/App.tools.test.tsx; grep -n "eference" app/src/components/SharedInputsPanel.persistence.test.tsx`
+
+### 2026-12-26 19:53:24 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cd app/src && python3 - <<'EOF' 2>&1 | tee /tmp/start/py.txt EOF echo; true`
+
+### 2026-12-26 19:53:26 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/persistence.test.ts`
+
+### 2026-12-26 19:53:27 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/persistence.test.ts`
+
+### 2026-12-26 19:53:31 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/persistence.test.ts`
+
+### 2026-12-26 19:53:32 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.accessibility.test.tsx`
+
+### 2026-12-26 19:53:32 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.accessibility.test.tsx`
+
+### 2026-12-26 19:53:34 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/calc/buildEngineInput.test.ts`
+
+### 2026-12-26 19:53:34 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/calc/buildEngineInput.test.ts`
+
+### 2026-12-26 19:53:35 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/calc/buildEngineInput.test.ts`
+
+### 2026-12-26 19:53:43 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.persistence.test.tsx`
+
+### 2026-12-26 19:53:44 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.persistence.test.tsx`
+
+### 2026-12-26 19:53:46 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.persistence.test.tsx`
+
+### 2026-12-26 19:53:49 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tools.test.tsx`
+
+### 2026-12-26 19:53:55 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx vitest run > /tmp/start/red.txt 2>&1; tail -40 /tmp/start/red.txt`
+
+### 2026-12-26 19:53:58 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cat > /tmp/start/note.txt <<'EOF' edits via str_replace EOF echo`
+
+### 2026-12-26 19:53:58 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/mortgageInputs.ts`
+
+### 2026-12-26 19:53:59 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/mortgageInputs.ts`
+
+### 2026-12-26 19:54:02 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/mortgageInputs.ts`
+
+### 2026-12-26 19:54:03 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/mortgageInputs.ts`
+
+### 2026-12-26 19:54:04 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/mortgageInputs.ts`
+
+### 2026-12-26 19:54:09 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/mortgageInputs.ts`
+
+### 2026-12-26 19:54:10 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/mortgageInputs.ts`
+
+### 2026-12-26 19:54:11 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/persistence.ts`
+
+### 2026-12-26 19:54:12 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/persistence.ts`
+
+### 2026-12-26 19:54:13 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/persistence.ts`
+
+### 2026-12-26 19:54:15 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/state/persistence.ts`
+
+### 2026-12-26 19:54:16 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/calc/buildEngineInput.ts`
+
+### 2026-12-26 19:54:17 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/components/SharedInputsPanel.tsx`
+
+### 2026-12-26 19:54:19 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/components/SharedInputsPanel.tsx`
+
+### 2026-12-26 19:54:26 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tsx`
+
+### 2026-12-26 19:54:27 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tsx`
+
+### 2026-12-26 19:54:28 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tsx`
+
+### 2026-12-26 19:54:29 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tsx`
+
+### 2026-12-26 19:54:29 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tsx`
+
+### 2026-12-26 19:54:36 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tsx`
+
+### 2026-12-26 19:54:38 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/App.tsx`
+
+### 2026-12-26 19:54:44 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx vitest run > /tmp/start/green.txt 2>&1; tail -25 /tmp/start/green.txt; npx tsc --noEmit > /tmp/start/tsc.txt 2>&1; cat /tmp/start/tsc.txt`
+
+### 2026-12-26 19:54:46 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/components/SharedInputsPanel.test.tsx`
+
+### 2026-12-26 19:54:47 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/src/components/SharedInputsPanel.test.tsx`
+
+### 2026-12-26 19:54:52 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -n "Reference month" *.ts; grep -n -B2 -A6 "Reference month" inputs.spec.ts`
+
+### 2026-12-26 19:54:56 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/inputs.spec.ts`
+
+### 2026-12-26 19:54:57 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/helpers.ts`
+
+### 2026-12-26 19:54:58 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/helpers.ts`
+
+### 2026-12-26 19:55:04 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/month-year.spec.ts`
+
+### 2026-12-26 19:55:05 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/month-year.spec.ts`
+
+### 2026-12-26 19:55:06 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/month-year.spec.ts`
+
+### 2026-12-26 19:55:07 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/month-year.spec.ts`
+
+### 2026-12-26 19:55:09 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/persistence.spec.ts`
+
+### 2026-12-26 19:55:10 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/persistence.spec.ts`
+
+### 2026-12-26 19:55:13 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/persistence.spec.ts`
+
+### 2026-12-26 19:55:14 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/persistence.spec.ts`
+
+### 2026-12-26 19:55:18 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -rn "plot-left\|plot area\|under the plot\|below the plot" ui/src > /tmp/start/pl.txt; cat /tmp/start/pl.txt`
+
+### 2026-12-26 19:55:21 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -rn "legend" app/e2e/*.ts ui/src/*.stories.tsx > /tmp/start/lg.txt; cat /tmp/start/lg.txt`
+
+### 2026-12-26 19:55:30 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/app/e2e/calculate.spec.ts`
+
+### 2026-12-26 19:55:31 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/ui/src/PayoffChart.tsx`
+
+### 2026-12-26 19:55:38 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx vitest run > /tmp/start/app-unit.txt 2>&1; tail -8 /tmp/start/app-unit.txt; npx tsc --noEmit > /tmp/start/app-tsc.txt 2>&1; echo tsc=$?; cat /tmp/start/app-tsc.txt | head -20`
+
+### 2026-12-26 19:55:43 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx vitest run > /tmp/start/ui-unit.txt 2>&1; tail -8 /tmp/start/ui-unit.txt; npx tsc --noEmit > /tmp/start/ui-tsc.txt 2>&1; echo tsc=$?; head -20 /tmp/start/ui-tsc.txt`
+
+### 2026-12-26 19:55:44 - Agent action
+
+Tool: **execute_bash**
+
+- command: `lsof -iTCP -sTCP:LISTEN -P -n > /tmp/start/ports.txt 2>&1; grep -E ":(5173|5199|6006|6016)" /tmp/start/ports.txt; cat app/playwright.config.ts | head -40`
+
+### 2026-12-26 19:55:48 - Agent action
+
+Tool: **control_bash_process**
+
+- command: `npm run dev -w @meltdown/app -- --port 5290 --strictPort`
+
+### 2026-12-26 19:55:51 - Agent action
+
+Tool: **execute_bash**
+
+- command: `ls node_modules/playwright/index.mjs app/node_modules/playwright/index.mjs 2>&1 | head`
+
+### 2026-12-26 19:55:56 - Agent action
+
+Tool: **fs_write**
+
+- path: `/tmp/start/shot.mjs`
+
+### 2026-12-26 19:55:57 - Agent action
+
+Tool: **execute_bash**
+
+- command: `node /tmp/start/shot.mjs > /tmp/start/shot.log 2>&1; cat /tmp/start/shot.log`
+
+### 2026-12-26 19:56:06 - Agent action
+
+Tool: **control_bash_process**
+
+- (no key parameters captured)
+
+### 2026-12-26 19:56:13 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npm run test:e2e > /tmp/start/e2e.txt 2>&1; tail -30 /tmp/start/e2e.txt`
+
+### 2026-12-26 19:56:18 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npm run lint > /tmp/start/lint.txt 2>&1; echo lint=$?; tail -15 /tmp/start/lint.txt; npm run format > /tmp/start/fmt.txt 2>&1; echo fmt=$?; tail -15 /tmp/start/fmt.txt`
+
+### 2026-12-26 19:56:23 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npm run storybook:build > /tmp/start/sbbuild.txt 2>&1; echo build=$?; tail -5 /tmp/start/sbbuild.txt`
+
+### 2026-12-26 19:56:29 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx prettier --write .kiro/specs/mortgage-paydown-calculator/tasks.meta.json app/e2e/persistence.spec.ts app/src/components/SharedInputsPanel.tsx > /tmp/start/pw.txt 2>&1; cat /tmp/start/pw.txt; npm run format > /tmp/start/fmt.txt 2>&1; echo fmt=$?`
+
+### 2026-12-26 19:56:30 - Agent action
+
+Tool: **execute_bash**
+
+- command: `lsof -iTCP -sTCP:LISTEN -P -n > /tmp/start/ports2.txt 2>&1; grep -E ":(6106|6006)" /tmp/start/ports2.txt; echo`
+
+### 2026-12-26 19:56:34 - Agent action
+
+Tool: **control_bash_process**
+
+- command: `npm run storybook -w @meltdown/ui -- -p 6106 --ci --no-open`
+
+### 2026-12-26 19:56:57 - Agent action
+
+Tool: **execute_bash**
+
+- command: `sleep 20; curl -s -o /dev/null -w "%{http_code}" http://localhost:6106/ > /tmp/start/curl.txt; cat /tmp/start/curl.txt`
+
+### 2026-12-26 19:57:05 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cd ui && npx test-storybook --url http://localhost:6106 > /tmp/start/sbtest.txt 2>&1; echo rc=$?; tail -12 /tmp/start/sbtest.txt`
+
+### 2026-12-26 19:57:07 - Agent action
+
+Tool: **control_bash_process**
+
+- (no key parameters captured)
+
+### 2026-12-26 19:57:07 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git status --short > /tmp/start/st.txt; cat /tmp/start/st.txt`
+
+### 2026-12-26 19:57:31 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git add .kiro/specs/mortgage-paydown-calculator/design.md .kiro/specs/mortgage-paydown-calculator/requirements.md .kiro/specs/mortgage-paydown-calculator/tasks.md .kiro/specs/mortgage-paydown-calculator/tasks.meta.json app/e2e app/src ui/src/PayoffChart.tsx && git commit -q -F - <<'EOF' feat: rename date field to Start Month and prefill it (task 6.20) Req 2.2, 2.6, 2.9, 3.15. - Shared Inputs Pan ...[truncated]`
+
+### 2026-12-26 19:57:37 - User prompt
+
+```text
+so, if enter a value that is way too high for the escrow, it still runs:
+
+can't we have a sanity check. although, I supposed you would need to know the original length of the loan to figure that...so maybe not.
+```
+
+---
+
+### 2026-12-26 19:57:56 - Agent turn complete
+
+### 2026-12-26 19:58:47 - User prompt
+
+```text
+no, don't do any of that.
+```
+
+---
+
+### 2026-12-26 19:58:55 - Agent turn complete
+
+### 2026-12-26 19:59:21 - User prompt
+
+```text
+where are the gherkin md test files?  did you write that, or did you build them from the A/c in the spec?
+```
+
+---
+
+### 2026-12-26 19:59:38 - Agent turn complete
+
+### 2026-12-26 20:00:01 - User prompt
+
+```text
+no.  that's fine.  What is left?
+```
+
+### 2026-12-26 20:00:15 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git status --short; git log --oneline -1`
+
+### 2026-12-26 20:00:23 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git show --stat --format='%h %s%n%n%b' 416bb34 | head -60`
+
+---
+
+### 2026-12-26 20:00:38 - Agent turn complete
+
+### 2026-12-26 20:06:14 - User prompt
+
+```text
+so...when pmi is removed...did you keep the pmi amount in the payment?  so it pays it faster?  I'm trying to find an example
+```
+
+---
+
+### 2026-12-26 20:06:39 - Agent turn complete
+
+### 2026-12-26 20:08:58 - User prompt
+
+```text
+oh.  I see, by paying it sooner, you have fewer PMI payments.  so that's what we show.  ok.
+
+this is fine
+```
+
+---
+
+### 2026-12-26 20:09:06 - Agent turn complete
+
+### 2026-12-26 20:10:56 - User prompt
+
+```text
+what is the pMI avoided then?
+```
+
+---
+
+### 2026-12-26 20:11:09 - Agent turn complete
+
+### 2026-12-26 20:12:51 - User prompt
+
+```text
+yes.
+```
+
+### 2026-12-26 20:13:23 - Agent action
+
+Tool: **execute_bash**
+
+- command: `mkdir -p /tmp/conformance && git status --short > /tmp/conformance/status.txt; git branch --show-current >> /tmp/conformance/status.txt; ls scripts .husky >> /tmp/conformance/status.txt; git log --oneline -5 >> /tmp/conformance/status.txt`
+
+### 2026-12-26 20:13:38 - Agent action
+
+Tool: **execute_bash**
+
+- command: `bash scripts/spec-conformance.sh > /tmp/conformance/run1.txt 2>&1; echo $? >> /tmp/conformance/run1.txt; ls scripts/ .kiro/specs/*/ >> /tmp/conformance/run1.txt; cat engine/package.json engine/vitest.config.* >> /tmp/conformance/run1.txt 2>&1; cat .gitignore .lintstagedrc.json >> /tmp/conformance/run1.txt; ls eslint.config.* .prettierignore >> /tmp/conformance/run1.txt 2>&1`
+
+### 2026-12-26 20:13:58 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cd /Users/margaretoneill/Desktop/Nymbus/Meltdown; { cat tokens/package.json; ls tokens .kiro/hooks .kiro/steering; cat eslint.config.js; grep -n "6006\|5173\|\"dev\"\|storybook" ui/package.json app/package.json app/playwright.config.ts; grep -n '"workspaces\|"node_modules/@meltdown' package-lock.json; git check-ignore -v scripts/spec-conformance.mjs; git ls-files scripts; ls ui/src/*.stories.tsx; ...[truncated]`
+
+### 2026-12-26 20:14:07 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cd /Users/margaretoneill/Desktop/Nymbus/Meltdown; { sed -n 1,30p package-lock.json; sed -n 2095,2125p package-lock.json; grep -n '^ "engine": {' -A 12 package-lock.json; cat .kiro/hooks/guard-destructive-shell.json; ls .kiro/hooks/guards; } > /tmp/conformance/lock.txt 2>&1`
+
+### 2026-12-26 20:14:22 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/scripts/spec-conformance.mjs`
+
+### 2026-12-26 20:14:25 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/scripts/package.json`
+
+### 2026-12-26 20:14:26 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/scripts/vitest.config.mjs`
+
+### 2026-12-26 20:14:27 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/package.json`
+
+### 2026-12-26 20:14:28 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/package-lock.json`
+
+### 2026-12-26 20:14:29 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/package-lock.json`
+
+### 2026-12-26 20:14:30 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/package-lock.json`
+
+### 2026-12-26 20:15:57 - Agent action
+
+Tool: **execute_bash**
+
+- command: `mkdir -p /tmp/conformance && git status --short > /tmp/conformance/status.txt 2>&1; git branch --show-current >> /tmp/conformance/status.txt; git diff --stat >> /tmp/conformance/status.txt 2>&1; ls scripts .husky .kiro/hooks >> /tmp/conformance/status.txt 2>&1`
+
+### 2026-12-26 20:17:46 - User prompt
+
+```text
+I don't know what youa re asking.  why are we restoring the package-lock?
+```
+
+---
+
+### 2026-12-26 20:17:56 - Agent turn complete
+
+### 2026-12-26 20:18:34 - User prompt
+
+```text
+done
+```
+
+### 2026-12-26 20:18:40 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git status --short; ls scripts`
+
+### 2026-12-26 20:19:05 - Agent action
+
+Tool: **execute_bash**
+
+- command: `mkdir -p /tmp/conformance && git status --short > /tmp/conformance/status.txt; git branch --show-current >> /tmp/conformance/status.txt; ls scripts tokens .husky .kiro/hooks .kiro/steering ui >> /tmp/conformance/status.txt 2>&1; cat /tmp/conformance/status.txt`
+
+### 2026-12-26 20:19:08 - Agent action
+
+Tool: **execute_bash**
+
+- command: `{ echo "== root pkg"; cat package.json; echo "== tokens pkg"; cat tokens/package.json tokens/tsconfig.json; echo "== ui pkg"; cat ui/package.json; echo "== app pkg"; cat app/package.json; echo "== guards"; ls .kiro/hooks/guards; for f in .kiro/hooks/guard-*.json; do echo "-- $f"; cat $f; done; echo "== lintstaged"; cat .lintstagedrc.json; echo == raw; find ui -name raw.d.ts -not -path '*/node_modu ...[truncated]`
+
+### 2026-12-26 20:19:13 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -n -E "^(4|13|16)\.[0-9]+ " .kiro/specs/mortgage-paydown-calculator/requirements.md`
+
+### 2026-12-26 20:19:14 - Agent action
+
+Tool: **execute_bash**
+
+- command: `ls -R .kiro/hooks/guards ui/src tsconfig.json ../Meltdown/node_modules/@types`
+
+### 2026-12-26 20:20:19 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -n -E "^export (const|default)" ui/src/MoneyInput.stories.tsx ui/src/PercentInput.stories.tsx ui/src/MonthYearPicker.stories.tsx ui/src/ErrorList.stories.tsx ui/src/Button.stories.tsx`
+
+### 2026-12-26 20:20:20 - Agent action
+
+Tool: **execute_bash**
+
+- command: `ls -a ui/.storybook engine app/e2e .kiro/specs/mortgage-paydown-calculator scripts`
+
+### 2026-12-26 20:21:07 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/tokens/repo/repoTooling.test.ts`
+
+### 2026-12-26 20:21:10 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/tokens/repo/repoTooling.test.ts`
+
+### 2026-12-26 20:21:10 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/tokens/repo/repoTooling.test.ts`
+
+### 2026-12-26 20:21:42 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/tokens/repo/spec-conformance.test.ts`
+
+### 2026-12-26 20:21:42 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/tokens/vite.config.ts`
+
+### 2026-12-26 20:21:49 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/scripts/spec-conformance.mjs`
+
+### 2026-12-26 20:21:53 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/scripts/spec-conformance.mjs`
+
+### 2026-12-26 20:21:56 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/scripts/spec-conformance-exemptions.json`
+
+### 2026-12-26 20:21:57 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.husky/pre-merge-commit`
+
+### 2026-12-26 20:21:58 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.husky/pre-push`
+
+### 2026-12-26 20:22:02 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/README.md`
+
+### 2026-12-26 20:22:03 - Agent action
+
+Tool: **execute_bash**
+
+- command: `chmod +x .husky/pre-merge-commit .husky/pre-push; ls -l .husky`
+
+### 2026-12-26 20:22:07 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx vitest run repo --reporter=dot --outputFile=/tmp/conformance/tokens-run1.txt`
+
+### 2026-12-26 20:22:12 - Agent action
+
+Tool: **str_replace**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/.kiro/steering/packages-and-scripts.md`
+
+### 2026-12-26 20:22:15 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx prettier --write .kiro/steering/packages-and-scripts.md tokens/repo tokens/vite.config.ts scripts/spec-conformance.mjs scripts/spec-conformance-exemptions.json README.md .husky/pre-push .husky/pre-merge-commit`
+
+### 2026-12-26 20:22:18 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx vitest run --reporter=dot`
+
+### 2026-12-26 20:22:19 - Agent action
+
+Tool: **execute_bash**
+
+- command: `bash scripts/spec-conformance.sh > /tmp/conformance/real-run.txt 2>&1; echo exit=$?`
+
+### 2026-12-26 20:22:39 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npm run test:unit > /tmp/conformance/unit.txt 2>&1; echo unit=$?; npm run lint > /tmp/conformance/lint.txt 2>&1; echo lint=$?; npm run format > /tmp/conformance/format.txt 2>&1; echo format=$?`
+
+### 2026-12-26 20:22:42 - Agent action
+
+Tool: **execute_bash**
+
+- command: `grep -E "Tests |Test Files" /tmp/conformance/unit.txt`
+
+### 2026-12-26 20:22:45 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npx prettier --write .kiro/specs/mortgage-paydown-calculator/tasks.meta.json .kiro/specs/mortgage-paydown-calculator/tasks.md`
+
+### 2026-12-26 20:22:45 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git diff --stat -- .kiro/specs COLLABORATION_LOG.md`
+
+### 2026-12-26 20:22:45 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git diff -w --stat -- .kiro/specs`
+
+### 2026-12-26 20:22:47 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git diff -- .kiro/specs`
+
+### 2026-12-26 20:23:01 - Agent action
+
+Tool: **execute_bash**
+
+- command: `npm run test:e2e > /tmp/conformance/e2e.txt 2>&1; echo e2e=$?; tail -6 /tmp/conformance/e2e.txt`
+
+### 2026-12-26 20:23:04 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git add .husky/pre-merge-commit .husky/pre-push scripts/spec-conformance.mjs scripts/spec-conformance-exemptions.json tokens/repo/repoTooling.test.ts tokens/repo/spec-conformance.test.ts tokens/vite.config.ts README.md .kiro/steering/packages-and-scripts.md && git status --short`
+
+### 2026-12-26 20:23:28 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git commit -F - <<'EOF' feat: pre-merge Spec Conformance Check, hooks, and gap-closing tests Task 5.2 (Req 16.5, 16.8). - scripts/spec-conformance.mjs: criteria parsing accepts any line that starts with an ID; --run-tests now skips the suites when the traceability check has already failed; header documents both hooks. - scripts/spec-conformance-exemptions.json: exempts only 4.1, 4.5, 4.6 (pr ...[truncated]`
+
+### 2026-12-26 20:23:34 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git switch -c scratch/stale-req-proof`
+
+### 2026-12-26 20:23:34 - Agent action
+
+Tool: **fs_write**
+
+- path: `/Users/margaretoneill/Desktop/Nymbus/Meltdown/tokens/repo/scratchStale.test.ts`
+
+### 2026-12-26 20:23:55 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git add tokens/repo/scratchStale.test.ts && git commit -m "test: scratch stale requirement reference for merge-block proof" > /tmp/conformance/scratch-commit.txt 2>&1; echo commit=$?; tail -4 /tmp/conformance/scratch-commit.txt`
+
+### 2026-12-26 20:23:57 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git switch main`
+
+### 2026-12-26 20:23:58 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git merge --no-ff scratch/stale-req-proof -m "Merge scratch/stale-req-proof" > /tmp/conformance/merge.txt 2>&1; echo merge=$?; git rev-parse HEAD; git status --short | head -5; tail -12 /tmp/conformance/merge.txt`
+
+### 2026-12-26 20:24:02 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git merge --abort; git status --short; git branch --show-current`
+
+---
+
+### 2026-12-26 20:24:34 - Agent turn complete
+
+### 2026-12-26 20:30:45 - User prompt
+
+```text
+status?
+```
+
+### 2026-12-26 20:30:51 - Agent action
+
+Tool: **execute_bash**
+
+- command: `git status --short; echo "---"; git branch; echo "---"; git log --oneline -3`
+
+---
+
+### 2026-12-26 20:30:59 - Agent turn complete
+
+### 2026-12-26 20:32:04 - User prompt
+
+```text
+why can't you commit the other files?
+```
+
+### 2026-12-26 20:32:40 - Agent action
+
+Tool: **execute_bash**
+
+- command: `mkdir -p /tmp/finalcommit && cd /Users/margaretoneill/Desktop/Nymbus/Meltdown && git status --short > /tmp/finalcommit/status0.txt 2>&1; npx prettier --check .kiro/specs/mortgage-paydown-calculator/tasks.md .kiro/specs/mortgage-paydown-calculator/tasks.meta.json COLLABORATION_LOG.md > /tmp/finalcommit/prettier.txt 2>&1; echo exit=$? >> /tmp/finalcommit/prettier.txt`
+
+### 2026-12-26 20:32:40 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cat /tmp/finalcommit/status0.txt /tmp/finalcommit/prettier.txt`
+
+### 2026-12-26 20:32:42 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cat /tmp/finalcommit/prettier.txt`
+
+### 2026-12-26 20:32:46 - Agent action
+
+Tool: **execute_bash**
+
+- command: `cd /Users/margaretoneill/Desktop/Nymbus/Meltdown && npx prettier --write .kiro/specs/mortgage-paydown-calculator/tasks.meta.json > /tmp/finalcommit/write.txt 2>&1; npx prettier --check .kiro/specs/mortgage-paydown-calculator/tasks.md .kiro/specs/mortgage-paydown-calculator/tasks.meta.json COLLABORATION_LOG.md > /tmp/finalcommit/prettier2.txt 2>&1; echo exit=$? >> /tmp/finalcommit/prettier2.txt; ca ...[truncated]`
