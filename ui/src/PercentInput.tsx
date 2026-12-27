@@ -1,15 +1,8 @@
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useReducer,
-  useRef,
-  useState,
-} from "react";
-import type { ChangeEvent } from "react";
+import { useId } from "react";
 import { formatPercentLive } from "./liveFormat";
 import { formatPercent, parsePercent } from "./percent";
 import { ErrorList } from "./ErrorList";
+import { useMaskedInput } from "./useMaskedInput";
 import "./PercentInput.css";
 
 export interface PercentInputProps {
@@ -58,63 +51,31 @@ export function PercentInput({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorsId = `${inputId}-errors`;
-  const [text, setText] = useState(() => displayFor(value));
-  const focused = useRef(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const pendingCaret = useRef<number | null>(null);
-  const [renderCount, rerender] = useReducer((n: number) => n + 1, 0);
-
-  // Restore the caret after React writes the reformatted text.
-  useLayoutEffect(() => {
-    if (pendingCaret.current === null) return;
-    inputRef.current?.setSelectionRange(
-      pendingCaret.current,
-      pendingCaret.current,
-    );
-    pendingCaret.current = null;
-  }, [text, renderCount]);
-
-  // Sync external value changes (e.g. Clear/Reset) while the user is not editing.
-  // An undefined value means the consumer does not control the field.
-  useEffect(() => {
-    if (focused.current || value === undefined) return;
-    setText((current) => {
+  const { text, inputProps } = useMaskedInput<number>({
+    value,
+    syncKey: `${value}|${max}`,
+    format: formatPercentLive,
+    toText: displayFor,
+    matches: (current, external) => {
       const parsed = parsePercent(current);
-      const next = value ?? null;
-      const invalidDraft = next === null && current !== "" && parsed === null;
-      const overMaxDraft = next === null && parsed !== null && parsed > max;
-      return parsed === next || invalidDraft || overMaxDraft
-        ? current
-        : displayFor(value);
-    });
-  }, [value, max]);
+      // A null value keeps an invalid or over-max draft the user is still editing.
+      const draft = external === null && (parsed === null || parsed > max);
+      return parsed === external || (draft && current !== "");
+    },
+    onTextChange: (next) => {
+      const scaled = parsePercent(next);
+      onChange(scaled !== null && scaled <= max ? scaled : null);
+    },
+    normalize: (current) => {
+      const scaled = parsePercent(current);
+      return scaled === null ? current : formatPercent(scaled);
+    },
+  });
+  const inputRef = inputProps.ref;
 
   const parsed = parsePercent(text);
   const messages = [...validationMessages(text, parsed, max), ...errors];
   const invalid = messages.length > 0;
-
-  function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const target = event.target;
-    let raw = target.value;
-    let caret = target.selectionStart ?? raw.length;
-    const inputType = (event.nativeEvent as InputEvent).inputType;
-    // Backspace over the trailing % removes the last digit instead.
-    if (
-      inputType === "deleteContentBackward" &&
-      text.endsWith("%") &&
-      raw === text.slice(0, -1)
-    ) {
-      raw = raw.slice(0, -1);
-      caret = raw.length;
-    }
-    const result = formatPercentLive(raw, caret);
-    const scaled = parsePercent(result.text);
-    pendingCaret.current = result.caret;
-    setText(result.text);
-    onChange(scaled !== null && scaled <= max ? scaled : null);
-    // An ignored key leaves the text unchanged; still re-render to restore the caret.
-    rerender();
-  }
 
   /** Keeps the selection from extending past the trailing `%`. */
   function keepBeforePercent() {
@@ -125,19 +86,6 @@ export function PercentInput({
     if (end <= limit) return;
     const start = Math.min(input.selectionStart ?? limit, limit);
     input.setSelectionRange(start, limit);
-  }
-
-  function handleFocus() {
-    focused.current = true;
-    keepBeforePercent();
-  }
-
-  function handleBlur() {
-    focused.current = false;
-    setText((current) => {
-      const scaled = parsePercent(current);
-      return scaled === null ? current : formatPercent(scaled);
-    });
   }
 
   return (
@@ -153,23 +101,23 @@ export function PercentInput({
         )}
       </label>
       <input
-        ref={inputRef}
+        {...inputProps}
         id={inputId}
         className="meltdown-percent-input__field"
         type="text"
         inputMode="decimal"
         autoComplete="off"
-        value={text}
         required={required}
         aria-required={required ? "true" : undefined}
         aria-invalid={invalid ? "true" : "false"}
         aria-describedby={invalid ? errorsId : undefined}
-        onChange={handleChange}
-        onFocus={handleFocus}
+        onFocus={() => {
+          inputProps.onFocus();
+          keepBeforePercent();
+        }}
         onSelect={keepBeforePercent}
         onClick={keepBeforePercent}
         onKeyUp={keepBeforePercent}
-        onBlur={handleBlur}
       />
       <ErrorList id={errorsId} messages={messages} />
     </div>
