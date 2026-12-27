@@ -1,7 +1,18 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { PayoffChart, toYearlyPoints, type ChartRow } from "./PayoffChart";
+import * as chartData from "./payoffChartData";
+
+// Pass-through spies: the real builders run, the spies only count calls.
+vi.mock("./payoffChartData", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./payoffChartData")>();
+  return {
+    ...actual,
+    buildChartSeries: vi.fn(actual.buildChartSeries),
+    selectYearTicks: vi.fn(actual.selectYearTicks),
+  };
+});
 
 // jsdom has no ResizeObserver; the chart measures its container with one.
 beforeAll(() => {
@@ -264,5 +275,128 @@ describe("PayoffChart draws straight solid lines (Req 3.12, 3.15)", () => {
     expect(source).toMatch(
       /<CartesianGrid[^>]*stroke="var\(--meltdown-color-border\)"/,
     );
+  });
+});
+
+// 30-year loan: 360 baseline months, accelerated pays off after 240.
+const longBaseline = makeRows(
+  2030,
+  1,
+  Array.from({ length: 360 }, (_, i) => (359 - i) * 1000),
+);
+const longAccelerated = makeRows(
+  2030,
+  1,
+  Array.from({ length: 240 }, (_, i) => (239 - i) * 1500),
+);
+
+describe("PayoffChart draws only the payoff markers, not a dot per month (Req 3.6, 3.15, review W1)", () => {
+  it("renders exactly one marker per line that reaches zero and no per-point dot elements", () => {
+    const { container } = render(
+      <PayoffChart baseline={longBaseline} accelerated={longAccelerated} />,
+    );
+    expect(container.querySelectorAll(".recharts-line-dots")).toHaveLength(0);
+    expect(container.querySelectorAll(".recharts-line-dots > g")).toHaveLength(
+      0,
+    );
+    expect(
+      container.querySelectorAll("svg.recharts-surface circle"),
+    ).toHaveLength(2);
+    expect(
+      container.querySelectorAll(".meltdown-payoff-chart__marker--baseline"),
+    ).toHaveLength(1);
+    expect(
+      container.querySelectorAll(".meltdown-payoff-chart__marker--accelerated"),
+    ).toHaveLength(1);
+  });
+
+  it("draws one marker for a line that reaches zero and none for a line that does not", () => {
+    const { container } = render(
+      <PayoffChart
+        baseline={longBaseline}
+        accelerated={longBaseline.slice(0, 50)}
+      />,
+    );
+    expect(
+      container.querySelectorAll(".meltdown-payoff-chart__marker"),
+    ).toHaveLength(1);
+    expect(
+      container.querySelectorAll(".meltdown-payoff-chart__marker--accelerated"),
+    ).toHaveLength(0);
+  });
+
+  it("draws the markers with a ReferenceDot and no per-point renderer", () => {
+    expect(source).toMatch(/ReferenceDot/);
+    expect(source).not.toMatch(/markerDot|MarkerDot/);
+    expect(source).toMatch(/dot=\{false\}/);
+  });
+});
+
+describe("PayoffChart memoizes its derived data (Req 3.6, 3.15, review W1)", () => {
+  it("builds the series once across re-renders with the same schedules", () => {
+    const build = vi.mocked(chartData.buildChartSeries);
+    build.mockClear();
+    const { rerender } = render(
+      <PayoffChart baseline={longBaseline} accelerated={longAccelerated} />,
+    );
+    rerender(
+      <PayoffChart baseline={longBaseline} accelerated={longAccelerated} />,
+    );
+    rerender(
+      <PayoffChart
+        baseline={longBaseline}
+        accelerated={longAccelerated}
+        caption="Another caption"
+      />,
+    );
+    expect(build).toHaveBeenCalledTimes(1);
+  });
+
+  it("rebuilds the series when the schedules change", () => {
+    const build = vi.mocked(chartData.buildChartSeries);
+    build.mockClear();
+    const { rerender } = render(
+      <PayoffChart baseline={longBaseline} accelerated={longAccelerated} />,
+    );
+    rerender(<PayoffChart baseline={longBaseline} accelerated={baseline} />);
+    expect(build).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the series when only the measured width changes, and reselects ticks", () => {
+    const build = vi.mocked(chartData.buildChartSeries);
+    const ticks = vi.mocked(chartData.selectYearTicks);
+    let notify: () => void = () => {};
+    const OriginalObserver = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(cb: () => void) {
+        notify = cb;
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    let width = 800;
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(() => ({ width }) as DOMRect);
+    try {
+      build.mockClear();
+      ticks.mockClear();
+      render(
+        <PayoffChart baseline={longBaseline} accelerated={longAccelerated} />,
+      );
+      expect(build).toHaveBeenCalledTimes(1);
+      const ticksAfterMount = ticks.mock.calls.length;
+      width = 360;
+      act(() => notify());
+      expect(build).toHaveBeenCalledTimes(1);
+      expect(ticks.mock.calls.length).toBeGreaterThan(ticksAfterMount);
+      const afterResize = ticks.mock.calls.length;
+      act(() => notify());
+      expect(ticks.mock.calls.length).toBe(afterResize);
+    } finally {
+      rect.mockRestore();
+      globalThis.ResizeObserver = OriginalObserver;
+    }
   });
 });

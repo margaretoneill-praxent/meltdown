@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   CartesianGrid,
   Line,
   LineChart,
+  ReferenceDot,
   Tooltip,
   XAxis,
   YAxis,
@@ -107,38 +108,32 @@ function useMeasuredWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-interface MarkerDotProps {
+interface MarkerShapeProps {
   cx?: number;
   cy?: number;
-  index?: number;
-  payload?: ChartPoint;
+  r?: number;
 }
 
-function markerDot(
-  marker: PayoffMarker | null,
-  series: "baseline" | "accelerated",
-) {
-  return function MarkerDot({ cx, cy, index, payload }: MarkerDotProps) {
-    if (
-      !marker ||
-      payload?.x !== marker.x ||
-      cx === undefined ||
-      cy === undefined
-    ) {
-      return <g key={index} />;
-    }
+/**
+ * Payoff marker drawn by a ReferenceDot. Created once per series at module
+ * level so Recharts sees a stable shape; fill, stroke, and width come from the
+ * marker classes in PayoffChart.css (Req 3.15).
+ */
+function markerShape(series: "baseline" | "accelerated") {
+  return function renderMarker({ cx, cy, r }: MarkerShapeProps) {
     return (
-      <g key={index}>
-        <circle
-          className={`meltdown-payoff-chart__marker meltdown-payoff-chart__marker--${series}`}
-          cx={cx}
-          cy={cy}
-          r={MARKER_RADIUS}
-        />
-      </g>
+      <circle
+        className={`meltdown-payoff-chart__marker meltdown-payoff-chart__marker--${series}`}
+        cx={cx}
+        cy={cy}
+        r={r}
+      />
     );
   };
 }
+
+const baselineMarkerShape = markerShape("baseline");
+const acceleratedMarkerShape = markerShape("accelerated");
 
 /** Legend text: the series name, plus its payoff month and year once it pays off (Req 3.15). */
 function legendLabel(name: string, marker: PayoffMarker | null): string {
@@ -183,8 +178,14 @@ export function PayoffChart({
   const width = measured > 0 ? measured : FALLBACK_WIDTH;
   const narrow = width < NARROW_WIDTH;
   const chartHeight = narrow ? HEIGHT_NARROW : HEIGHT_WIDE;
-  const series = buildChartSeries(baseline, accelerated);
-  const yearly = toYearlyPoints(baseline, accelerated);
+  const series = useMemo(
+    () => buildChartSeries(baseline, accelerated),
+    [baseline, accelerated],
+  );
+  const yearly = useMemo(
+    () => toYearlyPoints(baseline, accelerated),
+    [baseline, accelerated],
+  );
   // Allow one year label per TICK_SPACING of plot width so labels never touch.
   const plotWidth =
     width - Y_AXIS_WIDTH - MARGIN_RIGHT - X_PADDING_LEFT - X_PADDING_RIGHT;
@@ -192,8 +193,11 @@ export function PayoffChart({
     MAX_TICKS,
     Math.max(MIN_TICKS, Math.floor(plotWidth / TICK_SPACING)),
   );
-  const ticks = selectYearTicks(series.startX, series.endX, maxTicks);
-  const xTicks = ticks.length > 0 ? ticks : [series.startX];
+  const { startX, endX } = series;
+  const xTicks = useMemo(() => {
+    const ticks = selectYearTicks(startX, endX, maxTicks);
+    return ticks.length > 0 ? ticks : [startX];
+  }, [startX, endX, maxTicks]);
   return (
     <figure className="meltdown-payoff-chart meltdown-figures">
       <div aria-hidden="true">
@@ -251,7 +255,7 @@ export function PayoffChart({
                 name="Baseline"
                 stroke="var(--meltdown-chart-baseline)"
                 strokeWidth={2}
-                dot={markerDot(series.baselinePayoff, "baseline")}
+                dot={false}
                 activeDot={false}
                 isAnimationActive={false}
               />
@@ -261,10 +265,28 @@ export function PayoffChart({
                 name="Accelerated"
                 stroke="var(--meltdown-chart-accelerated)"
                 strokeWidth={2}
-                dot={markerDot(series.acceleratedPayoff, "accelerated")}
+                dot={false}
                 activeDot={false}
                 isAnimationActive={false}
               />
+              {series.baselinePayoff && (
+                <ReferenceDot
+                  x={series.baselinePayoff.x}
+                  y={series.baselinePayoff.balancePennies}
+                  r={MARKER_RADIUS}
+                  ifOverflow="visible"
+                  shape={baselineMarkerShape}
+                />
+              )}
+              {series.acceleratedPayoff && (
+                <ReferenceDot
+                  x={series.acceleratedPayoff.x}
+                  y={series.acceleratedPayoff.balancePennies}
+                  r={MARKER_RADIUS}
+                  ifOverflow="visible"
+                  shape={acceleratedMarkerShape}
+                />
+              )}
             </LineChart>
           </div>
         </div>
