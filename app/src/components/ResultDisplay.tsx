@@ -1,5 +1,6 @@
+import { lazy, Suspense } from "react";
 import "./ResultDisplay.css";
-import { formatMoney, PayoffChart, YetiMascot } from "@meltdown/ui";
+import { formatMoney, YetiMascot } from "@meltdown/ui";
 import type { EngineOkResult, Row } from "@meltdown/engine";
 import type { ActiveTool } from "../calc/buildEngineInput";
 import {
@@ -7,6 +8,14 @@ import {
   formatFewerPaymentsDuration,
   formatMonthYear,
 } from "../calc/formatResults";
+
+/**
+ * Recharts is large and the chart only shows after Calculate, so it loads as
+ * its own chunk on first use (Req 3.6, 1.1, 1.4).
+ */
+const PayoffChart = lazy(() =>
+  import("@meltdown/ui/payoff-chart").then((m) => ({ default: m.PayoffChart })),
+);
 
 export interface ResultDisplayProps {
   /** Successful engine result, or null when there is nothing to show. */
@@ -136,11 +145,21 @@ export function ResultDisplay({
           ) : null}
           <div data-testid="results-visuals-slot" className="meltdown-visuals">
             <YetiMascot size="lg" />
-            <PayoffChart
-              baseline={baselineSchedule}
-              accelerated={result.schedule}
-              caption="Remaining balance by year: baseline schedule versus accelerated payoff"
-            />
+            <Suspense
+              fallback={
+                <div
+                  data-testid="chart-fallback"
+                  className="meltdown-chart-fallback"
+                  aria-hidden="true"
+                />
+              }
+            >
+              <PayoffChart
+                baseline={baselineSchedule}
+                accelerated={result.schedule}
+                caption="Remaining balance by year: baseline schedule versus accelerated payoff"
+              />
+            </Suspense>
           </div>
         </section>
       ) : showEmptyState ? (

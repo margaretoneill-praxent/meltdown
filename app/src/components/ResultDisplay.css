@@ -21,6 +21,22 @@
   padding-top: var(--meltdown-padding-glacier);
   border-top: var(--meltdown-border-width) solid var(--meltdown-color-border);
 }
+/* Blank stand-in for the lazy payoff chart. It reserves roughly the chart
+   card's height, a little shorter on phones and taller when wide, so the page
+   barely moves when the chart loads. No media query, border, outline, or text,
+   and it is hidden from screen readers. */
+.meltdown-chart-fallback {
+  min-height: clamp(
+    calc(
+      var(--meltdown-spacing-tundra) * 5 + var(--meltdown-spacing-snowdrift)
+    ),
+    60vw,
+    calc(
+      var(--meltdown-spacing-tundra) * 5 + var(--meltdown-spacing-icefield) +
+        var(--meltdown-spacing-snowdrift)
+    )
+  );
+}
 .meltdown-results h2 {
   margin: 0;
   color: var(--meltdown-color-heading);

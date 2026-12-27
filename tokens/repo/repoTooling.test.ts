@@ -457,7 +457,9 @@ describe("safeguard guards (Req 16.6, 16.7)", () => {
 });
 
 describe("Storybook stories for every exported component (Req 4.4)", () => {
-  const index = read("ui/src/index.ts");
+  // PayoffChart is exported from its own entry point so Recharts stays out of
+  // the app's first-load chunk (Req 3.6, 1.4), so scan both entry files.
+  const index = `${read("ui/src/index.ts")}\n${read("ui/src/payoff-chart.ts")}`;
   /** `export { A, b } from "./A"` value exports whose names start uppercase are components. */
   const components: Array<{ name: string; module: string }> = [];
   for (const m of index.matchAll(/export \{([^}]*)\} from "\.\/(\w+)";/g)) {

@@ -23,5 +23,5 @@ export type {
 } from "./TabbedToolSwitcher";
 export { YetiMascot } from "./YetiMascot";
 export type { YetiMascotProps } from "./YetiMascot";
-export { PayoffChart, toYearlyPoints } from "./PayoffChart";
-export type { ChartRow, PayoffChartProps, YearlyPoint } from "./PayoffChart";
+// PayoffChart is not exported here: it pulls in Recharts. Import it from
+// "@meltdown/ui/payoff-chart" so the app can load it lazily (Req 3.6, 1.4).

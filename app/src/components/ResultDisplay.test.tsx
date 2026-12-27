@@ -97,10 +97,11 @@ describe("ResultDisplay visuals (Req 3.5, 3.6)", () => {
     expect(yeti).toHaveClass("meltdown-yeti--lg");
   });
 
-  it("renders the payoff chart with a captioned data table (Req 3.6)", () => {
+  it("renders the payoff chart with a captioned data table (Req 3.6)", async () => {
     renderWithBaseline();
     const slot = screen.getByTestId("results-visuals-slot");
-    const table = within(slot).getByRole("table", {
+    // The chart is a lazy chunk, so it arrives after the first render (Req 1.4).
+    const table = await within(slot).findByRole("table", {
       name: /baseline schedule versus accelerated/i,
     });
     expect(

@@ -40,7 +40,8 @@ describe("App landmarks and mascot (Req 3.5, 15.1)", () => {
     await user.click(screen.getByRole("button", { name: "Calculate" }));
     const slot = await screen.findByTestId("results-visuals-slot");
     expect(within(slot).getByRole("img", { name: /yeti/i })).toBeVisible();
-    expect(within(slot).getByRole("table")).toBeInTheDocument();
+    // The chart is a lazy chunk, so its table arrives after the first render.
+    expect(await within(slot).findByRole("table")).toBeInTheDocument();
   });
 
   it("keeps the footer when results are shown (Req 15.1)", async () => {

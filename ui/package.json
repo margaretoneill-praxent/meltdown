@@ -6,7 +6,8 @@
   "type": "module",
   "main": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./payoff-chart": "./src/payoff-chart.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
