@@ -6,11 +6,6 @@
       "verifiedBy": ".kiro/specs/mortgage-paydown-calculator/design.md"
     },
     {
-      "id": "4.5",
-      "reason": "Process rule requiring each new UI element to be classified in design.md before implementation. design.md holds the library/app-only classification and the working agreements (design before structure) require it; a test cannot observe authoring order.",
-      "verifiedBy": ".kiro/specs/mortgage-paydown-calculator/design.md"
-    },
-    {
       "id": "4.6",
       "reason": "Process rule that tokens and Component Library, with tests and stories, precede the app screens. design.md locks the build order and the working agreements (tasks before work, product-owner review) enforce it; history order is not testable at runtime.",
       "verifiedBy": ".kiro/specs/mortgage-paydown-calculator/design.md"

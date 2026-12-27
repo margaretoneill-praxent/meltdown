@@ -148,7 +148,7 @@ test("Space and Enter both activate Calculate (Req 3.7, 9.5)", async ({
   );
 });
 
-test("Enter on Calculate with a required field empty moves focus to the warning, and Tab leaves it (Req 9.4, 3.7)", async ({
+test("Enter on Calculate with the balance empty moves focus to the balance field and its error (Req 9.4, 9.6, 3.7)", async ({
   page,
 }) => {
   await page.goto("/");
@@ -160,32 +160,37 @@ test("Enter on Calculate with a required field empty moves focus to the warning,
   await expect(calculate).toBeFocused();
   await page.keyboard.press("Enter");
 
-  const warning = page.getByRole("alert");
-  await expect(warning).toContainText("Please correct the required inputs");
-  await expect(warning).toBeVisible();
-  expect(
-    await page.evaluate(
-      () =>
-        document.activeElement ===
-        document.querySelector("[data-warning-region]"),
-    ),
-  ).toBe(true);
-  const ring = await warning.evaluate((el) => {
+  const balance = page.getByLabel(/Current loan balance/);
+  await expect(page.getByRole("alert")).toContainText(
+    "Please correct the required inputs",
+  );
+  await expect(balance).toBeFocused();
+  const activeId = await page.evaluate(() => document.activeElement?.id);
+  expect(activeId).toBe(await balance.getAttribute("id"));
+  await expect(balance).toHaveAttribute("aria-invalid", "true");
+  const error = page.locator(
+    "#" + (await balance.getAttribute("id")) + "-errors",
+  );
+  await expect(error).toBeVisible();
+  await expect(error).toContainText("Enter the current loan balance.");
+  await expect(balance).toHaveAccessibleDescription(
+    /Enter the current loan balance\./,
+  );
+
+  // The focused field shows the focus ring.
+  const ring = await balance.evaluate((el) => {
     const s = getComputedStyle(el);
     return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
   });
   expect(ring.style).not.toBe("none");
   expect(ring.width).toBeGreaterThan(0);
 
+  // The warning box is not a tab stop: Tab moves on from the balance field.
   await page.keyboard.press("Tab");
   expect(
-    await page.evaluate(() => {
-      const el = document.activeElement;
-      return (
-        el !== null &&
-        el !== document.body &&
-        !el.hasAttribute("data-warning-region")
-      );
-    }),
+    await page.evaluate(
+      () => document.activeElement?.getAttribute("role") !== "alert",
+    ),
   ).toBe(true);
+  await expect(page.getByRole("alert")).not.toHaveAttribute("tabindex");
 });

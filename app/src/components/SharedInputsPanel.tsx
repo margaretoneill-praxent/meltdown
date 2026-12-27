@@ -6,6 +6,7 @@ import {
   PercentInput,
   TextInput,
 } from "@meltdown/ui";
+import type { FieldProblems } from "../calc/buildEngineInput";
 import type { MortgageInputs, SetField } from "../state/mortgageInputs";
 import { hasAccountNumberLikeDigits } from "../state/persistence";
 import { LoanTermField } from "./LoanTermField";
@@ -16,10 +17,14 @@ export interface SharedInputsPanelProps {
   onChange: SetField;
   /** Empties all inputs and storage; the panel remounts its fields (Req 2.6). */
   onReset?: () => void;
+  /** Calculate-time messages for the required fields, shown below each (Req 9.6). */
+  fieldErrors?: FieldProblems;
 }
 
 const ACCOUNT_NUMBER_ERROR =
   "Don't enter account numbers. Use a nickname such as 'Main house'.";
+
+const messagesFor = (message: string | undefined) => (message ? [message] : []);
 
 /**
  * App-only component (design.md "App-only components"). Controlled by state
@@ -29,6 +34,7 @@ export function SharedInputsPanel({
   inputs,
   onChange,
   onReset,
+  fieldErrors = {},
 }: SharedInputsPanelProps) {
   // Bumping the key remounts fields so invalid drafts (whose value is already
   // null) are cleared too (Req 2.6).
@@ -64,12 +70,14 @@ export function SharedInputsPanel({
           required
           value={inputs.balancePennies}
           onChange={(v) => onChange("balancePennies", v)}
+          errors={messagesFor(fieldErrors.balance)}
         />
         <PercentInput
           label="Annual interest rate"
           required
           value={inputs.ratePercentScaled}
           onChange={(v) => onChange("ratePercentScaled", v)}
+          errors={messagesFor(fieldErrors.rate)}
         />
       </fieldset>
 
@@ -85,6 +93,7 @@ export function SharedInputsPanel({
           required
           value={inputs.totalPaymentPennies}
           onChange={(v) => onChange("totalPaymentPennies", v)}
+          errors={messagesFor(fieldErrors.totalPayment)}
         />
         <MoneyInput
           label="Monthly escrow (taxes and insurance), optional, included in total payment"

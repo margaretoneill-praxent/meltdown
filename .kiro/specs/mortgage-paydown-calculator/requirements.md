@@ -253,9 +253,11 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 9.3 WHEN the Calculate Button is activated with valid inputs, THE Extra Principal tool SHALL display the number of fewer payments expressed in both months and years, and the calendar month and year in which the loan would be paid off.
 
-9.4 WHEN any required input is empty or any input is in an error state, THEN the active tool SHALL display a warning message beginning "Please correct the required inputs" while leaving the Calculate Button enabled, and SHALL move keyboard focus to that warning when it appears after the Calculate Button is activated.
+9.4 WHEN the Calculate Button is activated while any required input is empty or any input is in an error state, THEN the active tool SHALL display a warning message beginning "Please correct the required inputs" while leaving the Calculate Button enabled, and THE Meltdown App SHALL move keyboard focus to the first field in error, in page order (the Shared Inputs Panel from top to bottom, then the active tool's amount field); the warning itself SHALL NOT take focus.
 
 9.5 THE Calculate Button SHALL remain enabled at all times.
+
+9.6 WHEN the Calculate Button is activated while a required input is empty, THEN that input SHALL enter its error state and show its own error message below it ("Enter the current loan balance.", "Enter your total monthly payment.", or "Enter the annual interest rate."); WHEN escrow plus PMI equals or exceeds the total monthly payment, THEN the Total monthly payment field SHALL show the error "Escrow plus PMI can't equal or exceed your total monthly payment."; these Calculate-triggered errors SHALL NOT appear before the first Calculate, and each SHALL clear as soon as the user corrects that field.
 
 ### Requirement 10: Lump Sum Tool
 

@@ -88,7 +88,10 @@ describe("App Calculate (Req 9.4, 9.5, 2.8)", () => {
     await fillValid(user);
     await user.type(screen.getByLabelText(/Monthly escrow/), "400");
     await user.click(screen.getByRole("button", { name: "Calculate" }));
-    expect(screen.getByText(/escrow plus PMI/i)).toBeVisible();
+    // The summary box and the Total monthly payment field both carry it (Req 9.6).
+    expect(
+      within(screen.getByRole("tabpanel")).getByText(/escrow plus PMI/i),
+    ).toBeVisible();
   });
 
   it("shows a friendly message for an insufficient payment (Req 8.10)", async () => {
@@ -232,25 +235,162 @@ describe("App results live region (Req 3.10)", () => {
   });
 });
 
-describe("App moves focus to the warning after Calculate (Req 9.4)", () => {
+describe("App moves focus to the first field in error after Calculate (Req 9.4, 9.6)", () => {
   const warning = () => within(screen.getByRole("tabpanel")).getByRole("alert");
+  const balance = () => screen.getByLabelText(/Current loan balance/);
+  const rate = () => screen.getByLabelText(/Annual interest rate/);
+  const total = () => screen.getByLabelText(/^Total monthly payment/);
+  const calculate = () => screen.getByRole("button", { name: "Calculate" });
 
-  it("focuses the warning when Calculate finds a required input empty (Req 9.4)", async () => {
+  it("focuses the first empty required field and shows the warning summary (Req 9.4)", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole("button", { name: "Calculate" }));
-    expect(warning()).toHaveFocus();
+    await user.click(calculate());
+    expect(balance()).toHaveFocus();
+    expect(warning()).not.toHaveFocus();
     expect(warning()).toHaveTextContent(/^Please correct the required inputs/);
-    expect(screen.getByRole("button", { name: "Calculate" })).toBeEnabled();
+    expect(calculate()).toBeEnabled();
   });
 
   it("does the same on the Lump Sum tab (Req 9.4)", async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole("tab", { name: "Lump Sum" }));
-    await user.click(screen.getByRole("button", { name: "Calculate" }));
-    expect(warning()).toHaveFocus();
+    await user.click(calculate());
+    expect(balance()).toHaveFocus();
     expect(warning()).toHaveTextContent(/^Please correct the required inputs/);
+  });
+
+  it("shows the balance error and aria-invalid on an empty balance (Req 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(rate(), "12");
+    await user.type(total(), "400");
+    await user.click(calculate());
+    expect(balance()).toHaveFocus();
+    expect(balance()).toHaveAttribute("aria-invalid", "true");
+    expect(balance()).toHaveAccessibleDescription(
+      "Enter the current loan balance.",
+    );
+    expect(rate()).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("focuses the rate field when only the rate is empty (Req 9.4, 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(balance(), "1200");
+    await user.type(total(), "400");
+    await user.click(calculate());
+    expect(rate()).toHaveFocus();
+    expect(rate()).toHaveAttribute("aria-invalid", "true");
+    expect(rate()).toHaveAccessibleDescription(
+      "Enter the annual interest rate.",
+    );
+  });
+
+  it("focuses the rate field for a rate over 30% with its own error (Req 9.4, 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(balance(), "1200");
+    await user.type(total(), "400");
+    await user.type(rate(), "35");
+    await user.click(calculate());
+    expect(rate()).toHaveFocus();
+    expect(rate()).toHaveAttribute("aria-invalid", "true");
+    expect(rate()).toHaveAccessibleDescription(/between 0% and 30%/);
+  });
+
+  it("focuses Total monthly payment when escrow plus PMI reach it (Req 9.4, 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillValid(user);
+    await user.type(screen.getByLabelText(/Monthly escrow/), "300");
+    await user.type(screen.getByLabelText(/Monthly PMI/), "100");
+    await user.click(calculate());
+    expect(total()).toHaveFocus();
+    expect(total()).toHaveAttribute("aria-invalid", "true");
+    expect(total()).toHaveAccessibleDescription(
+      "Escrow plus PMI can't equal or exceed your total monthly payment.",
+    );
+  });
+
+  it("shows no required-field error before the first Calculate (Req 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(balance()).toHaveAttribute("aria-invalid", "false");
+    expect(rate()).toHaveAttribute("aria-invalid", "false");
+    expect(total()).toHaveAttribute("aria-invalid", "false");
+    expect(
+      screen.queryByText(
+        /^Enter (the current loan balance|your total monthly payment|the annual interest rate)\.$/,
+      ),
+    ).toBeNull();
+    await user.click(balance());
+    await user.tab();
+    expect(balance()).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("clears a field's Calculate-time error as soon as its value changes (Req 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(calculate());
+    expect(balance()).toHaveAttribute("aria-invalid", "true");
+    expect(rate()).toHaveAttribute("aria-invalid", "true");
+    await user.type(balance(), "1");
+    expect(balance()).toHaveAttribute("aria-invalid", "false");
+    expect(rate()).toHaveAttribute("aria-invalid", "true");
+    expect(screen.queryByText("Enter the current loan balance.")).toBe(null);
+  });
+
+  it("clears the escrow-plus-PMI error when Total monthly payment changes (Req 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillValid(user);
+    await user.type(screen.getByLabelText(/Monthly escrow/), "400");
+    await user.click(calculate());
+    expect(total()).toHaveAttribute("aria-invalid", "true");
+    await user.clear(total());
+    await user.type(total(), "900");
+    expect(total()).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("clears field errors on Clear all inputs (Req 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(calculate());
+    await user.click(screen.getByRole("button", { name: /clear all inputs/i }));
+    expect(balance()).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("keeps the loan-name digit-run error counted as a field in error (Req 9.4, 9.6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(screen.getByLabelText(/Loan name/), "123456789");
+    await user.click(calculate());
+    expect(screen.getByLabelText(/Loan name/)).toHaveFocus();
+  });
+
+  it("never lets the warning box take focus (Req 9.4)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(calculate());
+    await user.click(calculate());
+    expect(warning()).not.toHaveFocus();
+    expect(document.activeElement).not.toBe(warning());
+  });
+
+  it("leaves focus alone when the failure is an engine error (Req 9.4)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(balance(), "100000");
+    await user.type(rate(), "12");
+    await user.type(total(), "100");
+    await user.click(calculate());
+    expect(
+      screen.getByText(/doesn't cover the monthly interest/i),
+    ).toBeVisible();
+    expect(calculate()).toHaveFocus();
+    expect(warning()).not.toHaveFocus();
   });
 
   it("does not steal focus while the user types afterwards (Req 9.4)", async () => {
@@ -272,18 +412,19 @@ describe("App moves focus to the warning after Calculate (Req 9.4)", () => {
     expect(button).toHaveFocus();
   });
 
-  it("refocuses the warning on a second invalid Calculate (Req 9.4)", async () => {
+  it("refocuses the first field in error on a second invalid Calculate (Req 9.4)", async () => {
     const user = userEvent.setup();
     render(<App />);
     const button = screen.getByRole("button", { name: "Calculate" });
     await user.click(button);
-    expect(warning()).toHaveFocus();
+    expect(balance()).toHaveFocus();
     await user.click(button);
-    expect(warning()).toHaveFocus();
+    expect(balance()).toHaveFocus();
   });
 
-  it("is focusable by script but not in the Tab order (Req 9.4)", () => {
+  it("gives the warning box no tabindex, so it is neither focusable nor a tab stop (Req 9.4)", () => {
     render(<App />);
-    expect(warning()).toHaveAttribute("tabindex", "-1");
+    expect(warning()).not.toHaveAttribute("tabindex");
+    expect(warning()).toHaveAttribute("aria-live", "off");
   });
 });

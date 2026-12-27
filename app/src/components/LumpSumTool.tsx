@@ -10,13 +10,7 @@ export function LumpSumTool({ value, onChange, warnings }: ToolProps) {
         value={value}
         onChange={onChange}
       />
-      <div
-        role="alert"
-        aria-live="off"
-        tabIndex={-1}
-        className="meltdown-focusable"
-        data-warning-region
-      >
+      <div role="alert" aria-live="off">
         <ErrorList messages={warnings} />
       </div>
     </div>

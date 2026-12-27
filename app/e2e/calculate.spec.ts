@@ -259,7 +259,7 @@ test("Calculate with a required field missing warns and stays enabled (Req 9.4, 
     "Please correct the required inputs",
   );
   await expect(page.getByRole("alert")).toContainText(
-    "Enter your current loan balance",
+    "Enter the current loan balance",
   );
   await expect(button).toBeEnabled();
   await expect(page.getByTestId("results-area")).toHaveCount(0);

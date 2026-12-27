@@ -4,7 +4,7 @@ import { buildSchedule } from "@meltdown/engine";
 import type { EngineOkResult, Row } from "@meltdown/engine";
 import { Button, TabbedToolSwitcher, YetiMascot } from "@meltdown/ui";
 import { buildEngineInput } from "./calc/buildEngineInput";
-import type { ActiveTool } from "./calc/buildEngineInput";
+import type { ActiveTool, FieldProblems } from "./calc/buildEngineInput";
 import { DisclaimerFooter } from "./components/DisclaimerFooter";
 import { ExtraPrincipalTool } from "./components/ExtraPrincipalTool";
 import { LumpSumTool } from "./components/LumpSumTool";
@@ -27,7 +27,7 @@ const ENGINE_ERRORS = {
 };
 
 type Outcome =
-  | { kind: "invalid"; problems: string[] }
+  | { kind: "invalid"; problems: string[]; fieldProblems: FieldProblems }
   | { kind: "engine-error"; message: string }
   | { kind: "ok"; result: EngineOkResult; baselineSchedule: Row[] };
 
@@ -39,6 +39,35 @@ interface Calculation {
   inputs: MortgageInputs;
   tool: ActiveTool;
   outcome: Outcome;
+}
+
+/**
+ * The Calculate-time errors still in force: each shows only while its field's
+ * value (for Total monthly payment, also escrow and PMI, which feed the same
+ * check) is what it was when Calculate ran (Req 9.6).
+ */
+function liveFieldErrors(
+  calculation: Calculation | null,
+  inputs: MortgageInputs,
+): FieldProblems {
+  if (calculation?.outcome.kind !== "invalid") return {};
+  const { fieldProblems } = calculation.outcome;
+  const then = calculation.inputs;
+  const errors: FieldProblems = {};
+  if (then.balancePennies === inputs.balancePennies) {
+    errors.balance = fieldProblems.balance;
+  }
+  if (then.ratePercentScaled === inputs.ratePercentScaled) {
+    errors.rate = fieldProblems.rate;
+  }
+  if (
+    then.totalPaymentPennies === inputs.totalPaymentPennies &&
+    then.escrowPennies === inputs.escrowPennies &&
+    then.pmiPennies === inputs.pmiPennies
+  ) {
+    errors.totalPayment = fieldProblems.totalPayment;
+  }
+  return errors;
 }
 
 export interface AppProps {
@@ -80,19 +109,24 @@ export function App({ now = systemNow }: AppProps = {}) {
     pristine.current = fresh;
     resetTo(fresh);
     clearInputs();
+    setCalculation(null);
   };
 
   const [activeTab, setActiveTab] = useState<ActiveTool>("extra");
   const [calculation, setCalculation] = useState<Calculation | null>(null);
-  const [warningFocusRequest, setWarningFocusRequest] = useState(0);
-  const toolRegion = useRef<HTMLElement>(null);
+  const [focusRequest, setFocusRequest] = useState(0);
+  const mainRegion = useRef<HTMLElement>(null);
 
   // Recalculate only on Calculate (Req 9.5); the engine call is pure.
   const handleCalculate = () => {
     const built = buildEngineInput(inputs, activeTab, now());
     let outcome: Outcome;
     if (!built.ok) {
-      outcome = { kind: "invalid", problems: built.problems };
+      outcome = {
+        kind: "invalid",
+        problems: built.problems,
+        fieldProblems: built.fieldProblems,
+      };
     } else {
       const result = buildSchedule(built.input);
       if (!result.ok) {
@@ -114,18 +148,21 @@ export function App({ now = systemNow }: AppProps = {}) {
       }
     }
     setCalculation({ inputs, tool: activeTab, outcome });
-    // One request per press, so repeated failures refocus the warning (Req 9.4).
-    if (outcome.kind !== "ok") setWarningFocusRequest((n) => n + 1);
+    // One request per press, so repeated failures refocus the first field in
+    // error (Req 9.4).
+    if (outcome.kind !== "ok") setFocusRequest((n) => n + 1);
   };
 
-  // Move focus to the warning only when a Calculate press asks for it, never
-  // on typing or tab switches (Req 9.4). The effect keys on the counter alone.
+  // Move focus to the first field in error, in page order (inputs panel, then
+  // the active tool), only when a Calculate press asks for it, never on typing
+  // or tab switches (Req 9.4). With no field in error (an engine error) focus
+  // stays where it is. The effect keys on the counter alone.
   useEffect(() => {
-    if (warningFocusRequest === 0) return;
-    toolRegion.current
-      ?.querySelector<HTMLElement>("[data-warning-region]")
+    if (focusRequest === 0) return;
+    mainRegion.current
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
       ?.focus();
-  }, [warningFocusRequest]);
+  }, [focusRequest]);
 
   const current =
     calculation &&
@@ -146,14 +183,17 @@ export function App({ now = systemNow }: AppProps = {}) {
         <YetiMascot size="sm" />
         <h1>Meltdown</h1>
       </header>
-      <main className="meltdown-layout meltdown-layout--panel-tools">
+      <main
+        ref={mainRegion}
+        className="meltdown-layout meltdown-layout--panel-tools"
+      >
         <SharedInputsPanel
           inputs={inputs}
           onChange={setField}
           onReset={handleReset}
+          fieldErrors={liveFieldErrors(calculation, inputs)}
         />
         <section
-          ref={toolRegion}
           data-testid="tool-region"
           className="meltdown-tools meltdown-panel"
           aria-label="Payoff tools"

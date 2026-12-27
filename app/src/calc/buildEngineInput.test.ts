@@ -61,6 +61,55 @@ describe("buildEngineInput", () => {
     }
   });
 
+  it("keys each missing required field's message by field (Req 9.6)", () => {
+    const r = buildEngineInput(initialState, "extra", NOW);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.fieldProblems).toEqual({
+        balance: "Enter the current loan balance.",
+        totalPayment: "Enter your total monthly payment.",
+        rate: "Enter the annual interest rate.",
+      });
+      expect(r.problems).toEqual([
+        "Enter the current loan balance.",
+        "Enter your total monthly payment.",
+        "Enter the annual interest rate.",
+      ]);
+    }
+  });
+
+  it("keys only the fields that are missing (Req 9.6)", () => {
+    const r = buildEngineInput(
+      { ...valid, balancePennies: null },
+      "extra",
+      NOW,
+    );
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.fieldProblems).toEqual({
+        balance: "Enter the current loan balance.",
+      });
+    }
+  });
+
+  it("puts the escrow-plus-PMI problem on Total monthly payment (Req 9.6)", () => {
+    const r = buildEngineInput(
+      { ...valid, escrowPennies: 40000, pmiPennies: 10000 },
+      "extra",
+      NOW,
+    );
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.fieldProblems).toEqual({
+        totalPayment:
+          "Escrow plus PMI can't equal or exceed your total monthly payment.",
+      });
+      expect(r.problems).toEqual([
+        "Escrow plus PMI can't equal or exceed your total monthly payment.",
+      ]);
+    }
+  });
+
   it("rejects a zero balance as not a usable amount (Req 9.4)", () => {
     expect(
       buildEngineInput({ ...valid, balancePennies: 0 }, "extra", NOW).ok,

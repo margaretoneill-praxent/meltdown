@@ -4,7 +4,7 @@ export interface ToolProps {
   /** Amount in pennies; `null` means empty (treated as 0). */
   value: number | null;
   onChange(pennies: number | null): void;
-  /** Warning lines shown when Calculate was pressed with bad inputs (Req 9.4). */
+  /** Summary lines shown when Calculate was pressed with bad inputs; never focused (Req 9.4). */
   warnings: string[];
 }
 
@@ -17,13 +17,7 @@ export function ExtraPrincipalTool({ value, onChange, warnings }: ToolProps) {
         value={value}
         onChange={onChange}
       />
-      <div
-        role="alert"
-        aria-live="off"
-        tabIndex={-1}
-        className="meltdown-focusable"
-        data-warning-region
-      >
+      <div role="alert" aria-live="off">
         <ErrorList messages={warnings} />
       </div>
     </div>

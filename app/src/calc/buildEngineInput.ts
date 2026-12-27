@@ -3,8 +3,14 @@ import type { MortgageInputs } from "../state/mortgageInputs";
 
 export type ActiveTool = "extra" | "lump";
 
+/** Shared inputs that can carry a Calculate-time error (Req 9.6). */
+export type ProblemField = "balance" | "totalPayment" | "rate";
+
+export type FieldProblems = Partial<Record<ProblemField, string>>;
+
 export type BuildEngineInputResult =
-  { ok: true; input: EngineInput } | { ok: false; problems: string[] };
+  | { ok: true; input: EngineInput }
+  | { ok: false; problems: string[]; fieldProblems: FieldProblems };
 
 /**
  * Validates shared inputs and builds the engine input (Req 8.2, 9.4, 2.9).
@@ -17,6 +23,11 @@ export function buildEngineInput(
   now: Date,
 ): BuildEngineInputResult {
   const problems: string[] = [];
+  const fieldProblems: FieldProblems = {};
+  const report = (field: ProblemField | null, message: string) => {
+    problems.push(message);
+    if (field) fieldProblems[field] = message;
+  };
   const {
     balancePennies,
     totalPaymentPennies,
@@ -26,20 +37,20 @@ export function buildEngineInput(
   } = inputs;
 
   if (balancePennies == null || balancePennies <= 0) {
-    problems.push("Enter your current loan balance.");
+    report("balance", "Enter the current loan balance.");
   }
   if (totalPaymentPennies == null || totalPaymentPennies <= 0) {
-    problems.push("Enter your total monthly payment.");
+    report("totalPayment", "Enter your total monthly payment.");
   }
   if (ratePercentScaled == null) {
-    problems.push("Enter your annual interest rate.");
+    report("rate", "Enter the annual interest rate.");
   }
 
   const toolAmount =
     (tool === "extra" ? inputs.extraPrincipalPennies : inputs.lumpSumPennies) ??
     0;
   if (toolAmount < 0) {
-    problems.push("The extra amount can't be negative.");
+    report(null, "The extra amount can't be negative.");
   }
 
   const piPaymentPennies =
@@ -52,7 +63,8 @@ export function buildEngineInput(
     piPaymentPennies !== null &&
     piPaymentPennies <= 0
   ) {
-    problems.push(
+    report(
+      "totalPayment",
       "Escrow plus PMI can't equal or exceed your total monthly payment.",
     );
   }
@@ -63,7 +75,7 @@ export function buildEngineInput(
     ratePercentScaled == null ||
     piPaymentPennies === null
   ) {
-    return { ok: false, problems };
+    return { ok: false, problems, fieldProblems };
   }
 
   const input: EngineInput = {

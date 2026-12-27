@@ -104,7 +104,7 @@ Findings from the `/react-code-review` skill run by the product owner in a separ
 - [x] 7.13 Review W4: add an app-only `AppErrorBoundary` around `<App />` that shows a friendly message and a Reload button (the approved Button) instead of a blank page and sends nothing to the network, with tests first and a way to view it (for example a dev-only story or test route that forces an error). _Requirements: 1.6_
 - [x] 7.14 Product-owner review checkpoint: the error screen approved. _Requirements: 1.6_
 - [x] 7.15 Add `CODEBASE.md` beside `README.md`: an annotated directory tree of every workspace and its main source folders and files, linked from the README, plus a repo test that fails when a workspace or source folder exists that the tree does not list. _Requirements: 13.3_
-- [-] 7.16 Checkpoint: run every suite green (unit, property, `storybook:test`, e2e, lint, format) and `bash scripts/spec-conformance.sh --run-tests` with zero gaps and zero stale IDs, and commit through the pre-commit gate. _Requirements: 16.4, 16.5, 16.8_
+- [x] 7.16 Checkpoint: run every suite green (unit, property, `storybook:test`, e2e, lint, format) and `bash scripts/spec-conformance.sh --run-tests` with zero gaps and zero stale IDs, and commit through the pre-commit gate. _Requirements: 16.4, 16.5, 16.8_
 - [~] 7.17 Product-owner review checkpoint: final check in the app of the popover closing on Tab-out, focus moving to the warning after Calculate, and the `CODEBASE.md` tree. _Requirements: 7.4, 9.4, 13.3_
 
 ### 8. PMI Cancellation by Request
@@ -114,6 +114,13 @@ The product owner found that extra payments never reduced PMI with a home value 
 - [x] 8.1 Engine, tests first: write unit tests with hand-computed fixtures and the Property 17 property test file (fast-check, at least 100 runs) before the code, see them fail, then add `acceleratedPmiRequestMonth`, `acceleratedPmiRequestYear`, `acceleratedPmiRequestIndex`, and `pmiAvoidableByRequestPennies` to the engine result. Fixtures cover: extra principal moving the request date earlier, a lump sum reaching 80% in the first month, zero extra equal to the baseline date, the automatic cutoff on or before the request month (avoidable amount 0), no home value (fields absent), and a starting balance already at or below 80% (fields absent). Existing Properties 4–13 stay green. _Property 17; Requirements: 11.3, 11.5_
 - [x] 8.2 Results display, tests first: component and Playwright tests written and seen failing before the code, then ResultDisplay shows the Accelerated PMI Request Date with months sooner (only when earlier than the baseline date), the PMI Avoidable by Request figure with its servicer-approval note (only when greater than zero), and, when PMI is non-zero with neither home value nor loan term, hides PMI Avoided and shows "Add your original home value to see how much PMI you could save." The aria-live summary stays accurate, and tokens only. _Requirements: 9.2, 10.3, 11.4, 11.5, 11.6_
 - [x] 8.3 Product-owner review checkpoint: the new PMI request lines, the avoidable figure and note, and the no-home-value note approved in the app with sample loans. _Requirements: 11.4, 11.5, 11.6_
+
+### 9. Focus the First Invalid Field
+
+During the final review the product owner asked for Calculate to take her to the first field in error rather than to the warning box. Requirement 9.4 is amended and 9.6 is new.
+
+- [-] 9.1 Calculate-time field errors and first-invalid-field focus, tests first. Write component and Playwright tests and see them fail before changing code. Then key `buildEngineInput` problems by field, show each empty required field's own error message and the escrow-plus-PMI error on Total monthly payment after Calculate (never before the first Calculate, and cleared when that field changes), move focus to the first field with `aria-invalid="true"` in page order on each Calculate press, and stop focusing the warning box (remove its `tabIndex`; it stays as an unfocused summary). Update the existing Req 9.4 tests that expected focus on the warning. Also remove the redundant 4.5 entry from `scripts/spec-conformance-exemptions.json`, since 4.5 now has a traced test. _Requirements: 9.4, 9.6, 4.5_
+- [~] 9.2 Product-owner review checkpoint: Calculate with empty or invalid fields shows each field's own error and moves focus to the first one. _Requirements: 9.4, 9.6_
 
 ## Task Dependency Graph
 
@@ -199,7 +206,9 @@ The product owner found that extra payments never reduced PMI with a home value 
     { "id": 43, "tasks": ["7.11"] },
     { "id": 44, "tasks": ["7.12"] },
     { "id": 45, "tasks": ["7.16"] },
-    { "id": 46, "tasks": ["7.17"] }
+    { "id": 46, "tasks": ["9.1"] },
+    { "id": 47, "tasks": ["9.2"] },
+    { "id": 48, "tasks": ["7.17"] }
   ]
 }
 ```
