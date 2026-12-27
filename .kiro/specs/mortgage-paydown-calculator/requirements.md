@@ -356,3 +356,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 16.8 THE Meltdown Repository SHALL include unit tests for the Amortization Engine and Component Library components, Storybook interaction and visual tests for Component Library components, and end-to-end browser tests exercising the Meltdown App UI as rendered in a browser.
 
 16.9 THE Meltdown Repository SHALL provide root package scripts that build the static Storybook (`storybook:build`) and run every story's interaction tests and snapshots against a running Storybook (`storybook:test`).
+
+16.10 THE Meltdown Repository's `lint` script SHALL lint every TypeScript and TSX source file in the `tokens`, `engine`, `ui`, and `app` workspaces, and in `scripts`, with the typescript-eslint recommended rules and the React Hooks rules (`react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps`) reported as errors, while keeping the existing design-token literal rules, and SHALL exit non-zero when any violation is found.
+
+16.11 WHEN a commit is made, THEN the pre-commit gate SHALL also run a strict TypeScript type check (`tsc --noEmit`) for every workspace and block the commit when any workspace has a type error.

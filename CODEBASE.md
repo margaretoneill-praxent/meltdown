@@ -66,8 +66,8 @@ Meltdown/
 ├── scripts/                     Repo scripts
 │   ├── spec-conformance.sh      Merge gate: requirements traced to tests
 │   ├── spec-conformance.mjs     Conformance check logic
-│   ├── react-review-check.sh    React review checklist step of the pre-commit gate
-│   ├── lint-token-literals.sh   Flags hard-coded colors and spacing
+│   ├── react-review-check.sh    Pre-commit checks ESLint lacks (onClick roles, img alt, console.log)
+│   ├── lint-token-literals.sh   Pre-commit scan for rgb(), px spacing, and px media queries in code strings
 │   ├── generate-favicons.mjs    Builds favicons from the yeti artwork
 │   └── generate-yeti-assets.mjs Builds optimized yeti images
 └── .kiro/                       Spec-driven workflow files

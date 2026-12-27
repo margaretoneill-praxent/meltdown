@@ -1342,6 +1342,11 @@
         "executionId": "2a3671d1-29ea-464a-b56f-5fe9016add9f",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798396483920
+      },
+      {
+        "executionId": "2a3671d1-29ea-464a-b56f-5fe9016add9f",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798396607854
       }
     ],
     "7.17 Product-owner review checkpoint: final check in the app of the popover closing on Tab-out, focus moving to the warning after Calculate, and the `CODEBASE.md` tree. _Requirements: 7.4, 9.4, 13.3_": [
@@ -1354,6 +1359,11 @@
         "executionId": "b6d8de0f-1301-4db1-ad7a-74d77466f7db",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798393192250
+      },
+      {
+        "executionId": "373e971f-2e2e-40cc-9072-3b929554ab41",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798397608839
       }
     ],
     "8.1 Engine, tests first: write unit tests with hand-computed fixtures and the Property 17 property test file (fast-check, at least 100 runs) before the code, see them fail, then add `acceleratedPmiRequestMonth`, `acceleratedPmiRequestYear`, `acceleratedPmiRequestIndex`, and `pmiAvoidableByRequestPennies` to the engine result. Fixtures cover: extra principal moving the request date earlier, a lump sum reaching 80% in the first month, zero extra equal to the baseline date, the automatic cutoff on or before the request month (avoidable amount 0), no home value (fields absent), and a starting balance already at or below 80% (fields absent). Existing Properties 4–13 stay green. _Property 17; Requirements: 11.3, 11.5_": [
@@ -1400,6 +1410,71 @@
         "executionId": "4f8bb708-67cf-452c-8b30-51367b9aed15",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798395517130
+      }
+    ],
+    "9.1 Calculate-time field errors and first-invalid-field focus, tests first. Write component and Playwright tests and see them fail before changing code. Then key `buildEngineInput` problems by field, show each empty required field's own error message and the escrow-plus-PMI error on Total monthly payment after Calculate (never before the first Calculate, and cleared when that field changes), move focus to the first field with `aria-invalid=\"true\"` in page order on each Calculate press, and stop focusing the warning box (remove its `tabIndex`; it stays as an unfocused summary). Update the existing Req 9.4 tests that expected focus on the warning. Also remove the redundant 4.5 entry from `scripts/spec-conformance-exemptions.json`, since 4.5 now has a traced test. _Requirements: 9.4, 9.6, 4.5_": [
+      {
+        "executionId": "b188259b-565b-4ea9-a23b-34b09a9733bc",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798397064205
+      },
+      {
+        "executionId": "b188259b-565b-4ea9-a23b-34b09a9733bc",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798397090457
+      },
+      {
+        "executionId": "b188259b-565b-4ea9-a23b-34b09a9733bc",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798397353201
+      }
+    ],
+    "9.2 Product-owner review checkpoint: Calculate with empty or invalid fields shows each field's own error and moves focus to the first one. _Requirements: 9.4, 9.6_": [
+      {
+        "executionId": "b188259b-565b-4ea9-a23b-34b09a9733bc",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798397064240
+      },
+      {
+        "executionId": "373e971f-2e2e-40cc-9072-3b929554ab41",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798397607821
+      }
+    ],
+    "10.1 Approve and wire the linters, tests first: amend `.kiro/steering/packages-and-scripts.md` to approve `typescript-eslint` and `eslint-plugin-react-hooks` (root workspace) and the new canonical `typecheck` script; install them through the normal path; extend `eslint.config.mjs` with a `**/*.{ts,tsx}` block using the typescript-eslint recommended config plus `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps` as errors, keeping the existing token-literal rules and moving the TS/TSX hex-color and inline-px checks into ESLint; add the root `typecheck` script (`tsc --noEmit` in every workspace) and run it in `.husky/pre-commit` after lint; add repo tests proving that a `.tsx` file with a hooks violation, an unused variable, or a hex color fails `npm run lint`, and that the pre-commit hook runs `typecheck`. Report every existing violation the new rules find, without fixing them yet. _Requirements: 16.3, 16.10, 16.11_": [
+      {
+        "executionId": "f862f6b5-8cac-4229-9c27-253a6564e81c",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798398021845
+      },
+      {
+        "executionId": "f862f6b5-8cac-4229-9c27-253a6564e81c",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798398051078
+      },
+      {
+        "executionId": "f862f6b5-8cac-4229-9c27-253a6564e81c",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798398156882
+      }
+    ],
+    "10.2 Fix every violation the new rules report, tests first where a finding is a real bug (for example a missing hook dependency that causes stale state). Don't silence rules with disable comments unless a finding is a confirmed false positive, documented inline with the reason. Retire `scripts/lint-token-literals.sh` if ESLint now covers all of its checks, and trim `scripts/react-review-check.sh` to the checks ESLint does not cover, updating the pre-commit hook, steering, `CODEBASE.md`, and their repo tests to match. Every suite stays green, including spec conformance with zero gaps. _Requirements: 16.4, 16.10, 16.11_": [
+      {
+        "executionId": "f862f6b5-8cac-4229-9c27-253a6564e81c",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798398023718
+      },
+      {
+        "executionId": "f862f6b5-8cac-4229-9c27-253a6564e81c",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798398178345
+      }
+    ],
+    "10.3 Product-owner review checkpoint: lint and type-check gate approved, with the list of violations found and how each was fixed. _Requirements: 16.10, 16.11_": [
+      {
+        "executionId": "f862f6b5-8cac-4229-9c27-253a6564e81c",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798398024727
       }
     ]
   }

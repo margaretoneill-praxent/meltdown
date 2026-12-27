@@ -17,6 +17,7 @@
     "src/index.ts"
   ],
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "test:unit": "vitest run"
   },
   "devDependencies": {

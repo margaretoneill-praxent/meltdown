@@ -26,14 +26,19 @@
  *    The virtual block emitted for `tokens/winter.css` itself is excluded so
  *    the sanctioned token literals are never reported.
  *
- * 2. JS sources are covered by `no-restricted-syntax` selectors banning hex
- *    color literals and inline style props that hard-code px sizes.
- *    TypeScript and TSX parsing requires the typescript-eslint parser, which
- *    is not yet on the approved package list; until the steering file is
- *    amended, the same patterns for .ts/.tsx/.jsx files are enforced by
- *    scripts/lint-token-literals.sh, which the pre-commit gate (task 5.1)
- *    runs alongside ESLint and Prettier.
+ * 2. JS, TS, and TSX sources are covered by `no-restricted-syntax` selectors
+ *    banning hex color literals and inline style props that hard-code px
+ *    sizes. TS/TSX files in tokens, engine, ui, app, and scripts are parsed
+ *    by typescript-eslint (recommended, non-type-aware) and also get the
+ *    React Hooks rules as errors (Requirement 16.10). tokens/src/index.ts is
+ *    exempt from the hex selector as the typed token mirror.
+ *    scripts/lint-token-literals.sh remains for the patterns ESLint does not
+ *    cover in script sources (color functions, px spacing, and px media
+ *    queries inside strings, plus hex embedded in longer strings, and .jsx).
  */
+import reactHooks from "eslint-plugin-react-hooks";
+import tseslint from "typescript-eslint";
+
 const meltdownPlugin = {
   rules: {
     "no-css-hardcoded-tokens": {
@@ -110,6 +115,26 @@ const meltdownPlugin = {
   },
 };
 
+const hexColorSelector = {
+  selector: "Literal[value=/^#[0-9a-fA-F]{3,8}$/]",
+  message:
+    "Hard-coded color literal: use winter.css custom properties (Requirement 3.4).",
+};
+const inlinePxSelector = {
+  selector:
+    "JSXAttribute[name.name='style'] JSXExpressionContainer ObjectExpression Property > Literal[value=/\\d+px/]",
+  message:
+    "Hard-coded px size in an inline style: use winter.css custom properties (Requirement 3.4).",
+};
+
+const tsFiles = [
+  "tokens/**/*.{ts,tsx}",
+  "engine/**/*.{ts,tsx}",
+  "ui/**/*.{ts,tsx}",
+  "app/**/*.{ts,tsx}",
+  "scripts/**/*.{ts,tsx}",
+];
+
 export default [
   {
     ignores: [
@@ -121,25 +146,38 @@ export default [
       "**/storybook-static/**",
       "playwright-report/**",
       "test-results/**",
+      "**/__snapshots__/**",
+      "**/*.d.ts",
     ],
   },
   {
     files: ["**/*.js", "**/*.mjs", "**/*.cjs"],
     rules: {
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "Literal[value=/^#[0-9a-fA-F]{3,8}$/]",
-          message:
-            "Hard-coded color literal: use winter.css custom properties (Requirement 3.4).",
-        },
-        {
-          selector:
-            "JSXAttribute[name.name='style'] JSXExpressionContainer ObjectExpression Property > Literal[value=/\\d+px/]",
-          message:
-            "Hard-coded px size in an inline style: use winter.css custom properties (Requirement 3.4).",
-        },
-      ],
+      "no-restricted-syntax": ["error", hexColorSelector, inlinePxSelector],
+    },
+  },
+  // TypeScript and TSX (Requirement 16.10): typescript-eslint recommended
+  // (non-type-aware), the React Hooks rules as errors, and the same token
+  // literal selectors the JS block carries.
+  ...tseslint.configs.recommended.map((config) => ({
+    ...config,
+    files: tsFiles,
+  })),
+  {
+    files: tsFiles,
+    plugins: { "react-hooks": reactHooks },
+    rules: {
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "error",
+      "no-restricted-syntax": ["error", hexColorSelector, inlinePxSelector],
+    },
+  },
+  // tokens/src/index.ts is the sanctioned typed mirror of the raw tokens, so
+  // hex colors are allowed there.
+  {
+    files: ["tokens/src/index.ts"],
+    rules: {
+      "no-restricted-syntax": ["error", inlinePxSelector],
     },
   },
   // Attach the CSS text processor to every stylesheet except the sanctioned

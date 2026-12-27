@@ -4,6 +4,7 @@ set -e
 
 npx lint-staged
 npm run lint
+npm run typecheck
 npm run format
 bash scripts/lint-token-literals.sh
 bash scripts/react-review-check.sh

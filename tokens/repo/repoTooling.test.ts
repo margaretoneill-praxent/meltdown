@@ -144,6 +144,7 @@ describe("steering files document packages and scripts (Req 16.3)", () => {
     "storybook:test",
     "test:unit",
     "test:e2e",
+    "typecheck",
     "lint",
     "format",
     "prepare",
@@ -209,10 +210,11 @@ describe("pre-commit gate (Req 16.4)", () => {
     expect(commands).toContain("set -e");
   });
 
-  it("runs lint-staged, lint, format, token-literal check, react review, unit and e2e (Req 16.4)", () => {
+  it("runs lint-staged, lint, typecheck, format, token-literal check, react review, unit and e2e (Req 16.4, 16.11)", () => {
     const expected = [
       "npx lint-staged",
       "npm run lint",
+      "npm run typecheck",
       "npm run format",
       "bash scripts/lint-token-literals.sh",
       "bash scripts/react-review-check.sh",
@@ -227,6 +229,18 @@ describe("pre-commit gate (Req 16.4)", () => {
       expect(existsSync(join(root, "scripts", f)), f).toBe(true);
     }
     expect(existsSync(join(root, ".lintstagedrc.json"))).toBe(true);
+  });
+
+  it("the regex scripts keep only checks ESLint does not cover (Req 16.4, 16.10)", () => {
+    const review = read("scripts/react-review-check.sh");
+    expect(review).not.toMatch(/Array<any>|\bas any\b/);
+    for (const kept of ["onClick", "<img", "dangerouslySetInnerHTML"]) {
+      expect(review, kept).toContain(kept);
+    }
+    const tokens = read("scripts/lint-token-literals.sh");
+    expect(tokens).not.toContain("-name '*.css'");
+    expect(tokens).toContain("rgba?");
+    expect(tokens).toContain("@(media|container)");
   });
 });
 

@@ -105,7 +105,7 @@ Findings from the `/react-code-review` skill run by the product owner in a separ
 - [x] 7.14 Product-owner review checkpoint: the error screen approved. _Requirements: 1.6_
 - [x] 7.15 Add `CODEBASE.md` beside `README.md`: an annotated directory tree of every workspace and its main source folders and files, linked from the README, plus a repo test that fails when a workspace or source folder exists that the tree does not list. _Requirements: 13.3_
 - [x] 7.16 Checkpoint: run every suite green (unit, property, `storybook:test`, e2e, lint, format) and `bash scripts/spec-conformance.sh --run-tests` with zero gaps and zero stale IDs, and commit through the pre-commit gate. _Requirements: 16.4, 16.5, 16.8_
-- [~] 7.17 Product-owner review checkpoint: final check in the app of the popover closing on Tab-out, focus moving to the warning after Calculate, and the `CODEBASE.md` tree. _Requirements: 7.4, 9.4, 13.3_
+- [x] 7.17 Product-owner review checkpoint: final check in the app of the popover closing on Tab-out, focus moving to the warning after Calculate, and the `CODEBASE.md` tree. _Requirements: 7.4, 9.4, 13.3_
 
 ### 8. PMI Cancellation by Request
 
@@ -119,8 +119,16 @@ The product owner found that extra payments never reduced PMI with a home value 
 
 During the final review the product owner asked for Calculate to take her to the first field in error rather than to the warning box. Requirement 9.4 is amended and 9.6 is new.
 
-- [-] 9.1 Calculate-time field errors and first-invalid-field focus, tests first. Write component and Playwright tests and see them fail before changing code. Then key `buildEngineInput` problems by field, show each empty required field's own error message and the escrow-plus-PMI error on Total monthly payment after Calculate (never before the first Calculate, and cleared when that field changes), move focus to the first field with `aria-invalid="true"` in page order on each Calculate press, and stop focusing the warning box (remove its `tabIndex`; it stays as an unfocused summary). Update the existing Req 9.4 tests that expected focus on the warning. Also remove the redundant 4.5 entry from `scripts/spec-conformance-exemptions.json`, since 4.5 now has a traced test. _Requirements: 9.4, 9.6, 4.5_
-- [~] 9.2 Product-owner review checkpoint: Calculate with empty or invalid fields shows each field's own error and moves focus to the first one. _Requirements: 9.4, 9.6_
+- [x] 9.1 Calculate-time field errors and first-invalid-field focus, tests first. Write component and Playwright tests and see them fail before changing code. Then key `buildEngineInput` problems by field, show each empty required field's own error message and the escrow-plus-PMI error on Total monthly payment after Calculate (never before the first Calculate, and cleared when that field changes), move focus to the first field with `aria-invalid="true"` in page order on each Calculate press, and stop focusing the warning box (remove its `tabIndex`; it stays as an unfocused summary). Update the existing Req 9.4 tests that expected focus on the warning. Also remove the redundant 4.5 entry from `scripts/spec-conformance-exemptions.json`, since 4.5 now has a traced test. _Requirements: 9.4, 9.6, 4.5_
+- [x] 9.2 Product-owner review checkpoint: Calculate with empty or invalid fields shows each field's own error and moves focus to the first one. _Requirements: 9.4, 9.6_
+
+### 10. TypeScript Linting and Type-Check Gate
+
+The product owner found that `npm run lint` never linted a `.ts` or `.tsx` file and that `tsc --noEmit` was not in the pre-commit gate. These tasks close that gap. `eslint-plugin-jsx-a11y` is excluded at the product owner's direction.
+
+- [x] 10.1 Approve and wire the linters, tests first: amend `.kiro/steering/packages-and-scripts.md` to approve `typescript-eslint` and `eslint-plugin-react-hooks` (root workspace) and the new canonical `typecheck` script; install them through the normal path; extend `eslint.config.mjs` with a `**/*.{ts,tsx}` block using the typescript-eslint recommended config plus `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps` as errors, keeping the existing token-literal rules and moving the TS/TSX hex-color and inline-px checks into ESLint; add the root `typecheck` script (`tsc --noEmit` in every workspace) and run it in `.husky/pre-commit` after lint; add repo tests proving that a `.tsx` file with a hooks violation, an unused variable, or a hex color fails `npm run lint`, and that the pre-commit hook runs `typecheck`. Report every existing violation the new rules find, without fixing them yet. _Requirements: 16.3, 16.10, 16.11_
+- [-] 10.2 Fix every violation the new rules report, tests first where a finding is a real bug (for example a missing hook dependency that causes stale state). Don't silence rules with disable comments unless a finding is a confirmed false positive, documented inline with the reason. Retire `scripts/lint-token-literals.sh` if ESLint now covers all of its checks, and trim `scripts/react-review-check.sh` to the checks ESLint does not cover, updating the pre-commit hook, steering, `CODEBASE.md`, and their repo tests to match. Every suite stays green, including spec conformance with zero gaps. _Requirements: 16.4, 16.10, 16.11_
+- [~] 10.3 Product-owner review checkpoint: lint and type-check gate approved, with the list of violations found and how each was fixed. _Requirements: 16.10, 16.11_
 
 ## Task Dependency Graph
 
@@ -208,7 +216,10 @@ During the final review the product owner asked for Calculate to take her to the
     { "id": 45, "tasks": ["7.16"] },
     { "id": 46, "tasks": ["9.1"] },
     { "id": 47, "tasks": ["9.2"] },
-    { "id": 48, "tasks": ["7.17"] }
+    { "id": 48, "tasks": ["7.17"] },
+    { "id": 49, "tasks": ["10.1"] },
+    { "id": 50, "tasks": ["10.2"] },
+    { "id": 51, "tasks": ["10.3"] }
   ]
 }
 ```

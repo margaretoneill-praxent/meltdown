@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Token-literal lint gate for TypeScript/TSX/JSX sources (Requirements 3.3, 3.4).
+# Residual token-literal scan for script sources (Requirements 3.3, 3.4).
 #
-# ESLint cannot parse .ts/.tsx/.jsx files until the typescript-eslint parser is
-# approved and installed (see eslint.config.mjs for the JS/CSS halves of this
-# gate), so this regex scan covers the same banned patterns for those files:
-#   - hex color literals (#rgb / #rrggbb / #rrggbbaa)
+# ESLint (eslint.config.mjs) fully covers CSS files and, for JS/TS/TSX, hex
+# color string literals and inline-style px sizes. It does not cover the
+# patterns below inside TS/TSX/JS/JSX/MJS sources (for example CSS-in-TS
+# template strings), so this regex scan remains for them. CSS files are no
+# longer scanned here:
+#   - hex color literals (#rgb / #rrggbb / #rrggbbaa) embedded in any string
 #   - rgb()/rgba() color functions
 #   - padding/margin/gap/inset/offset declarations with px literals and no
 #     var() reference (covers CSS-in-TS template strings)
@@ -44,7 +46,7 @@ done < <(find "$repo_root" \
   \( -path "$repo_root/node_modules" -o -path "$repo_root/.git" \
      -o -name dist -o -path "$repo_root/dist" -o -path "$repo_root/build" \
      -o -path "$repo_root/coverage" -o -name storybook-static \) -prune \
-  -o -type f \( -name '*.css' -o -name '*.ts' -o -name '*.tsx' \
+  -o -type f \( -name '*.ts' -o -name '*.tsx' \
      -o -name '*.js' -o -name '*.jsx' -o -name '*.mjs' \) -print)
 
 if [ "$status" -ne 0 ]; then

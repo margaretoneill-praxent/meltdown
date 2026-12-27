@@ -1,7 +1,7 @@
 {
-  "*.{js,mjs,cjs,css}": [
+  "*.{js,mjs,cjs,css,ts,tsx}": [
     "eslint --max-warnings=0 --no-warn-ignored",
     "prettier --check"
   ],
-  "*.{ts,tsx,jsx,json,md,html,webmanifest}": "prettier --check"
+  "*.{jsx,json,md,html,webmanifest}": "prettier --check"
 }

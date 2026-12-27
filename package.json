@@ -16,15 +16,18 @@
     "storybook:test": "npm run test-storybook -w @meltdown/ui",
     "test:unit": "npm run test:unit -ws --if-present",
     "test:e2e": "npm run test:e2e -w @meltdown/app",
+    "typecheck": "npm run typecheck -ws --if-present",
     "lint": "eslint .",
     "format": "prettier --check .",
     "prepare": "husky"
   },
   "devDependencies": {
     "eslint": "^9.30.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
-    "prettier": "^3.6.0"
+    "prettier": "^3.6.0",
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">=20"

@@ -17,14 +17,11 @@ describe("Property 10: zero-extra metamorphic equivalence (Req 8.15, 9.2)", () =
         zeroForm,
         zeroForm,
         (input, extraForm, lumpForm) => {
-          const {
-            extraPrincipalPennies: _e,
-            lumpSumPennies: _l,
-            ...rest
-          } = input;
-          const baselineInput: EngineInput = rest;
+          const baselineInput: EngineInput = { ...input };
+          delete baselineInput.extraPrincipalPennies;
+          delete baselineInput.lumpSumPennies;
           const zeroInput: EngineInput = {
-            ...rest,
+            ...baselineInput,
             extraPrincipalPennies: extraForm,
             lumpSumPennies: lumpForm,
           };

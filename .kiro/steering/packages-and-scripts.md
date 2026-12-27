@@ -54,12 +54,16 @@ Fonts:
 
 Quality and gates:
 
-| Package       | Workspace | Purpose                                                       |
-| ------------- | --------- | ------------------------------------------------------------- |
-| `husky`       | root      | Git hooks hosting the pre-commit gate                         |
-| `lint-staged` | root      | Scoped lint/format on staged files inside the pre-commit gate |
-| `eslint`      | root      | Static analysis across all workspaces                         |
-| `prettier`    | root      | Formatting check applied by the `format` script               |
+| Package                     | Workspace | Purpose                                                                  |
+| --------------------------- | --------- | ------------------------------------------------------------------------ |
+| `husky`                     | root      | Git hooks hosting the pre-commit gate                                    |
+| `lint-staged`               | root      | Scoped lint/format on staged files inside the pre-commit gate            |
+| `eslint`                    | root      | Static analysis across all workspaces                                    |
+| `prettier`                  | root      | Formatting check applied by the `format` script                          |
+| `typescript-eslint`         | root      | Lint TS/TSX with recommended rules and the React Hooks rules (Req 16.10) |
+| `eslint-plugin-react-hooks` | root      | Lint TS/TSX with recommended rules and the React Hooks rules (Req 16.10) |
+
+`eslint-plugin-jsx-a11y` was deliberately not approved by the product owner and must not be installed.
 
 Type-only peers (recorded when installed):
 
@@ -72,7 +76,7 @@ Transitive dependencies pulled in by these packages are acceptable; they are not
 
 ## Canonical package scripts
 
-The root `package.json` defines the canonical scripts; workspaces may define same-named scripts that the root scripts delegate to. These names are fixed (`dev`, `storybook`, `storybook:build`, `storybook:test`, `test:unit`, `test:e2e`, `lint`, `format`, `prepare`):
+The root `package.json` defines the canonical scripts; workspaces may define same-named scripts that the root scripts delegate to. These names are fixed (`dev`, `storybook`, `storybook:build`, `storybook:test`, `test:unit`, `test:e2e`, `typecheck`, `lint`, `format`, `prepare`):
 
 | Script            | Command shape                             | What it does                                                                                                                                                                                              |
 | ----------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,12 +86,13 @@ The root `package.json` defines the canonical scripts; workspaces may define sam
 | `storybook:test`  | `npm run test-storybook -w @meltdown/ui`  | Runs the Storybook test runner (`test-storybook --url http://localhost:6006`) against a running Storybook on port 6006 (Requirement 16.9). The `test-storybook` script is a ui workspace delegate script. |
 | `test:unit`       | `npm run test:unit -ws --if-present`      | Runs every workspace's unit and property suites (Vitest, fast-check), non-watch, exiting nonzero on failure (Requirement 16.8).                                                                           |
 | `test:e2e`        | `npm run test:e2e -w @meltdown/app`       | Runs the Playwright end-to-end browser suite against the app as rendered in a browser (Requirement 16.8).                                                                                                 |
+| `typecheck`       | `npm run typecheck -ws --if-present`      | Runs `tsc --noEmit` in every workspace (tokens, engine, ui, app); exits nonzero on any type error (Requirement 16.11).                                                                                    |
 | `lint`            | `eslint .`                                | Static analysis across the whole workspace tree; part of the pre-commit gate (Requirement 16.4).                                                                                                          |
 | `format`          | `prettier --check .`                      | Formatting check; write-mode runs (`prettier --write`) are a local convenience, never a script that relaxes the check.                                                                                    |
 | `prepare`         | `husky`                                   | Installs git hooks so the pre-commit gate is active after `npm install`.                                                                                                                                  |
 
 Rules:
 
-- The pre-commit gate (husky + lint-staged) applies the React code review checklist defined in `.kiro/steering/react-code-review.md`, plus ESLint/Prettier, `test:unit`, and `test:e2e`, and blocks the commit when any leg fails (Requirement 16.4).
+- The pre-commit gate (husky + lint-staged) applies the React code review checklist defined in `.kiro/steering/react-code-review.md`, plus ESLint/Prettier, `typecheck` (run right after `lint`), `test:unit`, and `test:e2e`, and blocks the commit when any leg fails (Requirement 16.4).
 - The pre-merge Spec Conformance Check (`scripts/spec-conformance.sh`) verifies each implemented requirement traces to spec artifacts and passing tests, and blocks merges toward `main` on gaps (Requirement 16.5).
 - No workspace invents script aliases for these entry points; CI, hooks, and documentation reference only the canonical names.

@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Mechanical subset of the React code review checklist (Requirement 16.4).
 # Scans staged .tsx/.jsx files (or the files passed as arguments) and blocks:
-#   - explicit `any` in component code
 #   - <div onClick / <span onClick without a role
 #   - <img without alt
 #   - dangerouslySetInnerHTML
 #   - console.log in non-test source
+# Explicit `any` is no longer checked here: ESLint enforces it through
+# @typescript-eslint/no-explicit-any (typescript-eslint recommended, Req 16.10).
 # The full checklist in .kiro/steering/react-code-review.md still applies to
 # everything this script cannot check mechanically.
 set -euo pipefail
@@ -36,10 +37,6 @@ for file in ${files[@]+"${files[@]}"}; do
   esac
 
   if [ "$is_test" -eq 0 ]; then
-    if matches="$(grep -nE '(:[[:space:]]*any\b|<any>|\bas any\b|Array<any>|any\[\])' "$file")"; then
-      fail "explicit any in component code" "$file"
-      echo "$matches" >&2
-    fi
     if matches="$(grep -nE 'console\.log' "$file")"; then
       fail "console.log in non-test source" "$file"
       echo "$matches" >&2

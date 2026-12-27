@@ -79,7 +79,8 @@ Run these from the repository root.
 | `npm run storybook` | Starts Storybook for the component library at http://localhost:6006 |
 | `npm run test:unit` | Runs the unit and property tests in every workspace                 |
 | `npm run test:e2e`  | Runs the Playwright browser tests for the app                       |
-| `npm run lint`      | Runs ESLint                                                         |
+| `npm run lint`      | Runs ESLint on CSS, JS, TS, and TSX                                 |
+| `npm run typecheck` | Runs `tsc --noEmit` in every workspace                              |
 | `npm run format`    | Checks formatting with Prettier (`npx prettier --write .` fixes it) |
 
 ### Storybook test runner
@@ -118,7 +119,6 @@ Playwright browsers may need a one-time install: `npx playwright install chromiu
 
 <!-- OWNER: rewrite this section in your own voice. -->
 
-- **Lint TypeScript.** ESLint does not yet lint `.ts` and `.tsx` files because that needs `typescript-eslint`, which is not on the approved package list. Type checking runs through `tsc`.
 - **Review `npm audit` findings.** `npm audit` reports vulnerabilities in dev dependencies. They need review before deployment.
 - **Add a border-width token.** Border widths are not yet a design token.
 - **Add CI.** Run lint, unit, Storybook, and end-to-end tests on GitHub for every pull request.
