@@ -1,0 +1,29 @@
+/* Full-page friendly error screen on Glacier White (Req 1.6). Tokens only. */
+.meltdown-error-screen {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--meltdown-padding-snowbank);
+  background: var(--meltdown-color-page);
+}
+
+.meltdown-error-screen__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--meltdown-gap-field);
+  width: 100%;
+  max-width: var(--meltdown-breakpoint-sm);
+  text-align: center;
+}
+
+.meltdown-error-screen__heading {
+  margin: 0;
+  color: var(--meltdown-color-heading);
+}
+
+.meltdown-error-screen__message {
+  margin: 0;
+}
