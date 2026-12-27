@@ -42,7 +42,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is out
 - **Local deployment to S3 and CloudFront (Requirement 17).** Releases are deployed from the product owner's machine only; CI never deploys and holds no AWS access.
   - **`npm run build`** (root) delegates to the app's `tsc --noEmit && vite build`, which writes `app/dist`.
   - **`npm run deploy`** runs `scripts/deploy.sh`, which uses `set -euo pipefail` and stops at the first failure. In order, it:
-    1. refuses unless on `main` with a clean working tree;
+    1. refuses unless on `main` with a clean working tree. The check ignores only the three tracking files that tools rewrite on their own: `COLLABORATION_LOG.md` (appended by the collaboration-log hooks after every prompt and action), `.kiro/specs/*/tasks.md`, and `.kiro/specs/*/tasks.meta.json` (updated by the task tool). Any other modified, staged, or untracked file, including any change to code, tests, config, or docs, still blocks the deploy (Requirement 17.3);
     2. runs `npm run lint`, `npm run typecheck`, and `npm run test:unit`;
     3. runs `npm run build`;
     4. checks that `app/dist/index.html` exists, which guards `--delete` against syncing an empty or missing folder;

@@ -1497,6 +1497,11 @@
         "executionId": "7f4edb8a-67d6-4f96-aa09-53875e06a00e",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798400512369
+      },
+      {
+        "executionId": "7f4edb8a-67d6-4f96-aa09-53875e06a00e",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798400732440
       }
     ],
     "11.2 Product-owner checkpoint: the product owner runs `npm run deploy -- --dry-run`, then the real `npm run deploy` from her machine, and confirms the live site at https://da0fgxad3lue8.cloudfront.net shows the current build. _Requirements: 17.2, 17.3, 17.4_": [
@@ -1504,6 +1509,18 @@
         "executionId": "7f4edb8a-67d6-4f96-aa09-53875e06a00e",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798400480530
+      }
+    ],
+    "11.3 Let the deploy's clean-tree check ignore only the three tool-rewritten tracking files (`COLLABORATION_LOG.md`, `.kiro/specs/*/tasks.md`, `.kiro/specs/*/tasks.meta.json`), tests first: in `tokens/repo/deploy.test.ts`, show that a deploy proceeds when only those files are modified, and is still blocked, with no `aws` calls, when any other file is modified, staged, or untracked, including a file whose name merely resembles a tracking file; then update `scripts/deploy.sh` and the README's Deploy section. _Requirements: 17.3_": [
+      {
+        "executionId": "ea208205-f17a-432f-92b3-7280433336f6",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798400871445
+      },
+      {
+        "executionId": "ea208205-f17a-432f-92b3-7280433336f6",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798400950839
       }
     ]
   }

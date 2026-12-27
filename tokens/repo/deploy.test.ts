@@ -190,6 +190,24 @@ describe("deploy guards make no AWS call (Req 17.3)", () => {
     expect(r.calls).toEqual([]);
   });
 
+  it("refuses with a staged change to a non-tracking file (Req 17.3)", () => {
+    const fx = makeFixture();
+    writeFileSync(join(fx.root, "README.md"), "staged\n");
+    git(fx.root, "add", "README.md");
+    const r = run(fx);
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/uncommitted/i);
+    expect(r.calls).toEqual([]);
+  });
+
+  it("refuses with an untracked file (Req 17.3)", () => {
+    const fx = makeFixture();
+    writeFileSync(join(fx.root, "scratch.txt"), "x\n");
+    const r = run(fx);
+    expect(r.status).not.toBe(0);
+    expect(r.calls).toEqual([]);
+  });
+
   it("stops when a check step fails (Req 17.3)", () => {
     const fx = makeFixture();
     const r = run(fx, { checks: "exit 1" });
@@ -216,6 +234,132 @@ describe("deploy guards make no AWS call (Req 17.3)", () => {
     const fx = makeFixture();
     run(fx, { checks: "exit 1" });
     expect(existsSync(join(fx.root, "app", "dist"))).toBe(false);
+  });
+});
+
+describe("clean-tree guard ignores only the tracking files (Req 17.3)", () => {
+  const TRACKING = [
+    "COLLABORATION_LOG.md",
+    ".kiro/specs/mortgage-paydown-calculator/tasks.md",
+    ".kiro/specs/mortgage-paydown-calculator/tasks.meta.json",
+  ];
+  const LOOKALIKES = [
+    "COLLABORATION_LOG.md.bak",
+    "notes/COLLABORATION_LOG.md",
+    ".kiro/specs/x/tasks.md.orig",
+    ".kiro/specs/x/y/tasks.md",
+    ".kiro/specs/x/tasks.meta.json.bak",
+    ".kiro/tasks.md",
+    "COLLABORATION_LOG.md ",
+  ];
+
+  function write(fx: Fixture, rel: string, text: string): void {
+    mkdirSync(dirname(join(fx.root, rel)), { recursive: true });
+    writeFileSync(join(fx.root, rel), text);
+  }
+
+  /** Fixture with the three tracking files and the lookalikes committed. */
+  function makeTrackedFixture(): Fixture {
+    const fx = makeFixture();
+    for (const rel of [...TRACKING, ...LOOKALIKES]) write(fx, rel, "v1\n");
+    git(fx.root, "add", "-A");
+    git(fx.root, "commit", "-q", "-m", "tracking files");
+    return fx;
+  }
+
+  const fullDeploy = [syncAssets, syncRest, syncCleanup, invalidate];
+
+  it("deploys when only the three tracking files are modified (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    for (const rel of TRACKING) write(fx, rel, "v2\n");
+    const r = run(fx);
+    expect(r.status).toBe(0);
+    expect(r.calls).toEqual(fullDeploy);
+  });
+
+  it("deploys when the tracking files are staged or untracked (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    write(fx, TRACKING[0], "v2\n");
+    git(fx.root, "add", TRACKING[0]);
+    write(fx, ".kiro/specs/other/tasks.md", "new\n");
+    write(fx, ".kiro/specs/other/tasks.meta.json", "{}\n");
+    const r = run(fx);
+    expect(r.status).toBe(0);
+    expect(r.calls).toEqual(fullDeploy);
+  });
+
+  it("deploys a dry run when only tracking files are modified (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    write(fx, TRACKING[1], "v2\n");
+    const r = run(fx, { args: ["--dry-run"] });
+    expect(r.status).toBe(0);
+    expect(r.calls).toHaveLength(3);
+  });
+
+  for (const rel of LOOKALIKES) {
+    it(`blocks a modified lookalike "${rel}" with no aws calls (Req 17.3)`, () => {
+      const fx = makeTrackedFixture();
+      write(fx, rel, "v2\n");
+      const r = run(fx);
+      expect(r.status).not.toBe(0);
+      expect(r.out).toMatch(/uncommitted/i);
+      expect(r.calls).toEqual([]);
+    });
+
+    it(`blocks an untracked lookalike "${rel}x" with no aws calls (Req 17.3)`, () => {
+      const fx = makeTrackedFixture();
+      write(fx, `${rel}x`, "new\n");
+      const r = run(fx);
+      expect(r.status).not.toBe(0);
+      expect(r.calls).toEqual([]);
+    });
+  }
+
+  it("blocks when a tracking file changes alongside any other file (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    for (const rel of TRACKING) write(fx, rel, "v2\n");
+    write(fx, "README.md", "changed\n");
+    const r = run(fx);
+    expect(r.status).not.toBe(0);
+    expect(r.calls).toEqual([]);
+  });
+
+  it("blocks an untracked file inside a new directory (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    write(fx, "newdir/deep/file.txt", "x\n");
+    const r = run(fx);
+    expect(r.status).not.toBe(0);
+    expect(r.calls).toEqual([]);
+  });
+
+  it("blocks a rename from a tracking file to another name (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    git(fx.root, "mv", "COLLABORATION_LOG.md", "LOG_RENAMED.md");
+    const r = run(fx);
+    expect(r.status).not.toBe(0);
+    expect(r.calls).toEqual([]);
+  });
+
+  it("blocks a deleted non-tracking file and a staged lookalike (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    rmSync(join(fx.root, "README.md"));
+    const r1 = run(fx);
+    expect(r1.status).not.toBe(0);
+    expect(r1.calls).toEqual([]);
+    const fy = makeTrackedFixture();
+    write(fy, "COLLABORATION_LOG.md.bak", "v3\n");
+    git(fy.root, "add", "COLLABORATION_LOG.md.bak");
+    const r2 = run(fy);
+    expect(r2.status).not.toBe(0);
+    expect(r2.calls).toEqual([]);
+  });
+
+  it("blocks a path with spaces or quotes in its name (Req 17.3)", () => {
+    const fx = makeTrackedFixture();
+    write(fx, 'we "ird" name.txt', "x\n");
+    const r = run(fx);
+    expect(r.status).not.toBe(0);
+    expect(r.calls).toEqual([]);
   });
 });
 

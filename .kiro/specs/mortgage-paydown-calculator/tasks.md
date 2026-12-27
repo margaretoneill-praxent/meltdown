@@ -134,7 +134,8 @@ The product owner found that `npm run lint` never linted a `.ts` or `.tsx` file 
 
 The product owner set up an AWS deploy user (local profile `meltdown-deploy`), an S3 bucket, and a CloudFront distribution, and wants to deploy from her own machine only, never from CI. The live URL is https://da0fgxad3lue8.cloudfront.net.
 
-- [-] 11.1 Build and deploy scripts, tests first: add the root `build` and `deploy` scripts and `scripts/deploy.sh` per the design (main-and-clean guard, lint, typecheck, unit tests, build, `app/dist/index.html` check, assets synced with the immutable cache header, the rest synced with `no-cache` and `--delete`, then a `/*` CloudFront invalidation, all with `--profile meltdown-deploy`, plus a `--dry-run` flag); amend the steering file's canonical scripts with `build` and `deploy` and note the AWS CLI as a system tool; write repo tests that run the script against a stub `aws` on `PATH` to prove guard order, exact arguments, both cache headers, and no AWS call when a guard fails; confirm no AWS credentials exist anywhere in the repo; update the README (Live demo link https://da0fgxad3lue8.cloudfront.net, a short Deploy section, the `build` and `deploy` rows in the scripts table) and `CODEBASE.md`. Never run a real deploy in this task. _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 16.3_
+- [x] 11.1 Build and deploy scripts, tests first: add the root `build` and `deploy` scripts and `scripts/deploy.sh` per the design (main-and-clean guard, lint, typecheck, unit tests, build, `app/dist/index.html` check, assets synced with the immutable cache header, the rest synced with `no-cache` and `--delete`, then a `/*` CloudFront invalidation, all with `--profile meltdown-deploy`, plus a `--dry-run` flag); amend the steering file's canonical scripts with `build` and `deploy` and note the AWS CLI as a system tool; write repo tests that run the script against a stub `aws` on `PATH` to prove guard order, exact arguments, both cache headers, and no AWS call when a guard fails; confirm no AWS credentials exist anywhere in the repo; update the README (Live demo link https://da0fgxad3lue8.cloudfront.net, a short Deploy section, the `build` and `deploy` rows in the scripts table) and `CODEBASE.md`. Never run a real deploy in this task. _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 16.3_
+- [-] 11.3 Let the deploy's clean-tree check ignore only the three tool-rewritten tracking files (`COLLABORATION_LOG.md`, `.kiro/specs/*/tasks.md`, `.kiro/specs/*/tasks.meta.json`), tests first: in `tokens/repo/deploy.test.ts`, show that a deploy proceeds when only those files are modified, and is still blocked, with no `aws` calls, when any other file is modified, staged, or untracked, including a file whose name merely resembles a tracking file; then update `scripts/deploy.sh` and the README's Deploy section. _Requirements: 17.3_
 - [~] 11.2 Product-owner checkpoint: the product owner runs `npm run deploy -- --dry-run`, then the real `npm run deploy` from her machine, and confirms the live site at https://da0fgxad3lue8.cloudfront.net shows the current build. _Requirements: 17.2, 17.3, 17.4_
 
 ## Task Dependency Graph
@@ -228,7 +229,8 @@ The product owner set up an AWS deploy user (local profile `meltdown-deploy`), a
     { "id": 50, "tasks": ["10.2"] },
     { "id": 51, "tasks": ["10.3"] },
     { "id": 52, "tasks": ["11.1"] },
-    { "id": 53, "tasks": ["11.2"] }
+    { "id": 53, "tasks": ["11.3"] },
+    { "id": 54, "tasks": ["11.2"] }
   ]
 }
 ```

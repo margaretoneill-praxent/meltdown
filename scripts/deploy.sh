@@ -46,7 +46,37 @@ if [ "$branch" != "main" ]; then
   echo "deploy: refusing to deploy from branch '$branch'. Switch to main first." >&2
   exit 1
 fi
-if [ -n "$(git status --porcelain)" ]; then
+
+# The clean-tree check ignores only the three files that tools rewrite on their
+# own, matched by exact path: COLLABORATION_LOG.md at the repo root, and
+# .kiro/specs/<one dir>/tasks.md and tasks.meta.json. Anything else modified,
+# staged, or untracked blocks the deploy. NUL-separated porcelain output keeps
+# paths unquoted; a rename or copy entry is followed by its source path, and
+# both paths must be ignorable.
+is_tracking_file() {
+  [[ "$1" =~ ^(COLLABORATION_LOG\.md|\.kiro/specs/[^/]+/(tasks\.md|tasks\.meta\.json))$ ]]
+}
+
+status_file="$(mktemp)"
+trap 'rm -f "$status_file"' EXIT
+git status --porcelain -z --untracked-files=all > "$status_file"
+
+dirty=0
+expect_source=0
+while IFS= read -r -d '' entry; do
+  if [ "$expect_source" -eq 1 ]; then
+    expect_source=0
+    is_tracking_file "$entry" || dirty=1
+    continue
+  fi
+  xy="${entry:0:2}"
+  is_tracking_file "${entry:3}" || dirty=1
+  case "$xy" in
+    *R* | *C*) expect_source=1 ;;
+  esac
+done < "$status_file"
+
+if [ "$dirty" -eq 1 ]; then
   echo "deploy: refusing to deploy with uncommitted changes. Commit or stash them first." >&2
   exit 1
 fi

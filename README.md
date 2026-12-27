@@ -109,7 +109,7 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-The script only deploys a clean `main` that passes lint, the type check, and the unit tests, then builds, uploads to S3, and invalidates CloudFront. Credentials stay in `~/.aws` and never in the repo. Deploys run from this machine only, never from CI (Req 17.2 to 17.5).
+The clean-tree check ignores only the three tracking files that tools rewrite on their own: `COLLABORATION_LOG.md`, `.kiro/specs/*/tasks.md`, and `.kiro/specs/*/tasks.meta.json`. Any other modified, staged, or untracked file blocks the deploy. The script only deploys a `main` with a clean tree (apart from those files) that passes lint, the type check, and the unit tests, then builds, uploads to S3, and invalidates CloudFront. Credentials stay in `~/.aws` and never in the repo. Deploys run from this machine only, never from CI (Req 17.2 to 17.5).
 
 ### Merge gate
 

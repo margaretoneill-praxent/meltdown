@@ -371,7 +371,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 17.2 THE Meltdown Repository SHALL provide a root `deploy` script, run from the developer's machine using the local AWS CLI profile `meltdown-deploy`, that uploads `app/dist` to the S3 bucket `meltdown-app-mao` with deletion of removed files and then invalidates every path on the CloudFront distribution `E1HXBV75LT0161`.
 
-17.3 WHEN the `deploy` script runs, THEN it SHALL stop before uploading anything unless the current branch is `main`, the working tree has no uncommitted changes, lint, the type check, and the unit test suites pass, the build succeeds, and `app/dist/index.html` exists.
+17.3 WHEN the `deploy` script runs, THEN it SHALL stop before uploading anything unless the current branch is `main`, the working tree has no uncommitted changes other than to the three tracking files that tools rewrite automatically (`COLLABORATION_LOG.md`, `.kiro/specs/*/tasks.md`, and `.kiro/specs/*/tasks.meta.json`), lint, the type check, and the unit test suites pass, the build succeeds, and `app/dist/index.html` exists.
 
 17.4 THE `deploy` script SHALL upload hashed build assets with a long-lived immutable cache header and upload `index.html`, the web app manifest, and the favicons with a no-cache header, so visitors receive a new release immediately after deployment.
 
