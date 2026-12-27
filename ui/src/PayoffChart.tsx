@@ -172,7 +172,7 @@ function ChartTooltip({ active, payload }: TooltipProps) {
  * Line chart of monthly baseline and accelerated balances plus a visually
  * hidden summary table carrying the same yearly data for screen readers
  * (Req 3.6, 3.15). The axis title and legend are HTML so they can never
- * overlap SVG tick labels and can be centered on the plot area.
+ * overlap SVG tick labels and can be centered across the full card.
  */
 export function PayoffChart({
   baseline,

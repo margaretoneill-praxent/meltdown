@@ -1,6 +1,7 @@
 import { useCallback, useReducer } from "react";
 
-export type ReferenceMonth = { month: number; year: number };
+/** The Start Month: month of the first payment that includes the new amount. */
+export type StartMonth = { month: number; year: number };
 
 /**
  * Shared mortgage inputs plus each tab's own amount. Held by `App` above the
@@ -17,11 +18,12 @@ export interface MortgageInputs {
   ratePercentScaled: number | null;
   originalHomeValuePennies: number | null;
   loanTermMonths: number | null;
-  reference: ReferenceMonth | null;
+  startMonth: StartMonth | null;
   extraPrincipalPennies: number | null;
   lumpSumPennies: number | null;
 }
 
+/** Every field empty, including the Start Month. Also lists the field keys. */
 export const initialState: MortgageInputs = {
   loanName: "",
   balancePennies: null,
@@ -31,10 +33,18 @@ export const initialState: MortgageInputs = {
   ratePercentScaled: null,
   originalHomeValuePennies: null,
   loanTermMonths: null,
-  reference: null,
+  startMonth: null,
   extraPrincipalPennies: null,
   lumpSumPennies: null,
 };
+
+/** The untouched state: empty, with the Start Month prefilled to `now` (Req 2.9). */
+export function createInitialState(now: Date): MortgageInputs {
+  return {
+    ...initialState,
+    startMonth: { month: now.getMonth() + 1, year: now.getFullYear() },
+  };
+}
 
 export type MortgageInputsAction =
   | {
@@ -42,7 +52,7 @@ export type MortgageInputsAction =
       field: keyof MortgageInputs;
       value: MortgageInputs[keyof MortgageInputs];
     }
-  | { type: "reset" };
+  | { type: "reset"; state: MortgageInputs };
 
 export function mortgageInputsReducer(
   state: MortgageInputs,
@@ -52,7 +62,7 @@ export function mortgageInputsReducer(
     case "set":
       return { ...state, [action.field]: action.value };
     case "reset":
-      return initialState;
+      return action.state;
   }
 }
 
@@ -61,13 +71,21 @@ export type SetField = <K extends keyof MortgageInputs>(
   value: MortgageInputs[K],
 ) => void;
 
-/** Plain state hook owned by `App`; persistence is layered on in task 4.2. */
+/** Plain state hook owned by `App`; persistence is layered on by `App`. */
 export function useMortgageInputs(initial: MortgageInputs = initialState) {
   const [inputs, dispatch] = useReducer(mortgageInputsReducer, initial);
   const setField = useCallback<SetField>(
     (field, value) => dispatch({ type: "set", field, value }),
     [],
   );
-  const reset = useCallback(() => dispatch({ type: "reset" }), []);
-  return { inputs, setField, reset };
+  const reset = useCallback(
+    () => dispatch({ type: "reset", state: initial }),
+    [initial],
+  );
+  // Restores a specific state, such as the freshly prefilled one (Req 2.6, 2.9).
+  const resetTo = useCallback(
+    (state: MortgageInputs) => dispatch({ type: "reset", state }),
+    [],
+  );
+  return { inputs, setField, reset, resetTo };
 }

@@ -35,7 +35,7 @@ export function SharedInputsPanel({
   const [resetKey, setResetKey] = useState(0);
   const headingId = useId();
   const pmiHelpId = useId();
-  const referenceHelpId = useId();
+  const startHelpId = useId();
   const nameErrorId = `${headingId}-name-errors`;
   const nameInvalid = hasAccountNumberLikeDigits(inputs.loanName);
 
@@ -144,16 +144,15 @@ export function SharedInputsPanel({
         key={`${resetKey}-date`}
         className="meltdown-shared-inputs__group"
       >
-        <legend className="meltdown-shared-inputs__legend">
-          Payoff date (optional)
-        </legend>
-        <p id={referenceHelpId} className="meltdown-shared-inputs__help">
-          The reference month defaults to this month when left blank.
+        <legend className="meltdown-shared-inputs__legend">Start date</legend>
+        <p id={startHelpId} className="meltdown-shared-inputs__help">
+          The month your extra principal or lump sum starts. Payoff dates are
+          counted from this month.
         </p>
         <MonthYearPicker
-          label="Reference month and year (optional)"
-          value={inputs.reference}
-          onChange={(v) => onChange("reference", v)}
+          label="Start month for the new payment"
+          value={inputs.startMonth}
+          onChange={(v) => onChange("startMonth", v)}
         />
       </fieldset>
       <div className="meltdown-shared-inputs__actions">

@@ -1016,6 +1016,18 @@
         "executionId": "bb431e52-715e-4d10-ae0b-f548d9547de9",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798330882536
+      },
+      {
+        "executionId": "adbfc087-5678-4600-8648-e9ff3adfdf83",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798332740895
+      }
+    ],
+    "6.20 Rename and prefill the Start Month, tests first: the Shared Inputs Panel section becomes \"Start date\" with the field \"Start month for the new payment\" and help text saying it is the month the extra principal or lump sum begins and that payoff dates are counted from it; the field is prefilled with the current month and year when nothing is saved (injectable `now`), Clear/Reset restores the current month, and an emptied field falls back to the current month at Calculate; update the app unit tests, persistence tests, and Playwright specs (including `month-year.spec.ts` and `persistence.spec.ts`) for the new label and prefill; and confirm the PayoffChart legend is centered across the full chart card at every width per the amended Requirement 3.15. _Requirements: 2.2, 2.6, 2.9, 3.15_": [
+      {
+        "executionId": "adbfc087-5678-4600-8648-e9ff3adfdf83",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798332763603
       }
     ]
   }

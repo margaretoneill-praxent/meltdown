@@ -86,6 +86,9 @@ export function expectedResult(
 
 export { formatFewerPayments, formatFewerPaymentsDuration, formatMonthYear };
 
+/** Accessible label of the Start Month field (Req 2.9). */
+export const START_MONTH_LABEL = "Start month for the new payment";
+
 /** Fills the shared inputs panel from a scenario. */
 export async function fillShared(page: Page, s: Scenario): Promise<void> {
   await page.getByLabel(/Current loan balance/).fill(String(s.balance));
@@ -101,7 +104,7 @@ export async function fillShared(page: Page, s: Scenario): Promise<void> {
     await page.getByLabel(/Original home value/).fill(String(s.homeValue));
   }
   await page
-    .getByLabel("Reference month and year (optional)", { exact: true })
+    .getByLabel(START_MONTH_LABEL, { exact: true })
     .fill(`${String(s.refMonth).padStart(2, "0")}/${String(s.refYear)}`);
 }
 

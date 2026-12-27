@@ -70,8 +70,8 @@ export function buildEngineInput(
     balancePennies,
     piPaymentPennies,
     rateTenThousandths: ratePercentScaled,
-    referenceMonth: inputs.reference?.month ?? now.getMonth() + 1,
-    referenceYear: inputs.reference?.year ?? now.getFullYear(),
+    referenceMonth: inputs.startMonth?.month ?? now.getMonth() + 1,
+    referenceYear: inputs.startMonth?.year ?? now.getFullYear(),
   };
   if (escrowPennies != null) input.escrowPennies = escrowPennies;
   if (pmiPennies != null) input.pmiPennies = pmiPennies;

@@ -10,6 +10,7 @@ import {
   expectedResult,
   fillExtra,
   fillShared,
+  START_MONTH_LABEL,
   usd,
 } from "./helpers";
 
@@ -62,9 +63,9 @@ test("inputs are restored after a reload (Req 1.2, 1.3)", async ({ page }) => {
     "$300,000.00",
   );
   await expect(page.getByLabel(/Loan term in months/)).toHaveValue("360");
-  await expect(
-    page.getByLabel("Reference month and year (optional)", { exact: true }),
-  ).toHaveValue("01/2025");
+  await expect(page.getByLabel(START_MONTH_LABEL, { exact: true })).toHaveValue(
+    "01/2025",
+  );
   await expect(page.getByLabel("Extra principal per month")).toHaveValue(
     "$200.00",
   );
@@ -100,7 +101,7 @@ test("the persisted payload holds only whitelisted mortgage fields (Req 14.3)", 
       "originalHomeValuePennies",
       "pmiPennies",
       "ratePercentScaled",
-      "reference",
+      "startMonth",
       "totalPaymentPennies",
     ].sort(),
   );
@@ -125,9 +126,14 @@ test("Clear all inputs empties every field and removes the storage key (Req 2.6)
   for (const label of FIELD_LABELS) {
     await expect(page.getByLabel(label)).toHaveValue("");
   }
-  await expect(
-    page.getByLabel("Reference month and year (optional)", { exact: true }),
-  ).toHaveValue("");
+  // The Start Month returns to the browser's current month, not empty (Req 2.9).
+  const currentMonth = await page.evaluate(() => {
+    const now = new Date();
+    return `${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+  });
+  await expect(page.getByLabel(START_MONTH_LABEL, { exact: true })).toHaveValue(
+    currentMonth,
+  );
   await expect
     .poll(() => page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY))
     .toBeNull();
@@ -135,6 +141,9 @@ test("Clear all inputs empties every field and removes the storage key (Req 2.6)
   // Nothing comes back after a reload.
   await page.reload();
   await expect(page.getByLabel(/Current loan balance/)).toHaveValue("");
+  await expect(page.getByLabel(START_MONTH_LABEL, { exact: true })).toHaveValue(
+    currentMonth,
+  );
   expect(
     await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY),
   ).toBeNull();

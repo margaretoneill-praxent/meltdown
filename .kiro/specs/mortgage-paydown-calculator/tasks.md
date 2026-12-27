@@ -81,7 +81,8 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
 - [x] 6.15 Rework PayoffChart, tests and stories first: monthly points with straight segments, accelerated line ending at payoff with a marker, compact currency ticks, the balance-axis title above the axis and clear of tick labels, no overlap between the first year label and `$0` where the axes meet, the legend centered under the plot area, solid gridlines, Brand Font legend and labels at a readable size, no unused space below the plot, zero violations in the Storybook Accessibility panel, and the accessible yearly data table kept. _Requirements: 3.6, 3.15, 3.11, 3.12_
 - [x] 6.16 Product-owner review checkpoint: Payoff Chart approved in Storybook. _Requirements: 3.6, 3.15_
 - [x] 6.17 Integrate the approved components into the app: swap in Button and the new MonthYearPicker, apply the Brand Fonts, update app unit tests, Playwright specs, and Storybook snapshots for the new behavior, run every suite green, and commit through the pre-commit gate. _Requirements: 2.2, 4.6, 9.5, 16.8_
-- [-] 6.19 Apply the product owner's two final-review changes, tests first: (a) PayoffChart drops the in-plot "Paid off" text label, keeps the payoff dot, and puts the payoff month and year in the HTML legend entries ("Accelerated, paid off Jun 2051", "Baseline, paid off Mon YYYY"), with updated stories and snapshots; (b) ResultDisplay shows "137 fewer payments" at the figure size with "11 years, 5 months" on its own line below in body text; verify at 360px and 768px with screenshots that nothing overlaps or wraps. _Requirements: 3.15, 3.16, 9.3, 10.3_
+- [x] 6.19 Apply the product owner's two final-review changes, tests first: (a) PayoffChart drops the in-plot "Paid off" text label, keeps the payoff dot, and puts the payoff month and year in the HTML legend entries ("Accelerated, paid off Jun 2051", "Baseline, paid off Mon YYYY"), with updated stories and snapshots; (b) ResultDisplay shows "137 fewer payments" at the figure size with "11 years, 5 months" on its own line below in body text; verify at 360px and 768px with screenshots that nothing overlaps or wraps. _Requirements: 3.15, 3.16, 9.3, 10.3_
+- [-] 6.20 Rename and prefill the Start Month, tests first: the Shared Inputs Panel section becomes "Start date" with the field "Start month for the new payment" and help text saying it is the month the extra principal or lump sum begins and that payoff dates are counted from it; the field is prefilled with the current month and year when nothing is saved (injectable `now`), Clear/Reset restores the current month, and an emptied field falls back to the current month at Calculate; update the app unit tests, persistence tests, and Playwright specs (including `month-year.spec.ts` and `persistence.spec.ts`) for the new label and prefill; and confirm the PayoffChart legend is centered across the full chart card at every width per the amended Requirement 3.15. _Requirements: 2.2, 2.6, 2.9, 3.15_
 - [~] 6.18 Product-owner review checkpoint: full app approved in the browser at 360px and 768px, including the 6.19 chart legend and fewer-payments changes. _Requirements: 3.8, 3.11, 3.15, 3.16_
 
 ## Task Dependency Graph
@@ -146,8 +147,9 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
     { "id": 21, "tasks": ["6.16"] },
     { "id": 22, "tasks": ["6.17"] },
     { "id": 23, "tasks": ["6.19"] },
-    { "id": 24, "tasks": ["6.18"] },
-    { "id": 25, "tasks": ["5.2"] }
+    { "id": 24, "tasks": ["6.20"] },
+    { "id": 25, "tasks": ["6.18"] },
+    { "id": 26, "tasks": ["5.2"] }
   ]
 }
 ```

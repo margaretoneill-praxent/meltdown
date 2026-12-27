@@ -152,6 +152,41 @@ test("at 360px every legend entry stays inside the chart card padding (Req 3.15)
   }
 });
 
+for (const width of [360, 768, 1280]) {
+  test(`at ${width}px the legend is centered across the full chart card inside its padding (Req 3.15)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await fillShared(page, NO_HOME_VALUE);
+    await fillExtra(page, 200);
+    await calculate(page);
+    await expect(page.locator(".meltdown-payoff-chart__legend li")).toHaveCount(
+      2,
+    );
+    const m = await page.evaluate(() => {
+      const card = document.querySelector(".meltdown-payoff-chart")!;
+      const style = getComputedStyle(card);
+      const box = card.getBoundingClientRect();
+      const entries = [
+        ...document.querySelectorAll(".meltdown-payoff-chart__legend li"),
+      ].map((li) => li.getBoundingClientRect());
+      return {
+        left: box.left + parseFloat(style.paddingLeft),
+        right: box.right - parseFloat(style.paddingRight),
+        rowLeft: Math.min(...entries.map((r) => r.left)),
+        rowRight: Math.max(...entries.map((r) => r.right)),
+      };
+    });
+    expect(m.rowLeft).toBeGreaterThanOrEqual(m.left - 0.5);
+    expect(m.rowRight).toBeLessThanOrEqual(m.right + 0.5);
+    // The row's midpoint sits at the card's content midpoint.
+    const rowCenter = (m.rowLeft + m.rowRight) / 2;
+    const cardCenter = (m.left + m.right) / 2;
+    expect(Math.abs(rowCenter - cardCenter)).toBeLessThanOrEqual(2);
+  });
+}
+
 test("Extra Principal hides PMI avoided when the PMI cutoff is unchanged (Req 9.2)", async ({
   page,
 }) => {

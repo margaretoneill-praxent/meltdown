@@ -73,7 +73,7 @@ describe("App keyboard operability (Req 3.7)", () => {
       idx(/loan name/i),
       idx(/current loan balance/i),
       idx(/^total monthly payment/i),
-      idx(/reference month/i),
+      idx(/start month for the new payment/i),
       idx(/clear all inputs/i),
       idx(/^Extra Principal$/),
       idx(/extra principal per month/i),
@@ -124,7 +124,7 @@ describe("App keyboard operability (Req 3.7)", () => {
     for (const el of interactive) {
       expect(el, el.outerHTML).toHaveAccessibleName();
     }
-    // The reference month is one text field plus a named calendar button.
+    // The Start Month is one text field plus a named calendar button.
     expect(document.querySelector('input[type="month"]')).toBeNull();
     expect(
       screen.getByRole("button", { name: "Choose month and year" }),

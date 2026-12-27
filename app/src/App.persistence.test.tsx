@@ -7,6 +7,9 @@ beforeEach(() => {
   window.localStorage.clear();
 });
 
+const START_LABEL = "Start month for the new payment";
+const NOW = () => new Date(2031, 3, 15);
+
 function stored(): Record<string, unknown> | null {
   const raw = window.localStorage.getItem(STORAGE_KEY);
   return raw === null ? null : JSON.parse(raw);
@@ -32,9 +35,42 @@ describe("App persistence wiring (Req 1.2, 1.3)", () => {
     expect(screen.getByLabelText(/Annual interest rate/)).toHaveValue("5.125%");
   });
 
-  it("writes nothing on a fresh load with no saved inputs (Req 2.6)", () => {
-    render(<App />);
+  it("writes nothing on a fresh load with no saved inputs, even though the Start Month is prefilled (Req 2.6, 2.9)", () => {
+    render(<App now={NOW} />);
+    expect(screen.getByLabelText(START_LABEL)).toHaveValue("04/2031");
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it("prefills the Start Month with the injected current month and year (Req 2.9)", () => {
+    render(<App now={NOW} />);
+    expect(screen.getByLabelText(START_LABEL)).toHaveValue("04/2031");
+  });
+
+  it("restores a saved Start Month over the prefill (Req 1.2, 2.9)", () => {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ startMonth: { month: 9, year: 2029 } }),
+    );
+    render(<App now={NOW} />);
+    expect(screen.getByLabelText(START_LABEL)).toHaveValue("09/2029");
+  });
+
+  it("restores a Start Month saved under the legacy `reference` key (Req 1.2, 2.9)", () => {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ reference: { month: 11, year: 2028 } }),
+    );
+    render(<App now={NOW} />);
+    expect(screen.getByLabelText(START_LABEL)).toHaveValue("11/2028");
+  });
+
+  it("persists a changed Start Month (Req 1.3, 2.9)", async () => {
+    const user = userEvent.setup();
+    render(<App now={NOW} />);
+    const field = screen.getByLabelText(START_LABEL);
+    await user.clear(field);
+    await user.type(field, "062030");
+    expect(stored()).toMatchObject({ startMonth: { month: 6, year: 2030 } });
   });
   it("restores tab amounts held in storage (Req 1.2)", () => {
     window.localStorage.setItem(
@@ -85,6 +121,21 @@ describe("App Clear/Reset (Req 2.6)", () => {
 
     expect(screen.getByLabelText(/Current loan balance/)).toHaveValue("");
     expect(screen.getByLabelText(/Monthly escrow/)).toHaveValue("");
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it("restores the Start Month to the current month, not empty, and clears storage (Req 2.6, 2.9)", async () => {
+    const user = userEvent.setup();
+    render(<App now={NOW} />);
+    const field = screen.getByLabelText(START_LABEL);
+    await user.clear(field);
+    await user.type(field, "062030");
+    expect(field).toHaveValue("06/2030");
+    expect(stored()).not.toBeNull();
+
+    await user.click(screen.getByRole("button", { name: /clear all inputs/i }));
+
+    expect(screen.getByLabelText(START_LABEL)).toHaveValue("04/2031");
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 });

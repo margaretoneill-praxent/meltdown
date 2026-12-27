@@ -13,6 +13,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 - **Meltdown App**: The single-page React application delivered by this project, including its UI and client-side logic.
 - **Meltdown Repository**: The git repository containing the Meltdown App, the Component Library, spec artifacts, steering files, tests, and tooling configuration. Its primary branch is `main`.
 - **Amortization Engine**: The pure client-side calculation module that schedules payments, applies extra principal and lump sums, rounds interest, and produces payoff results.
+- **Start Month**: The month and year of the first payment that includes the new amount (the first extra principal payment, or the month the lump sum is applied). Payoff dates are counted forward from it, and the app passes it to the Amortization Engine as the reference month and year.
 - **Penny**: The integer unit of money used internally. One penny equals one cent; all monetary amounts are stored and computed as integer pennies unless displayed.
 - **Component Library**: The workspace-internal package in which shared UI components are built and tested before being imported into the Meltdown App.
 - **Storybook**: The component development environment used to display, interact with, and test Component Library components.
@@ -68,7 +69,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 2.1 THE Meltdown App SHALL render the Shared Inputs Panel above and outside the Tabbed Tool Switcher.
 
-2.2 THE Shared Inputs Panel SHALL provide fields for: optional loan name, current loan balance (required), total monthly payment (required), monthly escrow amount (optional), monthly PMI amount (optional), annual interest rate (required), optional Original Home Value, optional Loan Term Months, and an optional reference month and year for converting payment counts into calendar payoff dates.
+2.2 THE Shared Inputs Panel SHALL provide fields for: optional loan name, current loan balance (required), total monthly payment (required), monthly escrow amount (optional), monthly PMI amount (optional), annual interest rate (required), optional Original Home Value, optional Loan Term Months, and the Start Month.
 
 2.3 THE Tabbed Tool Switcher SHALL present exactly two tabs: Extra Principal and Lump Sum.
 
@@ -82,7 +83,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 2.8 WHEN the app loads before the Calculate Button is first activated, THEN THE Meltdown App SHALL display an empty-state prompt in place of results.
 
-2.9 WHEN no reference month and year has been entered, THE Meltdown App SHALL supply the current month and year as the default reference passed to the Amortization Engine.
+2.9 THE Shared Inputs Panel SHALL present the Start Month under a section titled "Start date", with the field labeled "Start month for the new payment" and help text explaining that it is the month the extra principal or lump sum begins and that payoff dates are counted from it; the field SHALL be prefilled with the current month and year whenever no Start Month has been saved, SHALL be reset to the current month and year by the Clear/Reset control, and, if the user empties it, SHALL fall back to the current month and year when results are calculated.
 
 2.10 THE Shared Inputs Panel SHALL label the total monthly payment field as "Total monthly payment (principal, interest, escrow, PMI)" and label the escrow and PMI fields as optional breakdowns of that total, so users clearly understand what each field represents.
 
@@ -120,7 +121,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 3.14 WHEN an interactive control receives keyboard focus, THE Component Library SHALL show exactly one solid focus ring in palette colors, offset from the control's border.
 
-3.15 THE Payoff Chart SHALL plot monthly balance points connected by straight line segments, end the accelerated line at its payoff month with a visible payoff dot and no text label inside the plot (the payoff month and year appear in the legend entry instead, for example "Accelerated, paid off Jun 2051", so payoff text never overlaps the lines), label the balance axis with compact currency values (for example `$240K`), place axis titles so they never overlap tick labels (the balance axis title sits above the axis, unrotated), keep horizontal-axis tick labels from overlapping vertical-axis tick labels where the axes meet, center the legend horizontally under the plot area rather than the whole chart box, use solid gridlines, render its legend and labels in the Brand Fonts at a readable size, leave no unused vertical space below the plot, and report zero automated accessibility violations in Storybook.
+3.15 THE Payoff Chart SHALL plot monthly balance points connected by straight line segments, end the accelerated line at its payoff month with a visible payoff dot and no text label inside the plot (the payoff month and year appear in the legend entry instead, for example "Accelerated, paid off Jun 2051", so payoff text never overlaps the lines), label the balance axis with compact currency values (for example `$240K`), place axis titles so they never overlap tick labels (the balance axis title sits above the axis, unrotated), keep horizontal-axis tick labels from overlapping vertical-axis tick labels where the axes meet, center the legend horizontally across the full width of the chart card at every viewport width, with each legend entry kept inside the card's padding, use solid gridlines, render its legend and labels in the Brand Fonts at a readable size, leave no unused vertical space below the plot, and report zero automated accessibility violations in Storybook.
 
 3.16 WHEN results show the number of fewer payments, THE Meltdown App SHALL show the payment count (for example "137 fewer payments") at the result figure size and the years-and-months equivalent (for example "11 years, 5 months") on its own line below in body text, so the figure never wraps onto more than one line at 360 pixels wide. The result figure size SHALL scale down fluidly on viewports narrower than the small breakpoint so result figures fit inside the panel's normal padding without overflowing into it.
 

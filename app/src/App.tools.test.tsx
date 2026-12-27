@@ -121,7 +121,18 @@ describe("App Calculate (Req 9.4, 9.5, 2.8)", () => {
     expect(screen.queryByText(/enter your mortgage details/i)).toBeNull();
   });
 
-  it("defaults the payoff date to the current month when no reference is set (Req 2.9)", async () => {
+  it("falls back to the current month when the Start Month is emptied (Req 2.9)", async () => {
+    const user = userEvent.setup();
+    render(<App now={() => new Date(2031, 3, 15)} />);
+    await fillValid(user);
+    await user.clear(screen.getByLabelText("Start month for the new payment"));
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    // Baseline pays off in 4 payments, the first in the injected month (Apr 2031).
+    expect(screen.getByTestId("payoff-date")).toHaveTextContent(
+      "Payoff: July 2031",
+    );
+  });
+  it("counts the payoff date from the prefilled current month (Req 2.9)", async () => {
     const user = userEvent.setup();
     render(<App />);
     await fillValid(user);

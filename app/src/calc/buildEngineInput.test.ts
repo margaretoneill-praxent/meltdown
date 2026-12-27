@@ -76,16 +76,16 @@ describe("buildEngineInput", () => {
     expect(r.ok && r.input.rateTenThousandths).toBe(0);
   });
 
-  it("defaults the reference to the injected current month and year (Req 2.9)", () => {
+  it("falls back to the injected current month and year (Req 2.9)", () => {
     const r = buildEngineInput(valid, "extra", NOW);
     expect(r.ok && [r.input.referenceMonth, r.input.referenceYear]).toEqual([
       7, 2025,
     ]);
   });
 
-  it("uses an entered reference month and year over the default (Req 2.9)", () => {
+  it("uses an entered Start Month over the default (Req 2.9)", () => {
     const r = buildEngineInput(
-      { ...valid, reference: { month: 2, year: 2030 } },
+      { ...valid, startMonth: { month: 2, year: 2030 } },
       "extra",
       NOW,
     );

@@ -12,7 +12,7 @@ const LABELS = [
   "Monthly PMI (mortgage insurance), optional, included in total payment",
   "Original home value (optional)",
   "Loan term in months (optional)",
-  "Reference month and year (optional)",
+  "Start month for the new payment",
 ];
 
 test.beforeEach(async ({ page }) => {

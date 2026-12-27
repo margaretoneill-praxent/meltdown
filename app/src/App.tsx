@@ -1,5 +1,5 @@
 import "./App.css";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { buildSchedule } from "@meltdown/engine";
 import type { EngineOkResult, Row } from "@meltdown/engine";
 import { Button, TabbedToolSwitcher, YetiMascot } from "@meltdown/ui";
@@ -10,7 +10,7 @@ import { ExtraPrincipalTool } from "./components/ExtraPrincipalTool";
 import { LumpSumTool } from "./components/LumpSumTool";
 import { ResultDisplay } from "./components/ResultDisplay";
 import { SharedInputsPanel } from "./components/SharedInputsPanel";
-import { initialState, useMortgageInputs } from "./state/mortgageInputs";
+import { createInitialState, useMortgageInputs } from "./state/mortgageInputs";
 import type { MortgageInputs } from "./state/mortgageInputs";
 import { clearInputs, loadInputs, saveInputs } from "./state/persistence";
 
@@ -41,33 +41,49 @@ interface Calculation {
   outcome: Outcome;
 }
 
-export function App() {
-  // Load persisted inputs once, as the initial state (Req 1.2).
-  // With nothing saved the seed is `initialState` itself, so the pristine-state
-  // check below skips the write and storage stays empty (Req 2.6).
-  const [seed] = useState(() => {
-    const saved = loadInputs();
-    return saved ? { ...initialState, ...saved } : initialState;
-  });
-  const { inputs, setField, reset } = useMortgageInputs(seed);
+export interface AppProps {
+  /** Clock for the Start Month prefill and fallback; tests inject a fixed date. */
+  now?: () => Date;
+}
 
-  // Persist every change to localStorage only (Req 1.3). The pristine initial
-  // state is not written, so Clear/Reset leaves storage empty (Req 2.6).
+const systemNow = () => new Date();
+
+export function App({ now = systemNow }: AppProps = {}) {
+  // The untouched state: empty inputs with the Start Month prefilled to the
+  // current month (Req 2.9). The ref lets the effect below tell it apart from
+  // edited state by identity.
+  // Load persisted inputs once, as the initial state (Req 1.2). With nothing
+  // saved the seed is the pristine object itself, so the check below skips the
+  // write and storage stays empty (Req 2.6).
+  const [boot] = useState(() => {
+    const fresh = createInitialState(now());
+    const saved = loadInputs();
+    return { fresh, seed: saved ? { ...fresh, ...saved } : fresh };
+  });
+  const pristine = useRef(boot.fresh);
+  const { inputs, setField, resetTo } = useMortgageInputs(boot.seed);
+
+  // Persist every change to localStorage only (Req 1.3). The pristine state is
+  // not written, so a fresh load and Clear/Reset leave storage empty (Req 2.6).
   useEffect(() => {
-    if (inputs !== initialState) saveInputs(inputs);
+    if (inputs !== pristine.current) saveInputs(inputs);
   }, [inputs]);
 
+  // Reset empties everything but restores the Start Month to the current
+  // month (Req 2.6, 2.9).
   const handleReset = useCallback(() => {
-    reset();
+    const fresh = createInitialState(now());
+    pristine.current = fresh;
+    resetTo(fresh);
     clearInputs();
-  }, [reset]);
+  }, [resetTo, now]);
 
   const [activeTab, setActiveTab] = useState<ActiveTool>("extra");
   const [calculation, setCalculation] = useState<Calculation | null>(null);
 
   // Recalculate only on Calculate (Req 9.5); the engine call is pure.
   const handleCalculate = useCallback(() => {
-    const built = buildEngineInput(inputs, activeTab, new Date());
+    const built = buildEngineInput(inputs, activeTab, now());
     let outcome: Outcome;
     if (!built.ok) {
       outcome = { kind: "invalid", problems: built.problems };
@@ -92,7 +108,7 @@ export function App() {
       }
     }
     setCalculation({ inputs, tool: activeTab, outcome });
-  }, [inputs, activeTab]);
+  }, [inputs, activeTab, now]);
 
   const current =
     calculation &&

@@ -63,7 +63,7 @@ const full: MortgageInputs = {
   ratePercentScaled: 51250,
   originalHomeValuePennies: 30000000,
   loanTermMonths: 360,
-  reference: { month: 3, year: 2026 },
+  startMonth: { month: 3, year: 2026 },
   extraPrincipalPennies: 10000,
   lumpSumPennies: 500000,
 };
@@ -148,7 +148,7 @@ describe("loaded payload is validated field by field (Req 1.2, 14.3)", () => {
       balancePennies: "250000",
       totalPaymentPennies: 180050,
       loanTermMonths: "360",
-      reference: "03/2026",
+      startMonth: "03/2026",
     });
     expect(loaded).toEqual({ totalPaymentPennies: 180050 });
   });
@@ -163,13 +163,31 @@ describe("loaded payload is validated field by field (Req 1.2, 14.3)", () => {
     expect(loaded).toEqual({ pmiPennies: 7500 });
   });
 
-  it("drops out-of-range rate, term, and reference values (Req 1.2)", () => {
+  it("drops out-of-range rate, term, and Start Month values (Req 1.2)", () => {
     const loaded = loadRaw({
       ratePercentScaled: 300001,
       loanTermMonths: 601,
-      reference: { month: 13, year: 2026 },
+      startMonth: { month: 13, year: 2026 },
     });
     expect(loaded).toEqual({});
+  });
+  it("loads a previously saved legacy `reference` key as the Start Month (Req 1.2, 2.9)", () => {
+    const loaded = loadRaw({ reference: { month: 7, year: 2028 } });
+    expect(loaded).toEqual({ startMonth: { month: 7, year: 2028 } });
+  });
+  it("prefers `startMonth` over a legacy `reference` key (Req 2.9)", () => {
+    const loaded = loadRaw({
+      startMonth: { month: 2, year: 2031 },
+      reference: { month: 7, year: 2028 },
+    });
+    expect(loaded).toEqual({ startMonth: { month: 2, year: 2031 } });
+  });
+  it("saves the Start Month under `startMonth`, not the legacy key (Req 2.9, 14.3)", () => {
+    const storage = new MemoryStorage();
+    saveInputs(full, storage);
+    const payload = JSON.parse(storage.getItem(STORAGE_KEY) ?? "{}");
+    expect(payload.startMonth).toEqual({ month: 3, year: 2026 });
+    expect(payload).not.toHaveProperty("reference");
   });
 
   it("drops unknown fields (Req 14.3)", () => {

@@ -36,11 +36,9 @@ describe("SharedInputsPanel fields (Req 2.2)", () => {
     ]) {
       expect(screen.getByLabelText(name)).toBeInTheDocument();
     }
-    const reference = screen.getByLabelText(
-      "Reference month and year (optional)",
-    );
-    expect(reference).toHaveAttribute("type", "text");
-    expect(reference).toHaveAttribute("placeholder", "MM/YYYY");
+    const startMonth = screen.getByLabelText("Start month for the new payment");
+    expect(startMonth).toHaveAttribute("type", "text");
+    expect(startMonth).toHaveAttribute("placeholder", "MM/YYYY");
     expect(
       screen.getByRole("button", { name: "Choose month and year" }),
     ).toBeInTheDocument();
@@ -90,10 +88,33 @@ describe("SharedInputsPanel labels (Req 2.10)", () => {
     ).toBeInTheDocument();
   });
 
-  it("explains home value and term are only used for PMI and the reference defaults to this month (Req 2.2, 2.9)", () => {
+  it("explains home value and term are only used for PMI (Req 2.2)", () => {
     render(<Harness />);
     expect(screen.getByText(/only used for PMI/i)).toBeInTheDocument();
-    expect(screen.getByText(/defaults to this month/i)).toBeInTheDocument();
+  });
+
+  it("titles the section 'Start date' with the Start Month label and help text (Req 2.9)", () => {
+    render(<Harness />);
+    const legend = screen.getByText("Start date");
+    expect(legend.tagName).toBe("LEGEND");
+    const field = screen.getByLabelText("Start month for the new payment");
+    expect(field).not.toBeRequired();
+    expect(
+      screen.getByText(
+        "The month your extra principal or lump sum starts. Payoff dates are counted from this month.",
+      ),
+    ).toBeInTheDocument();
+    // Always filled, so no optional marker on the label (Req 2.9).
+    const label = document.querySelector(`label[for="${field.id}"]`);
+    expect(label?.textContent).toBe("Start month for the new payment");
+  });
+
+  it("no longer shows 'Payoff date' or 'Reference month' wording in the panel (Req 2.9)", () => {
+    render(<Harness />);
+    expect(screen.queryByText(/payoff date \(optional\)/i)).toBeNull();
+    expect(screen.queryByText("Payoff date")).not.toBeInTheDocument();
+    expect(screen.queryByText(/reference month/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/reference month/i)).not.toBeInTheDocument();
   });
 });
 
@@ -123,14 +144,14 @@ describe("SharedInputsPanel shared state wiring (Req 2.5)", () => {
     });
   });
 
-  it("emits a reference month (Req 2.2) and year from the picker", async () => {
+  it("emits a Start Month (Req 2.2) and year from the picker", async () => {
     const user = userEvent.setup();
     render(<Harness />);
     await user.type(
-      screen.getByLabelText("Reference month and year (optional)"),
+      screen.getByLabelText("Start month for the new payment"),
       "032026",
     );
-    expect(stateOf().reference).toEqual({ month: 3, year: 2026 });
+    expect(stateOf().startMonth).toEqual({ month: 3, year: 2026 });
   });
 
   it("shows an error and emits null (Req 2.2) for a loan term outside 1 to 600", async () => {

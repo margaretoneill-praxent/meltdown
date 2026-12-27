@@ -1,5 +1,5 @@
 import { initialState } from "./mortgageInputs";
-import type { MortgageInputs, ReferenceMonth } from "./mortgageInputs";
+import type { MortgageInputs, StartMonth } from "./mortgageInputs";
 
 /** The single localStorage key holding the scrubbed inputs payload (Req 1.3). */
 export const STORAGE_KEY = "meltdown:inputs";
@@ -30,7 +30,7 @@ function isMoney(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 }
 
-function isReference(value: unknown): value is ReferenceMonth {
+function isStartMonth(value: unknown): value is StartMonth {
   if (typeof value !== "object" || value === null) return false;
   const { month, year } = value as Record<string, unknown>;
   return (
@@ -60,9 +60,9 @@ export function scrubForStorage(
       if (typeof name === "string" && !hasAccountNumberLikeDigits(name)) {
         out.loanName = name.slice(0, MAX_LOAN_NAME_LENGTH);
       }
-    } else if (key === "reference") {
-      out.reference = isReference(inputs.reference)
-        ? { month: inputs.reference.month, year: inputs.reference.year }
+    } else if (key === "startMonth") {
+      out.startMonth = isStartMonth(inputs.startMonth)
+        ? { month: inputs.startMonth.month, year: inputs.startMonth.year }
         : null;
     } else {
       (out as Record<string, unknown>)[key] = inputs[key] ?? null;
@@ -102,11 +102,14 @@ function validate(raw: unknown): Partial<MortgageInputs> {
   ) {
     result.loanTermMonths = term;
   }
-  if (isReference(data.reference)) {
-    result.reference = {
-      month: data.reference.month,
-      year: data.reference.year,
-    };
+  // `reference` is the legacy key for the Start Month; `startMonth` wins (Req 2.9).
+  const savedStart = isStartMonth(data.startMonth)
+    ? data.startMonth
+    : isStartMonth(data.reference)
+      ? data.reference
+      : null;
+  if (savedStart) {
+    result.startMonth = { month: savedStart.month, year: savedStart.year };
   }
   return result;
 }
