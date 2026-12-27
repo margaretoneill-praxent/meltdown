@@ -133,3 +133,38 @@ test("the estimates disclaimer is visible on load (Req 15.1)", async ({
   await expect(footer).toContainText(/estimates/i);
   await expect(footer).toContainText(/lender or servicer/i);
 });
+
+test("every aria-describedby token refers to an existing element (Req 3.7, 2.9)", async ({
+  page,
+}) => {
+  const missing = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll("[aria-describedby]")) {
+      const tokens = (el.getAttribute("aria-describedby") ?? "")
+        .split(" ")
+        .filter(Boolean);
+      for (const token of tokens) {
+        if (!document.getElementById(token)) out.push(token);
+      }
+    }
+    return out;
+  });
+  expect(missing).toEqual([]);
+});
+
+test("every help paragraph in the inputs panel is referenced by a field (Req 3.7, 2.9)", async ({
+  page,
+}) => {
+  const help = page.locator(
+    ".meltdown-shared-inputs .meltdown-shared-inputs__help",
+  );
+  const count = await help.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i += 1) {
+    const id = await help.nth(i).getAttribute("id");
+    expect(id).toBeTruthy();
+    await expect(
+      page.locator(`input[aria-describedby~="${id}"]`).first(),
+    ).toBeVisible();
+  }
+});

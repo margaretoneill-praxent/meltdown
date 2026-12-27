@@ -2,6 +2,7 @@ import { useId } from "react";
 import { formatMoneyLive } from "./liveFormat";
 import { formatMoney, parseMoney } from "./money";
 import { ErrorList } from "./ErrorList";
+import { joinDescribedBy } from "./describedBy";
 import { useMaskedInput } from "./useMaskedInput";
 import "./MoneyInput.css";
 
@@ -14,6 +15,8 @@ export interface MoneyInputProps {
   /** Extra error messages supplied by the consumer. */
   errors?: string[];
   id?: string;
+  /** Ids of help text elements that describe this field; listed before the error list. */
+  describedBy?: string;
 }
 
 const UNPARSEABLE_MESSAGE =
@@ -31,6 +34,7 @@ export function MoneyInput({
   onChange,
   errors = [],
   id,
+  describedBy,
 }: MoneyInputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
@@ -73,7 +77,10 @@ export function MoneyInput({
         required={required}
         aria-required={required ? "true" : undefined}
         aria-invalid={invalid ? "true" : "false"}
-        aria-describedby={invalid ? errorsId : undefined}
+        aria-describedby={joinDescribedBy(
+          describedBy,
+          invalid ? errorsId : undefined,
+        )}
       />
       <ErrorList id={errorsId} messages={messages} />
     </div>

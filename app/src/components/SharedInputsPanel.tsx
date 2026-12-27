@@ -131,6 +131,7 @@ export function SharedInputsPanel({
           label="Original home value (optional)"
           value={inputs.originalHomeValuePennies}
           onChange={(v) => onChange("originalHomeValuePennies", v)}
+          describedBy={pmiHelpId}
         />
         <LoanTermField
           label="Loan term in months (optional)"
@@ -153,6 +154,7 @@ export function SharedInputsPanel({
           label="Start month for the new payment"
           value={inputs.startMonth}
           onChange={(v) => onChange("startMonth", v)}
+          describedBy={startHelpId}
         />
       </fieldset>
       <div className="meltdown-shared-inputs__actions">

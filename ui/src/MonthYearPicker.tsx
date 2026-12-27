@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent } from "react";
 import { ErrorList } from "./ErrorList";
+import { joinDescribedBy } from "./describedBy";
 import { MonthYearPopover } from "./MonthYearPopover";
 import {
   MAX_YEAR,
@@ -24,6 +25,8 @@ export interface MonthYearPickerProps {
   id?: string;
   /** The date the popover opens on when the field is empty or invalid; defaults to the current date. */
   now?: Date;
+  /** Ids of help text elements that describe the text field; listed before the error list. */
+  describedBy?: string;
 }
 
 const ERROR_MESSAGE = `Enter a month from 1 to 12 and a year from ${MIN_YEAR} to ${MAX_YEAR}, as MM/YYYY.`;
@@ -87,6 +90,7 @@ export function MonthYearPicker({
   onChange,
   id,
   now,
+  describedBy,
 }: MonthYearPickerProps) {
   const generatedId = useId();
   const baseId = id ?? generatedId;
@@ -200,7 +204,10 @@ export function MonthYearPicker({
           autoComplete="off"
           placeholder="MM/YYYY"
           aria-invalid={invalid ? "true" : undefined}
-          aria-describedby={invalid ? errorId : undefined}
+          aria-describedby={joinDescribedBy(
+            describedBy,
+            invalid ? errorId : undefined,
+          )}
         />
         <button
           type="button"
