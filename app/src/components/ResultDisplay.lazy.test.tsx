@@ -34,6 +34,7 @@ describe("ResultDisplay lazy chart (Req 3.6, 1.1, 1.4)", () => {
         tool="extra"
         amountPennies={10000}
         pmiPennies={0}
+        pmiCutoffKnown={true}
         showEmptyState={false}
       />,
     );

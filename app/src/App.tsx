@@ -194,6 +194,10 @@ export function App({ now = systemNow }: AppProps = {}) {
                 : inputs.lumpSumPennies) ?? 0
             }
             pmiPennies={inputs.pmiPennies ?? 0}
+            pmiCutoffKnown={
+              inputs.originalHomeValuePennies != null ||
+              inputs.loanTermMonths != null
+            }
             showEmptyState={current === null}
           />
         </section>

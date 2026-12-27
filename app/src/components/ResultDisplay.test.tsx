@@ -29,6 +29,7 @@ function renderDisplay(
     tool: "extra",
     amountPennies: 10000,
     pmiPennies: 0,
+    pmiCutoffKnown: true,
     showEmptyState: result === null,
     ...extra,
   };
@@ -220,6 +221,7 @@ describe("ResultDisplay live region (Req 3.10)", () => {
         tool="extra"
         amountPennies={10000}
         pmiPennies={0}
+        pmiCutoffKnown={true}
         showEmptyState={false}
       />,
     );
@@ -238,5 +240,174 @@ describe("ResultDisplay live region (Req 3.10)", () => {
     expect(screen.getByTestId("results-live")).toHaveTextContent(
       "With a $800.00 lump sum you save $12.44 in interest and pay off in February 2030.",
     );
+  });
+});
+
+// Hand-checkable PMI fixture shared with engine/src/pmiRequest.test.ts:
+// $1,200.00 at 1% per month, $400.00 P&I, November 2024, PMI $100.00.
+// Baseline end balances: 81200, 42012, 2432, 0.
+const PMI_BASE: EngineInput = {
+  ...BASE,
+  rateTenThousandths: 120000,
+  pmiPennies: 10000,
+  referenceMonth: 11,
+  referenceYear: 2024,
+};
+
+function runPmi(overrides: Partial<EngineInput>): EngineOkResult {
+  return run({ ...PMI_BASE, ...overrides });
+}
+
+function baselineFor(overrides: Partial<EngineInput>) {
+  const r = buildSchedule({
+    ...PMI_BASE,
+    ...overrides,
+    extraPrincipalPennies: 0,
+    lumpSumPennies: 0,
+  });
+  if (!r.ok) throw new Error("fixture must be payable");
+  return r.schedule;
+}
+
+describe("ResultDisplay accelerated PMI request date (Req 11.4)", () => {
+  it("shows the earlier date with 1 month sooner for extra principal (Req 11.4)", () => {
+    // Home 90000: baseline request Dec 2024 (index 2), accelerated Nov 2024 (index 1).
+    const over = {
+      originalHomeValuePennies: 90000,
+      extraPrincipalPennies: 10000,
+    };
+    const result = runPmi(over);
+    renderDisplay(result, {
+      pmiPennies: 10000,
+      baselineSchedule: baselineFor(over),
+    });
+    expect(
+      screen.getByTestId("pmi-accelerated-request-date"),
+    ).toHaveTextContent(
+      "With your extra payments, you can ask your servicer to cancel PMI starting November 2024, 1 month sooner than your original schedule.",
+    );
+    expect(screen.getByTestId("pmi-request-date")).toHaveTextContent(
+      "starting December 2024",
+    );
+  });
+
+  it("uses lump sum wording and plural months (Req 11.4, 10.3)", () => {
+    // Home 50000: baseline request index 3 (Jan 2025), accelerated index 1 (Nov 2024).
+    const over = {
+      originalHomeValuePennies: 50000,
+      lumpSumPennies: 50000,
+    };
+    const result = runPmi(over);
+    renderDisplay(result, {
+      tool: "lump",
+      amountPennies: 50000,
+      pmiPennies: 10000,
+    });
+    expect(
+      screen.getByTestId("pmi-accelerated-request-date"),
+    ).toHaveTextContent(
+      "With your lump sum, you can ask your servicer to cancel PMI starting November 2024, 2 months sooner than your original schedule.",
+    );
+  });
+
+  it("shows only the baseline request line when the dates are equal (Req 11.4)", () => {
+    // Home 101500: both schedules reach 80% in month 1.
+    const result = runPmi({
+      originalHomeValuePennies: 101500,
+      lumpSumPennies: 50000,
+    });
+    expect(result.acceleratedPmiRequestIndex).toBe(1);
+    expect(result.pmiRequestMonth).toBe(result.acceleratedPmiRequestMonth);
+    renderDisplay(result, { tool: "lump", pmiPennies: 10000 });
+    expect(screen.getByTestId("pmi-request-date")).toBeVisible();
+    expect(screen.queryByTestId("pmi-accelerated-request-date")).toBeNull();
+  });
+
+  it("keeps the automatic termination line (Req 11.4, 11.1)", () => {
+    const result = runPmi({
+      originalHomeValuePennies: 90000,
+      loanTermMonths: 2,
+      extraPrincipalPennies: 10000,
+    });
+    renderDisplay(result, { pmiPennies: 10000 });
+    expect(screen.getByTestId("pmi-auto-termination")).toBeVisible();
+  });
+
+  it("hides the accelerated line when PMI is zero in the UI (Req 11.2, 11.4)", () => {
+    const result = runPmi({
+      originalHomeValuePennies: 90000,
+      extraPrincipalPennies: 10000,
+    });
+    renderDisplay(result, { pmiPennies: 0 });
+    expect(screen.queryByTestId("pmi-accelerated-request-date")).toBeNull();
+  });
+});
+
+describe("ResultDisplay PMI avoidable by request (Req 11.5)", () => {
+  it("shows a separate labeled figure and the servicer note when above zero (Req 11.5)", () => {
+    // Accelerated request index 1; the 78% automatic cutoff falls after
+    // month 2, so only row 2 still charges $100.00.
+    const result = runPmi({
+      originalHomeValuePennies: 90000,
+      extraPrincipalPennies: 10000,
+    });
+    expect(result.pmiAvoidableByRequestPennies).toBe(10000);
+    renderDisplay(result, { pmiPennies: 10000 });
+    const figure = screen.getByTestId("pmi-avoidable-by-request");
+    expect(figure).toHaveTextContent("$100.00");
+    expect(
+      screen.getByText("PMI you could avoid by requesting cancellation"),
+    ).toBeVisible();
+    expect(figure.closest("dl")).not.toBeNull();
+    expect(screen.getByTestId("pmi-avoidable-note")).toHaveTextContent(
+      "Cancellation requires a written request to your servicer and the servicer's approval.",
+    );
+    // A separate figure: it never reuses the PMI Avoided test id.
+    expect(figure).not.toHaveAttribute("data-testid", "pmi-avoided");
+  });
+
+  it("is absent when the amount is zero (Req 11.5)", () => {
+    // A 2-month term stops PMI after month 1, so nothing is left to avoid.
+    const result = runPmi({
+      originalHomeValuePennies: 101500,
+      lumpSumPennies: 50000,
+      loanTermMonths: 2,
+    });
+    expect(result.pmiAvoidableByRequestPennies).toBe(0);
+    renderDisplay(result, { tool: "lump", pmiPennies: 10000 });
+    expect(screen.queryByTestId("pmi-avoidable-by-request")).toBeNull();
+    expect(screen.queryByTestId("pmi-avoidable-note")).toBeNull();
+  });
+});
+
+describe("ResultDisplay without a PMI cutoff (Req 11.6, 9.2, 10.3)", () => {
+  it("hides PMI Avoided and shows the add-home-value note (Req 11.6)", () => {
+    const result = runPmi({ extraPrincipalPennies: 10000 });
+    expect(result.pmiAvoidedPennies).toBeGreaterThan(0);
+    renderDisplay(result, { pmiPennies: 10000, pmiCutoffKnown: false });
+    expect(screen.queryByTestId("pmi-avoided")).toBeNull();
+    expect(screen.getByTestId("pmi-cutoff-note")).toHaveTextContent(
+      "Add your original home value to see how much PMI you could save.",
+    );
+    expect(screen.getByTestId("results-live").textContent).not.toMatch(/PMI/);
+  });
+
+  it("keeps PMI Avoided when only a loan term is known (Req 9.2)", () => {
+    // Term 8 puts the automatic cutoff at month 4, so the 3-payment
+    // accelerated schedule skips one PMI payment.
+    const result = runPmi({ extraPrincipalPennies: 10000, loanTermMonths: 8 });
+    expect(result.pmiAvoidedPennies).toBeGreaterThan(0);
+    renderDisplay(result, { pmiPennies: 10000, pmiCutoffKnown: true });
+    expect(screen.queryByTestId("pmi-cutoff-note")).toBeNull();
+    expect(screen.getByTestId("pmi-avoided")).toBeVisible();
+  });
+
+  it("shows no note when PMI is zero (Req 11.6)", () => {
+    renderDisplay(run({ extraPrincipalPennies: 10000 }), {
+      pmiPennies: 0,
+      pmiCutoffKnown: false,
+    });
+    expect(screen.queryByTestId("pmi-cutoff-note")).toBeNull();
+    expect(screen.queryByTestId("pmi-avoided")).toBeNull();
   });
 });

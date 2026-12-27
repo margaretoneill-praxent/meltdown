@@ -22,6 +22,7 @@ export interface Scenario {
   escrow?: number;
   pmi?: number;
   homeValue?: number;
+  loanTermMonths?: number;
   refMonth: number;
   refYear: number;
 }
@@ -69,6 +70,7 @@ export function engineInputFor(
   if (s.homeValue !== undefined) {
     input.originalHomeValuePennies = s.homeValue * 100;
   }
+  if (s.loanTermMonths !== undefined) input.loanTermMonths = s.loanTermMonths;
   if (tool === "extra") input.extraPrincipalPennies = amountDollars * 100;
   else input.lumpSumPennies = amountDollars * 100;
   return input;
@@ -102,6 +104,9 @@ export async function fillShared(page: Page, s: Scenario): Promise<void> {
   }
   if (s.homeValue !== undefined) {
     await page.getByLabel(/Original home value/).fill(String(s.homeValue));
+  }
+  if (s.loanTermMonths !== undefined) {
+    await page.getByLabel(/Loan term in months/).fill(String(s.loanTermMonths));
   }
   await page
     .getByLabel(START_MONTH_LABEL, { exact: true })

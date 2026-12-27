@@ -32,7 +32,15 @@ async function expectResults(
   await expect(page.getByTestId("interest-saved")).toHaveText(
     usd(expected.interestSavedPennies),
   );
-  if (expected.pmiAvoidedPennies > 0) {
+  // Without a PMI cutoff the figure would overstate savings, so it is hidden (Req 11.6).
+  const cutoffKnown =
+    !scenario.pmi ||
+    scenario.homeValue !== undefined ||
+    scenario.loanTermMonths !== undefined;
+  if (!cutoffKnown) {
+    await expect(page.getByTestId("pmi-avoided")).toHaveCount(0);
+    await expect(page.getByTestId("pmi-cutoff-note")).toBeVisible();
+  } else if (expected.pmiAvoidedPennies > 0) {
     await expect(page.getByTestId("pmi-avoided")).toHaveText(
       usd(expected.pmiAvoidedPennies),
     );

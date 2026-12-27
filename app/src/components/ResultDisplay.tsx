@@ -27,7 +27,23 @@ export interface ResultDisplayProps {
   amountPennies: number;
   /** Monthly PMI the user entered; the PMI dates require it to be over zero (Req 11.2). */
   pmiPennies: number;
+  /**
+   * True when an Original Home Value or Loan Term Months was entered, so the
+   * engine had a PMI cutoff. Without one, PMI Avoided overstates savings and is
+   * hidden (Req 11.6).
+   */
+  pmiCutoffKnown: boolean;
   showEmptyState: boolean;
+}
+
+/** Whole months from one calendar month to a later one. */
+function monthsBetween(
+  fromMonth: number,
+  fromYear: number,
+  toMonth: number,
+  toYear: number,
+): number {
+  return (toYear - fromYear) * 12 + (toMonth - fromMonth);
 }
 
 /** One-sentence summary announced by the live region (Req 3.10). */
@@ -57,12 +73,29 @@ export function ResultDisplay({
   tool,
   amountPennies,
   pmiPennies,
+  pmiCutoffKnown,
   showEmptyState,
 }: ResultDisplayProps) {
   const fewerDuration = result
     ? formatFewerPaymentsDuration(result.fewerPayments)
     : null;
   const showPmiDates = result !== null && pmiPennies > 0;
+  const showCutoffNote = showPmiDates && !pmiCutoffKnown;
+  // Both schedules start in the same month, so the index gap equals the
+  // calendar gap between the two request dates (Req 11.4).
+  const monthsSooner =
+    showPmiDates &&
+    result.pmiRequestMonth &&
+    result.pmiRequestYear &&
+    result.acceleratedPmiRequestMonth &&
+    result.acceleratedPmiRequestYear
+      ? monthsBetween(
+          result.acceleratedPmiRequestMonth,
+          result.acceleratedPmiRequestYear,
+          result.pmiRequestMonth,
+          result.pmiRequestYear,
+        )
+      : 0;
   return (
     <div className="meltdown-result-display">
       <p
@@ -90,7 +123,7 @@ export function ResultDisplay({
                 {formatMoney(result.interestSavedPennies)}
               </dd>
             </div>
-            {result.pmiAvoidedPennies > 0 ? (
+            {result.pmiAvoidedPennies > 0 && !showCutoffNote ? (
               <div>
                 <dt>PMI avoided</dt>
                 <dd
@@ -98,6 +131,24 @@ export function ResultDisplay({
                   className="meltdown-figure-highlight"
                 >
                   {formatMoney(result.pmiAvoidedPennies)}
+                </dd>
+              </div>
+            ) : null}
+            {result.pmiAvoidableByRequestPennies > 0 ? (
+              <div>
+                <dt>PMI you could avoid by requesting cancellation</dt>
+                <dd
+                  data-testid="pmi-avoidable-by-request"
+                  className="meltdown-figure-highlight"
+                >
+                  {formatMoney(result.pmiAvoidableByRequestPennies)}
+                </dd>
+                <dd
+                  data-testid="pmi-avoidable-note"
+                  className="meltdown-figure-detail"
+                >
+                  Cancellation requires a written request to your servicer and
+                  the servicer&apos;s approval.
                 </dd>
               </div>
             ) : null}
@@ -131,6 +182,22 @@ export function ResultDisplay({
               {formatMonthYear(result.pmiRequestMonth, result.pmiRequestYear)}.
             </p>
           ) : null}
+          {monthsSooner > 0 &&
+          result.acceleratedPmiRequestMonth &&
+          result.acceleratedPmiRequestYear ? (
+            <p data-testid="pmi-accelerated-request-date">
+              {tool === "extra"
+                ? "With your extra payments"
+                : "With your lump sum"}
+              , you can ask your servicer to cancel PMI starting{" "}
+              {formatMonthYear(
+                result.acceleratedPmiRequestMonth,
+                result.acceleratedPmiRequestYear,
+              )}
+              , {monthsSooner} {monthsSooner === 1 ? "month" : "months"} sooner
+              than your original schedule.
+            </p>
+          ) : null}
           {showPmiDates &&
           result.pmiAutoTerminationMonth &&
           result.pmiAutoTerminationYear ? (
@@ -141,6 +208,11 @@ export function ResultDisplay({
                 result.pmiAutoTerminationYear,
               )}
               .
+            </p>
+          ) : null}
+          {showCutoffNote ? (
+            <p data-testid="pmi-cutoff-note">
+              Add your original home value to see how much PMI you could save.
             </p>
           ) : null}
           <div data-testid="results-visuals-slot" className="meltdown-visuals">
