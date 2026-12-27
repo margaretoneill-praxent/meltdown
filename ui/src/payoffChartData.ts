@@ -71,7 +71,8 @@ export interface ChartPoint {
 export interface PayoffMarker {
   x: number;
   balancePennies: number;
-  label: string;
+  month: number;
+  year: number;
 }
 
 export interface ChartSeries {
@@ -88,7 +89,8 @@ function payoffMarker(rows: ChartRow[]): PayoffMarker | null {
   return {
     x: monthIndexOf(last),
     balancePennies: 0,
-    label: `Paid off ${formatMonthYear(last.calendarMonth, last.calendarYear)}`,
+    month: last.calendarMonth,
+    year: last.calendarYear,
   };
 }
 

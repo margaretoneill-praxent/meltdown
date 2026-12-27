@@ -2,7 +2,11 @@ import "./ResultDisplay.css";
 import { formatMoney, PayoffChart, YetiMascot } from "@meltdown/ui";
 import type { EngineOkResult, Row } from "@meltdown/engine";
 import type { ActiveTool } from "../calc/buildEngineInput";
-import { formatFewerPayments, formatMonthYear } from "../calc/formatResults";
+import {
+  formatFewerPayments,
+  formatFewerPaymentsDuration,
+  formatMonthYear,
+} from "../calc/formatResults";
 
 export interface ResultDisplayProps {
   /** Successful engine result, or null when there is nothing to show. */
@@ -46,6 +50,9 @@ export function ResultDisplay({
   pmiPennies,
   showEmptyState,
 }: ResultDisplayProps) {
+  const fewerDuration = result
+    ? formatFewerPaymentsDuration(result.fewerPayments)
+    : null;
   const showPmiDates = result !== null && pmiPennies > 0;
   return (
     <div className="meltdown-result-display">
@@ -87,9 +94,20 @@ export function ResultDisplay({
             ) : null}
             <div>
               <dt>Payments eliminated</dt>
-              <dd data-testid="fewer-payments">
+              <dd
+                data-testid="fewer-payments"
+                className="meltdown-figure-count"
+              >
                 {formatFewerPayments(result.fewerPayments)}
               </dd>
+              {fewerDuration ? (
+                <dd
+                  data-testid="fewer-payments-duration"
+                  className="meltdown-figure-detail"
+                >
+                  {fewerDuration}
+                </dd>
+              ) : null}
             </div>
             <div>
               <dt>Payoff date</dt>

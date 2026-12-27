@@ -80,8 +80,9 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
 - [x] 6.14 Product-owner review checkpoint: yeti mascot and favicons approved in Storybook and the browser tab. _Requirements: 3.5, 12.2_
 - [x] 6.15 Rework PayoffChart, tests and stories first: monthly points with straight segments, accelerated line ending at payoff with a marker, compact currency ticks, the balance-axis title above the axis and clear of tick labels, no overlap between the first year label and `$0` where the axes meet, the legend centered under the plot area, solid gridlines, Brand Font legend and labels at a readable size, no unused space below the plot, zero violations in the Storybook Accessibility panel, and the accessible yearly data table kept. _Requirements: 3.6, 3.15, 3.11, 3.12_
 - [x] 6.16 Product-owner review checkpoint: Payoff Chart approved in Storybook. _Requirements: 3.6, 3.15_
-- [-] 6.17 Integrate the approved components into the app: swap in Button and the new MonthYearPicker, apply the Brand Fonts, update app unit tests, Playwright specs, and Storybook snapshots for the new behavior, run every suite green, and commit through the pre-commit gate. _Requirements: 2.2, 4.6, 9.5, 16.8_
-- [~] 6.18 Product-owner review checkpoint: full app approved in the browser at 360px and 768px. _Requirements: 3.8, 3.11_
+- [x] 6.17 Integrate the approved components into the app: swap in Button and the new MonthYearPicker, apply the Brand Fonts, update app unit tests, Playwright specs, and Storybook snapshots for the new behavior, run every suite green, and commit through the pre-commit gate. _Requirements: 2.2, 4.6, 9.5, 16.8_
+- [-] 6.19 Apply the product owner's two final-review changes, tests first: (a) PayoffChart drops the in-plot "Paid off" text label, keeps the payoff dot, and puts the payoff month and year in the HTML legend entries ("Accelerated, paid off Jun 2051", "Baseline, paid off Mon YYYY"), with updated stories and snapshots; (b) ResultDisplay shows "137 fewer payments" at the figure size with "11 years, 5 months" on its own line below in body text; verify at 360px and 768px with screenshots that nothing overlaps or wraps. _Requirements: 3.15, 3.16, 9.3, 10.3_
+- [~] 6.18 Product-owner review checkpoint: full app approved in the browser at 360px and 768px, including the 6.19 chart legend and fewer-payments changes. _Requirements: 3.8, 3.11, 3.15, 3.16_
 
 ## Task Dependency Graph
 
@@ -144,8 +145,9 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
     { "id": 20, "tasks": ["6.15"] },
     { "id": 21, "tasks": ["6.16"] },
     { "id": 22, "tasks": ["6.17"] },
-    { "id": 23, "tasks": ["6.18"] },
-    { "id": 24, "tasks": ["5.2"] }
+    { "id": 23, "tasks": ["6.19"] },
+    { "id": 24, "tasks": ["6.18"] },
+    { "id": 25, "tasks": ["5.2"] }
   ]
 }
 ```
@@ -158,4 +160,5 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
 - The PMI Request Date (80% threshold) is computed by the engine and displayed conditionally by task 4.4 per Requirements 11.1–11.2.
 - The collaboration-log hooks and existing spec artifacts are already in place and are not duplicated as tasks.
 - Section 6 reworks the design library after the product owner rejected the first version. Each review checkpoint task (6.3, 6.5, 6.7, 6.10, 6.12, 6.14, 6.16, 6.18) is completed only on the product owner's explicit approval, per the review rule in `.kiro/steering/working-agreements.md`.
+- Task 6.19 also adds the fluid result figure size token required by Requirement 3.16 (chosen by the product owner over a tighter margin or smaller panel padding), so "137 fewer payments" fits on one line at 360px inside the panel's normal padding.
 - Task 5.2 runs last because the Spec Conformance Check cross-references test names, which section 6 changes. A draft `scripts/spec-conformance.mjs` from an interrupted run exists and may be reused or replaced.

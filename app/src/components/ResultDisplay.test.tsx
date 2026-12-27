@@ -45,8 +45,11 @@ describe("ResultDisplay figures (Req 9.2, 9.3, 10.3)", () => {
       "$3.25",
     );
     expect(within(area).getByTestId("fewer-payments")).toHaveTextContent(
-      "1 fewer payment (1 month)",
+      "1 fewer payment",
     );
+    expect(
+      within(area).getByTestId("fewer-payments-duration"),
+    ).toHaveTextContent("1 month");
     expect(within(area).getByTestId("payoff-date")).toHaveTextContent(
       "Payoff: March 2030",
     );
@@ -56,6 +59,20 @@ describe("ResultDisplay figures (Req 9.2, 9.3, 10.3)", () => {
   it("says No change when nothing is saved (Req 9.3)", () => {
     renderDisplay(run({ extraPrincipalPennies: 0 }), { amountPennies: 0 });
     expect(screen.getByTestId("fewer-payments")).toHaveTextContent("No change");
+    expect(screen.queryByTestId("fewer-payments-duration")).toBeNull();
+  });
+
+  it("puts the count and the years-and-months line in separate elements (Req 3.16)", () => {
+    renderDisplay(run({ extraPrincipalPennies: 10000 }));
+    const count = screen.getByTestId("fewer-payments");
+    const duration = screen.getByTestId("fewer-payments-duration");
+    expect(count.textContent).toBe("1 fewer payment");
+    expect(duration.textContent).toBe("1 month");
+    expect(count.contains(duration)).toBe(false);
+    expect(
+      count.compareDocumentPosition(duration) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it("marks the slot for the mascot and chart (task 4.5)", () => {

@@ -1,6 +1,7 @@
 import {
   formatDuration,
   formatFewerPayments,
+  formatFewerPaymentsDuration,
   formatMonthYear,
   monthName,
 } from "./formatResults";
@@ -36,18 +37,27 @@ describe("formatDuration pluralization (Req 9.3)", () => {
   });
 });
 
-describe("formatFewerPayments (Req 9.3, 10.3)", () => {
+describe("formatFewerPayments gives the count only (Req 3.16, 9.3, 10.3)", () => {
   it("reports no change for zero", () => {
     expect(formatFewerPayments(0)).toBe("No change");
   });
   it("uses the singular for one payment", () => {
-    expect(formatFewerPayments(1)).toBe("1 fewer payment (1 month)");
+    expect(formatFewerPayments(1)).toBe("1 fewer payment");
   });
-  it("shows months and years for many payments", () => {
-    expect(formatFewerPayments(34)).toBe(
-      "34 fewer payments (2 years, 10 months)",
-    );
-    expect(formatFewerPayments(12)).toBe("12 fewer payments (1 year)");
-    expect(formatFewerPayments(5)).toBe("5 fewer payments (5 months)");
+  it("shows the plural count without the duration", () => {
+    expect(formatFewerPayments(137)).toBe("137 fewer payments");
+    expect(formatFewerPayments(12)).toBe("12 fewer payments");
+  });
+});
+
+describe("formatFewerPaymentsDuration gives the years-and-months line (Req 3.16, 9.3, 10.3)", () => {
+  it("is null when there is no change", () => {
+    expect(formatFewerPaymentsDuration(0)).toBeNull();
+  });
+  it("expresses the count as years and months", () => {
+    expect(formatFewerPaymentsDuration(137)).toBe("11 years, 5 months");
+    expect(formatFewerPaymentsDuration(1)).toBe("1 month");
+    expect(formatFewerPaymentsDuration(12)).toBe("1 year");
+    expect(formatFewerPaymentsDuration(34)).toBe("2 years, 10 months");
   });
 });

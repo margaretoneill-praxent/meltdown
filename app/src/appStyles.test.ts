@@ -67,6 +67,19 @@ describe("app typography (Req 3.11)", () => {
     expect(css).toMatch(/font-size:\s*var\(--meltdown-font-size-figure\)/);
     expect(css).toMatch(/font-weight:\s*var\(--meltdown-font-weight-figure\)/);
   });
+  it("the fewer-payments count fits through the fluid figure token, not a nowrap workaround (Req 3.16)", () => {
+    const css = read("ResultDisplay.css");
+    expect(css).not.toMatch(/white-space:\s*nowrap/);
+    expect(css).not.toMatch(/@media/);
+  });
+  it("the years-and-months line uses body text tokens, not the figure size (Req 3.16)", () => {
+    const css = read("ResultDisplay.css");
+    const rule = css.match(/dd\.meltdown-figure-detail\s*\{([^}]*)\}/)?.[1];
+    expect(rule).toBeDefined();
+    expect(rule).toMatch(/font-size:\s*var\(--meltdown-font-size-body\)/);
+    expect(rule).toMatch(/font-weight:\s*var\(--meltdown-font-weight-body\)/);
+    expect(rule).toMatch(/line-height:\s*var\(--meltdown-line-height-body\)/);
+  });
 });
 
 describe("app fields and buttons reuse the approved components (Req 3.13, 3.14)", () => {

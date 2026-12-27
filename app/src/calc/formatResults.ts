@@ -41,8 +41,13 @@ export function formatDuration(totalMonths: number): string {
   return parts.join(", ");
 }
 
-/** "34 fewer payments (2 years, 10 months)", "1 fewer payment (1 month)", or "No change". */
+/** "137 fewer payments", "1 fewer payment", or "No change" (Req 3.16). */
 export function formatFewerPayments(count: number): string {
   if (count <= 0) return "No change";
-  return `${plural(count, "fewer payment")} (${formatDuration(count)})`;
+  return plural(count, "fewer payment");
+}
+
+/** "11 years, 5 months" for the fewer-payments count, or null when there is no change (Req 3.16). */
+export function formatFewerPaymentsDuration(count: number): string | null {
+  return count <= 0 ? null : formatDuration(count);
 }

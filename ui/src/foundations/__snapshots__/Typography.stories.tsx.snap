@@ -188,7 +188,7 @@ exports[`Foundations/Typography Specimens play-test 1`] = `
           </td>
           <td>
             <code>
-              2rem / 600 / 1.1
+              clamp(1.5rem, 1rem + 3.4vw, 2rem) / 600 / 1.1
             </code>
           </td>
         </tr>

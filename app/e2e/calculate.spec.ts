@@ -15,6 +15,7 @@ import {
   fillLump,
   fillShared,
   formatFewerPayments,
+  formatFewerPaymentsDuration,
   formatMonthYear,
   usd,
 } from "./helpers";
@@ -41,6 +42,9 @@ async function expectResults(
   await expect(page.getByTestId("fewer-payments")).toHaveText(
     formatFewerPayments(expected.fewerPayments),
   );
+  await expect(page.getByTestId("fewer-payments-duration")).toHaveText(
+    formatFewerPaymentsDuration(expected.fewerPayments) ?? "",
+  );
   await expect(page.getByTestId("payoff-date")).toHaveText(
     `Payoff: ${formatMonthYear(expected.payoffMonth, expected.payoffYear)}`,
   );
@@ -59,8 +63,12 @@ test("Extra Principal shows interest saved, PMI avoided, fewer payments and payo
   // Scenario guards: PMI avoided is shown, and the derived P&I matters.
   expect(expected.pmiAvoidedPennies).toBeGreaterThan(0);
   expect(expected.fewerPayments).toBeGreaterThan(12);
-  await expect(page.getByTestId("fewer-payments")).toContainText(/years?/);
-  await expect(page.getByTestId("fewer-payments")).toContainText(/months?/);
+  await expect(page.getByTestId("fewer-payments")).toContainText(
+    /^\d+ fewer payments$/,
+  );
+  await expect(page.getByTestId("fewer-payments-duration")).toContainText(
+    /years?/,
+  );
 
   const wrongInput = {
     ...engineInputFor(NO_HOME_VALUE, "extra", 200),
@@ -70,6 +78,77 @@ test("Extra Principal shows interest saved, PMI avoided, fewer payments and payo
   expect(wrong.ok).toBe(true);
   if (wrong.ok) {
     expect(wrong.interestSavedPennies).not.toBe(expected.interestSavedPennies);
+  }
+});
+
+test("at 360px the fewer-payments count is one line and stays inside the panel padding (Req 3.16)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/");
+  await fillShared(page, NO_HOME_VALUE);
+  await fillExtra(page, 200);
+  await calculate(page);
+  const count = page.getByTestId("fewer-payments");
+  await expect(count).toContainText(/^\d+ fewer payments$/);
+
+  const m = await page.evaluate(() => {
+    const dd = document.querySelector('[data-testid="fewer-payments"]')!;
+    const panel = document.querySelector('[data-testid="tool-region"]')!;
+    const range = document.createRange();
+    range.selectNodeContents(dd);
+    const text = range.getBoundingClientRect();
+    const lineRects = range.getClientRects().length;
+    const style = getComputedStyle(panel);
+    const box = panel.getBoundingClientRect();
+    return {
+      textRight: text.right,
+      textWidth: text.width,
+      lineRects,
+      contentRight: box.right - parseFloat(style.paddingRight),
+      whiteSpace: getComputedStyle(dd).whiteSpace,
+      fontSize: parseFloat(getComputedStyle(dd).fontSize),
+    };
+  });
+  console.log(
+    `count width ${m.textWidth}, right ${m.textRight}, content right ${m.contentRight}, font ${m.fontSize}`,
+  );
+  expect(m.whiteSpace).toBe("normal");
+  expect(m.lineRects).toBe(1);
+  expect(m.textRight).toBeLessThanOrEqual(m.contentRight);
+});
+
+test("at 360px every legend entry stays inside the chart card padding (Req 3.15)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/");
+  await fillShared(page, NO_HOME_VALUE);
+  await fillExtra(page, 200);
+  await calculate(page);
+  await expect(page.locator(".meltdown-payoff-chart__legend li")).toHaveCount(
+    2,
+  );
+  const m = await page.evaluate(() => {
+    const card = document.querySelector(".meltdown-payoff-chart")!;
+    const style = getComputedStyle(card);
+    const box = card.getBoundingClientRect();
+    const left = box.left + parseFloat(style.paddingLeft);
+    const right = box.right - parseFloat(style.paddingRight);
+    return {
+      left,
+      right,
+      entries: [
+        ...document.querySelectorAll(".meltdown-payoff-chart__legend li"),
+      ].map((li) => {
+        const r = li.getBoundingClientRect();
+        return { left: r.left, right: r.right, height: r.height };
+      }),
+    };
+  });
+  for (const entry of m.entries) {
+    expect(entry.left).toBeGreaterThanOrEqual(m.left - 0.5);
+    expect(entry.right).toBeLessThanOrEqual(m.right + 0.5);
   }
 });
 

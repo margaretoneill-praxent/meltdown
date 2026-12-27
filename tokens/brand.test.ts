@@ -96,6 +96,26 @@ describe("Brand Fonts (Req 3.11)", () => {
     }
   });
 
+  it("the figure size is a fluid clamp() whose maximum is the approved 2rem, with no media query (Req 3.16)", () => {
+    const size = props.get(typeScaleCustomProperties.figure.size) ?? "";
+    const match = size.match(/^clamp\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)$/);
+    expect(match, size).not.toBeNull();
+    const [, min, preferred, max] = match!.map((part) => part?.trim());
+    expect(max).toBe("2rem");
+    expect(preferred).toMatch(/vw/);
+    expect(parseFloat(min)).toBeLessThan(parseFloat(max));
+    expect(typeScale.figure.size).toBe(size);
+    // Reaches the approved size at the small breakpoint (480px) and above.
+    const preferredPx = (px: number) => {
+      const [, base, slope] = preferred.match(
+        /^([\d.]+)rem\s*\+\s*([\d.]+)vw$/,
+      )!;
+      return parseFloat(base) * 16 + (parseFloat(slope) * px) / 100;
+    };
+    expect(preferredPx(breakpointsPx.sm)).toBeGreaterThanOrEqual(32);
+    expect(preferredPx(360)).toBeLessThan(32);
+  });
+
   it("applies the body font to body and the heading font to h1-h3 and .meltdown-heading (Req 3.11)", () => {
     expect(ruleBody("body")).toContain("var(--meltdown-font-body)");
     for (const selector of ["h1", "h2", "h3", ".meltdown-heading"]) {

@@ -49,6 +49,15 @@
   font-weight: var(--meltdown-font-weight-figure);
   line-height: var(--meltdown-line-height-figure);
 }
+/* The fewer-payments count fits on one line on phones through the fluid
+   figure size token (Req 3.16); no wrapping override is needed. */
+/* Years-and-months line under the fewer-payments count: body text (Req 3.16). */
+.meltdown-figures dd.meltdown-figure-detail {
+  margin: var(--meltdown-spacing-flake) 0 0;
+  font-size: var(--meltdown-font-size-body);
+  font-weight: var(--meltdown-font-weight-body);
+  line-height: var(--meltdown-line-height-body);
+}
 /* Arctic Teal highlights savings as a chip with Glacier White text, the
    documented AA pairing in tokens/src/index.ts. */
 .meltdown-figures dd.meltdown-figure-highlight {

@@ -46,19 +46,25 @@ const meta: Meta<typeof PayoffChart> = {
 export default meta;
 type Story = StoryObj<typeof PayoffChart>;
 
-/** The label may wrap into tspans on narrow charts, so read its full text. */
-async function expectPayoffLabel(canvasElement: HTMLElement) {
-  const label = canvasElement.querySelector(
-    ".meltdown-payoff-chart__marker-label",
-  );
-  await expect(label?.textContent).toMatch(/^Paid off \w{3} \d{4}$/);
+/** Payoff dates live in the HTML legend; the SVG carries no text label (Req 3.15). */
+async function expectPayoffLegend(canvasElement: HTMLElement) {
+  const entries = Array.from(
+    canvasElement.querySelectorAll(".meltdown-payoff-chart__legend li"),
+  ).map((li) => li.textContent);
+  await expect(entries[0]).toMatch(/^Baseline, paid off \w{3} \d{4}$/);
+  await expect(entries[1]).toMatch(/^Accelerated, paid off \w{3} \d{4}$/);
+  await expect(
+    canvasElement.querySelector("svg.recharts-surface")?.textContent,
+  ).not.toMatch(/paid off/i);
+  await expect(
+    canvasElement.querySelector(".meltdown-payoff-chart__marker--accelerated"),
+  ).not.toBeNull();
 }
 
 async function expectChartParts(canvasElement: HTMLElement) {
   const canvas = within(canvasElement);
   await expect(canvas.getByText("Remaining balance")).toBeInTheDocument();
-  await expect(canvas.getByText("Baseline")).toBeInTheDocument();
-  await expect(canvas.getByText("Accelerated")).toBeInTheDocument();
+  await expectPayoffLegend(canvasElement);
 }
 
 export const BaselineVersusAccelerated: Story = {
@@ -79,7 +85,6 @@ export const BaselineVersusAccelerated: Story = {
         "Remaining balance by year: baseline versus accelerated payoff",
       ),
     ).toBeInTheDocument();
-    await expectPayoffLabel(canvasElement);
   },
 };
 
@@ -87,7 +92,6 @@ export const LumpSumPayoff: Story = {
   args: { baseline: shortBaseline, accelerated: shortAccelerated },
   play: async ({ canvasElement }) => {
     await expectChartParts(canvasElement);
-    await expectPayoffLabel(canvasElement);
   },
 };
 

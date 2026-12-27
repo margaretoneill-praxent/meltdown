@@ -81,7 +81,11 @@ export const typeScale = {
   h1: { size: "2.25rem", weight: "600", lineHeight: "1.15" },
   h2: { size: "1.75rem", weight: "600", lineHeight: "1.2" },
   h3: { size: "1.375rem", weight: "600", lineHeight: "1.25" },
-  figure: { size: "2rem", weight: "600", lineHeight: "1.1" },
+  figure: {
+    size: "clamp(1.5rem, 1rem + 3.4vw, 2rem)",
+    weight: "600",
+    lineHeight: "1.1",
+  },
 } as const;
 
 export type TypeStep = keyof typeof typeScale;

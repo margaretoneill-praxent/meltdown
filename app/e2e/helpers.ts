@@ -8,6 +8,7 @@ import type { EngineInput, EngineOkResult } from "@meltdown/engine";
 import type { Page } from "@playwright/test";
 import {
   formatFewerPayments,
+  formatFewerPaymentsDuration,
   formatMonthYear,
 } from "../src/calc/formatResults";
 
@@ -83,7 +84,7 @@ export function expectedResult(
   return result;
 }
 
-export { formatFewerPayments, formatMonthYear };
+export { formatFewerPayments, formatFewerPaymentsDuration, formatMonthYear };
 
 /** Fills the shared inputs panel from a scenario. */
 export async function fillShared(page: Page, s: Scenario): Promise<void> {

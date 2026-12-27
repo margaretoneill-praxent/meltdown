@@ -31,7 +31,12 @@ export function buildFixtureSchedule(loan: FixtureLoan): ChartRow[] {
   let balance = loan.balancePennies - (loan.lumpSumPennies ?? 0);
   for (let i = 0; balance > 0 && i < loan.termMonths; i += 1) {
     const interest = Math.round(balance * monthlyRate);
-    const principal = Math.min(balance, payment - interest);
+    // The rounded payment can leave a few dollars at the end; the final
+    // scheduled payment absorbs that residue, as a real servicer's does.
+    const isFinalMonth = i === loan.termMonths - 1;
+    const principal = isFinalMonth
+      ? balance
+      : Math.min(balance, payment - interest);
     balance -= principal;
     const index = loan.startMonth - 1 + i;
     rows.push({

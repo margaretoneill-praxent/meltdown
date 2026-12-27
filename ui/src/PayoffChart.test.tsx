@@ -143,8 +143,12 @@ describe("PayoffChart axis title and legend sit outside the SVG (Req 3.15)", () 
     const legend = container.querySelector(".meltdown-payoff-chart__legend");
     expect(legend).not.toBeNull();
     expect(legend?.closest("svg")).toBeNull();
-    expect(within(legend as HTMLElement).getByText("Baseline")).toBeTruthy();
-    expect(within(legend as HTMLElement).getByText("Accelerated")).toBeTruthy();
+    expect(
+      within(legend as HTMLElement).getByText("Baseline, paid off Sep 2031"),
+    ).toBeTruthy();
+    expect(
+      within(legend as HTMLElement).getByText("Accelerated, paid off Jan 2031"),
+    ).toBeTruthy();
     expect(
       legend?.querySelectorAll(".meltdown-payoff-chart__swatch"),
     ).toHaveLength(2);
@@ -153,17 +157,17 @@ describe("PayoffChart axis title and legend sit outside the SVG (Req 3.15)", () 
     );
   });
 
-  it("offsets the legend by the axis width so it centers under the plot area", () => {
+  it("centers the legend across the full card width so wide entries never overflow it (Req 3.15)", () => {
     const { container } = render(
       <PayoffChart baseline={baseline} accelerated={accelerated} />,
     );
     const legend = container.querySelector<HTMLElement>(
       ".meltdown-payoff-chart__legend",
     );
-    expect(
-      legend?.style.getPropertyValue("--meltdown-payoff-plot-left"),
-    ).toMatch(/^\d+px$/);
-    expect(css).toMatch(/var\(--meltdown-payoff-plot-left\)/);
+    expect(legend?.style.getPropertyValue("--meltdown-payoff-plot-left")).toBe(
+      "",
+    );
+    expect(css).not.toMatch(/plot-left|plot-right/);
     expect(css).toMatch(/justify-content:\s*center/);
   });
 });
@@ -203,17 +207,52 @@ describe("PayoffChart draws straight solid lines (Req 3.12, 3.15)", () => {
     expect(coords(fastLine)).toHaveLength(3);
   });
 
-  it("marks and labels the accelerated payoff point", () => {
+  it("marks the payoff points with dots and no in-plot text label (Req 3.15)", () => {
     const { container } = render(
       <PayoffChart baseline={baseline} accelerated={accelerated} />,
     );
     expect(
-      container.querySelector(".meltdown-payoff-chart__marker-label")
-        ?.textContent,
-    ).toBe("Paid off Jan 2031");
-    expect(
       container.querySelectorAll(".meltdown-payoff-chart__marker"),
     ).toHaveLength(2);
+    expect(
+      container.querySelector(".meltdown-payoff-chart__marker--accelerated"),
+    ).not.toBeNull();
+    const svg = container.querySelector("svg.recharts-surface");
+    expect(svg?.textContent).not.toMatch(/paid off/i);
+    expect(
+      container.querySelector(".meltdown-payoff-chart__marker-label"),
+    ).toBeNull();
+    expect(source).not.toMatch(/MarkerLabel|marker-label/);
+    expect(css).not.toMatch(/marker-label/);
+  });
+
+  it("puts each payoff month and year in its legend entry (Req 3.15)", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={accelerated} />,
+    );
+    const entries = Array.from(
+      container.querySelectorAll(".meltdown-payoff-chart__legend li"),
+    ).map((li) => li.textContent);
+    expect(entries).toEqual([
+      "Baseline, paid off Sep 2031",
+      "Accelerated, paid off Jan 2031",
+    ]);
+  });
+
+  it("keeps each legend entry together so it wraps as a unit (Req 3.15)", () => {
+    expect(css).toMatch(
+      /\.meltdown-payoff-chart__legend li\s*\{[^}]*white-space:\s*nowrap/,
+    );
+  });
+
+  it("shows only the series name when a series never reaches zero (Req 3.15)", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={baseline.slice(0, 3)} />,
+    );
+    const entries = Array.from(
+      container.querySelectorAll(".meltdown-payoff-chart__legend li"),
+    ).map((li) => li.textContent);
+    expect(entries).toEqual(["Baseline, paid off Sep 2031", "Accelerated"]);
   });
 
   it("styles chart text with Brand Font tokens and solid gridlines (Req 3.11, 3.12)", () => {

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   CartesianGrid,
   Line,
@@ -88,8 +88,6 @@ const MIN_TICKS = 2;
 const MAX_TICKS = 7;
 const TICK_SPACING = 44;
 const MARKER_RADIUS = 5;
-const MARKER_LABEL_OFFSET = 10;
-const LABEL_CHAR_WIDTH = 9;
 
 /** Tracks an element's content width; 0 until measured (and in jsdom). */
 function useMeasuredWidth<T extends HTMLElement>() {
@@ -109,67 +107,6 @@ function useMeasuredWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-interface MarkerLabelProps {
-  label: string;
-  cx: number;
-  cy: number;
-  chartWidth: number;
-  /** Pixels between this payoff dot and the baseline's payoff dot. */
-  gapToBaseline: number;
-}
-
-/**
- * Payoff label beside the marker. Right of the dot is free space only while
- * the baseline curve is still far away, so the label goes right (one line,
- * else two) when the gap to the baseline's payoff dot can hold it, and wraps
- * to two lines on the left, under the accelerated curve, when the curves are
- * close. It never runs into the y-axis or off the chart (Req 3.15).
- */
-function MarkerLabel({
-  label,
-  cx,
-  cy,
-  chartWidth,
-  gapToBaseline,
-}: MarkerLabelProps) {
-  const rightEdge = chartWidth - MARGIN_RIGHT;
-  const leftEdge = Y_AXIS_WIDTH + MARKER_LABEL_OFFSET;
-  const oneLine = label.length * LABEL_CHAR_WIDTH;
-  const splitAt = label.lastIndexOf(" ", label.lastIndexOf(" ") - 1);
-  const twoLines = splitAt * LABEL_CHAR_WIDTH;
-  const rightRoom =
-    Math.min(rightEdge - cx, gapToBaseline) - MARKER_LABEL_OFFSET;
-  if (oneLine <= rightRoom) {
-    return (
-      <text
-        className="meltdown-payoff-chart__marker-label"
-        x={cx + MARKER_LABEL_OFFSET}
-        y={cy - MARKER_LABEL_OFFSET}
-        textAnchor="start"
-      >
-        {label}
-      </text>
-    );
-  }
-  const right =
-    twoLines <= rightRoom - MARKER_LABEL_OFFSET ||
-    cx - MARKER_LABEL_OFFSET * 2 - twoLines < leftEdge;
-  const x = right ? cx + MARKER_LABEL_OFFSET : cx - MARKER_LABEL_OFFSET * 2;
-  return (
-    <text
-      className="meltdown-payoff-chart__marker-label"
-      x={x}
-      y={cy - MARKER_LABEL_OFFSET * 3}
-      textAnchor={right ? "start" : "end"}
-    >
-      <tspan x={x}>{label.slice(0, splitAt)}</tspan>{" "}
-      <tspan x={x} dy="1.2em">
-        {label.slice(splitAt + 1)}
-      </tspan>
-    </text>
-  );
-}
-
 interface MarkerDotProps {
   cx?: number;
   cy?: number;
@@ -180,9 +117,6 @@ interface MarkerDotProps {
 function markerDot(
   marker: PayoffMarker | null,
   series: "baseline" | "accelerated",
-  chartWidth: number,
-  showLabel: boolean,
-  gapToBaseline: number,
 ) {
   return function MarkerDot({ cx, cy, index, payload }: MarkerDotProps) {
     if (
@@ -201,18 +135,16 @@ function markerDot(
           cy={cy}
           r={MARKER_RADIUS}
         />
-        {showLabel ? (
-          <MarkerLabel
-            label={marker.label}
-            cx={cx}
-            cy={cy}
-            chartWidth={chartWidth}
-            gapToBaseline={gapToBaseline}
-          />
-        ) : null}
       </g>
     );
   };
+}
+
+/** Legend text: the series name, plus its payoff month and year once it pays off (Req 3.15). */
+function legendLabel(name: string, marker: PayoffMarker | null): string {
+  return marker
+    ? `${name}, paid off ${formatMonthYear(marker.month, marker.year)}`
+    : name;
 }
 
 interface TooltipProps {
@@ -262,18 +194,6 @@ export function PayoffChart({
   );
   const ticks = selectYearTicks(series.startX, series.endX, maxTicks);
   const xTicks = ticks.length > 0 ? ticks : [series.startX];
-  const plotLeft = Y_AXIS_WIDTH + X_PADDING_LEFT;
-  const plotRight = width - MARGIN_RIGHT - X_PADDING_RIGHT;
-  const pxPerMonth =
-    (plotRight - plotLeft) / Math.max(series.endX - series.startX, 1);
-  const gapToBaseline =
-    series.baselinePayoff && series.acceleratedPayoff
-      ? (series.baselinePayoff.x - series.acceleratedPayoff.x) * pxPerMonth
-      : Infinity;
-  const legendStyle = {
-    "--meltdown-payoff-plot-left": `${Y_AXIS_WIDTH}px`,
-    "--meltdown-payoff-plot-right": `${MARGIN_RIGHT}px`,
-  } as CSSProperties;
   return (
     <figure className="meltdown-payoff-chart meltdown-figures">
       <div aria-hidden="true">
@@ -331,13 +251,7 @@ export function PayoffChart({
                 name="Baseline"
                 stroke="var(--meltdown-chart-baseline)"
                 strokeWidth={2}
-                dot={markerDot(
-                  series.baselinePayoff,
-                  "baseline",
-                  width,
-                  false,
-                  0,
-                )}
+                dot={markerDot(series.baselinePayoff, "baseline")}
                 activeDot={false}
                 isAnimationActive={false}
               />
@@ -347,27 +261,21 @@ export function PayoffChart({
                 name="Accelerated"
                 stroke="var(--meltdown-chart-accelerated)"
                 strokeWidth={2}
-                dot={markerDot(
-                  series.acceleratedPayoff,
-                  "accelerated",
-                  width,
-                  true,
-                  gapToBaseline,
-                )}
+                dot={markerDot(series.acceleratedPayoff, "accelerated")}
                 activeDot={false}
                 isAnimationActive={false}
               />
             </LineChart>
           </div>
         </div>
-        <ul className="meltdown-payoff-chart__legend" style={legendStyle}>
+        <ul className="meltdown-payoff-chart__legend">
           <li>
             <span className="meltdown-payoff-chart__swatch meltdown-payoff-chart__swatch--baseline" />
-            Baseline
+            {legendLabel("Baseline", series.baselinePayoff)}
           </li>
           <li>
             <span className="meltdown-payoff-chart__swatch meltdown-payoff-chart__swatch--accelerated" />
-            Accelerated
+            {legendLabel("Accelerated", series.acceleratedPayoff)}
           </li>
         </ul>
       </div>

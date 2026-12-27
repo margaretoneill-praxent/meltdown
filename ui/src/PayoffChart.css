@@ -59,16 +59,9 @@
 .meltdown-payoff-chart__marker--accelerated {
   fill: var(--meltdown-chart-accelerated);
 }
-/* Halo keeps the payoff label legible where it crosses a line. */
-.meltdown-payoff-chart__marker-label {
-  font-weight: var(--meltdown-font-weight-label);
-  paint-order: stroke;
-  stroke: var(--meltdown-color-page);
-  stroke-width: var(--meltdown-spacing-flake);
-  stroke-linejoin: round;
-}
-/* Legend centered under the plot area: inset by the y-axis width on the left
-   and the chart's right margin on the right (values set by the component). */
+/* Legend centered across the full card width. Each entry stays on one line,
+   so no inset may shrink the row: at 360px an inset pushed the longer entry
+   past the card padding. */
 .meltdown-payoff-chart__legend {
   display: flex;
   flex-wrap: wrap;
@@ -76,8 +69,6 @@
   gap: var(--meltdown-spacing-icicle) var(--meltdown-spacing-snowbank);
   margin: var(--meltdown-spacing-icicle) 0 0;
   padding: 0;
-  padding-left: var(--meltdown-payoff-plot-left);
-  padding-right: var(--meltdown-payoff-plot-right);
   list-style: none;
   font-family: var(--meltdown-font-body);
   font-size: var(--meltdown-font-size-label);
@@ -86,6 +77,7 @@
 }
 .meltdown-payoff-chart__legend li {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: var(--meltdown-spacing-icicle);
 }

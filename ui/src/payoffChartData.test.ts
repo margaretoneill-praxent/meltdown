@@ -94,13 +94,14 @@ describe("buildChartSeries plots monthly points (Req 3.15, 3.6)", () => {
     ]);
   });
 
-  it("reports a payoff marker for each series with a label", () => {
+  it("reports a payoff marker for each series with its month and year (Req 3.15)", () => {
     expect(series.acceleratedPayoff).toEqual({
       x: series.points[1].x,
       balancePennies: 0,
-      label: "Paid off Dec 2030",
+      month: 12,
+      year: 2030,
     });
-    expect(series.baselinePayoff?.label).toBe("Paid off Mar 2031");
+    expect(series.baselinePayoff).toMatchObject({ month: 3, year: 2031 });
     expect(series.baselinePayoff?.x).toBe(series.points[4].x);
   });
 

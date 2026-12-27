@@ -112,7 +112,9 @@
   --meltdown-font-size-h3: 1.375rem;
   --meltdown-font-weight-h3: 600;
   --meltdown-line-height-h3: 1.25;
-  --meltdown-font-size-figure: 2rem;
+  /* Fluid (Req 3.16): 2rem from the small breakpoint (480px) up, about 28px at
+   * 360px, so "137 fewer payments" fits inside the panel padding. */
+  --meltdown-font-size-figure: clamp(1.5rem, 1rem + 3.4vw, 2rem);
   --meltdown-font-weight-figure: 600;
   --meltdown-line-height-figure: 1.1;
 
