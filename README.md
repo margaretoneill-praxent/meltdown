@@ -134,16 +134,7 @@ Planned, and not part of the current release (Req 13.2):
 
 ## Repository layout
 
-| Path              | Contents                                                                               |
-| ----------------- | -------------------------------------------------------------------------------------- |
-| `tokens/`         | Winter CSS custom properties (colors, spacing, breakpoints) and tests                  |
-| `engine/`         | Pure amortization engine, with unit and property tests                                 |
-| `ui/`             | Component library, Storybook stories, and component tests                              |
-| `app/`            | The Vite single-page app that consumes the other packages                              |
-| `scripts/`        | Spec conformance check and the token-literal lint                                      |
-| `.kiro/specs/`    | Requirements, design, and tasks for the calculator                                     |
-| `.kiro/steering/` | Working agreements, approved packages and scripts, review checklist, safeguards policy |
-| `.kiro/hooks/`    | Repository safeguard hooks and collaboration-log hooks                                 |
+See [CODEBASE.md](CODEBASE.md) for an annotated map of every workspace and folder.
 
 ## Disclaimer
 
