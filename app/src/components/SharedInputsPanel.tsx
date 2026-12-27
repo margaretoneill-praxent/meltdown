@@ -1,10 +1,10 @@
 import { useId, useState } from "react";
 import {
   Button,
-  ErrorList,
   MoneyInput,
   MonthYearPicker,
   PercentInput,
+  TextInput,
 } from "@meltdown/ui";
 import type { MortgageInputs, SetField } from "../state/mortgageInputs";
 import { hasAccountNumberLikeDigits } from "../state/persistence";
@@ -36,7 +36,6 @@ export function SharedInputsPanel({
   const headingId = useId();
   const pmiHelpId = useId();
   const startHelpId = useId();
-  const nameErrorId = `${headingId}-name-errors`;
   const nameInvalid = hasAccountNumberLikeDigits(inputs.loanName);
 
   return (
@@ -53,31 +52,13 @@ export function SharedInputsPanel({
         className="meltdown-shared-inputs__group"
       >
         <legend className="meltdown-shared-inputs__legend">Loan</legend>
-        {/* Reuses the approved MoneyInput field styles so every text field matches (Req 3.13, 3.14). */}
-        <div
-          className={`meltdown-money-input${nameInvalid ? " meltdown-money-input--error" : ""}`}
-        >
-          <label
-            className="meltdown-money-input__label"
-            htmlFor={`${headingId}-name`}
-          >
-            Loan name (optional)
-          </label>
-          <input
-            id={`${headingId}-name`}
-            className="meltdown-money-input__field"
-            type="text"
-            autoComplete="off"
-            value={inputs.loanName}
-            aria-invalid={nameInvalid ? "true" : "false"}
-            aria-describedby={nameInvalid ? nameErrorId : undefined}
-            onChange={(e) => onChange("loanName", e.target.value)}
-          />
-          <ErrorList
-            id={nameErrorId}
-            messages={nameInvalid ? [ACCOUNT_NUMBER_ERROR] : []}
-          />
-        </div>
+        <TextInput
+          label="Loan name (optional)"
+          id={`${headingId}-name`}
+          value={inputs.loanName}
+          onChange={(text) => onChange("loanName", text)}
+          errors={nameInvalid ? [ACCOUNT_NUMBER_ERROR] : []}
+        />
         <MoneyInput
           label="Current loan balance"
           required

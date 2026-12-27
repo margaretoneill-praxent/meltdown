@@ -1,0 +1,162 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/TextInput Empty smoke-test 1`] = `
+<div class="meltdown-text-input">
+  <label class="meltdown-text-input__label"
+         for="_r_0_"
+  >
+    Loan name (optional)
+  </label>
+  <input id="_r_0_"
+         class="meltdown-text-input__field"
+         inputmode="text"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value
+  >
+</div>
+`;
+
+exports[`Components/TextInput ErrorState play-test 1`] = `
+<div class="meltdown-text-input meltdown-text-input--error">
+  <label class="meltdown-text-input__label"
+         for="_r_4_"
+  >
+    Loan name (optional)
+  </label>
+  <input id="_r_4_"
+         class="meltdown-text-input__field"
+         inputmode="text"
+         autocomplete="off"
+         aria-invalid="true"
+         aria-describedby="_r_4_-errors"
+         type="text"
+         value="12345"
+  >
+  <ul id="_r_4_-errors"
+      role="list"
+      class="meltdown-error-list"
+  >
+    <li class="meltdown-error-list__item">
+      <svg class="meltdown-error-list__icon"
+           viewbox="0 0 20 20"
+           aria-hidden="true"
+           focusable="false"
+      >
+        <circle cx="10"
+                cy="10"
+                r="9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+        >
+        </circle>
+        <line x1="10"
+              y1="5.5"
+              x2="10"
+              y2="11"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+        >
+        </line>
+        <circle cx="10"
+                cy="14.5"
+                r="1.25"
+                fill="currentColor"
+        >
+        </circle>
+      </svg>
+      <span>
+        Don't enter account numbers. Use a nickname such as 'Main house'.
+      </span>
+    </li>
+  </ul>
+</div>
+`;
+
+exports[`Components/TextInput Filled play-test 1`] = `
+<div class="meltdown-text-input">
+  <label class="meltdown-text-input__label"
+         for="_r_1_"
+  >
+    Loan name (optional)
+  </label>
+  <input id="_r_1_"
+         class="meltdown-text-input__field"
+         inputmode="text"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value="Main house"
+  >
+</div>
+`;
+
+exports[`Components/TextInput Focused play-test 1`] = `
+<div class="meltdown-text-input">
+  <label class="meltdown-text-input__label"
+         for="_r_5_"
+  >
+    Loan name (optional)
+  </label>
+  <input id="_r_5_"
+         class="meltdown-text-input__field"
+         inputmode="text"
+         autocomplete="off"
+         aria-invalid="false"
+         type="text"
+         value
+  >
+</div>
+`;
+
+exports[`Components/TextInput Required play-test 1`] = `
+<div class="meltdown-text-input">
+  <label class="meltdown-text-input__label"
+         for="_r_2_"
+  >
+    Loan name
+    <span class="meltdown-text-input__required"
+          aria-hidden="true"
+    >
+      *
+    </span>
+  </label>
+  <input id="_r_2_"
+         class="meltdown-text-input__field"
+         inputmode="text"
+         autocomplete="off"
+         required
+         aria-required="true"
+         aria-invalid="false"
+         type="text"
+         value
+  >
+</div>
+`;
+
+exports[`Components/TextInput WithHelpText play-test 1`] = `
+<div>
+  <p id="text-input-help">
+    Use a nickname such as 'Main house'.
+  </p>
+  <div class="meltdown-text-input">
+    <label class="meltdown-text-input__label"
+           for="_r_3_"
+    >
+      Loan name (optional)
+    </label>
+    <input id="_r_3_"
+           class="meltdown-text-input__field"
+           inputmode="text"
+           autocomplete="off"
+           aria-invalid="false"
+           aria-describedby="text-input-help"
+           type="text"
+           value
+    >
+  </div>
+</div>
+`;

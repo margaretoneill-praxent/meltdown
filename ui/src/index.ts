@@ -9,6 +9,8 @@ export {
   parseMonthYear,
 } from "./MonthYearPicker";
 export type { MonthYear, MonthYearPickerProps } from "./MonthYearPicker";
+export { TextInput } from "./TextInput";
+export type { TextInputProps } from "./TextInput";
 export { formatPercent, parsePercent } from "./percent";
 export { PercentInput } from "./PercentInput";
 export type { PercentInputProps } from "./PercentInput";

@@ -62,7 +62,8 @@ body {
 /* Reasonable tap targets on touch screens (Req 3.8). */
 .meltdown-button,
 .meltdown-tabs__tab,
-.meltdown-money-input__field {
+.meltdown-money-input__field,
+.meltdown-text-input__field {
   min-height: var(--meltdown-spacing-floe);
 }
 .meltdown-visuals > picture {

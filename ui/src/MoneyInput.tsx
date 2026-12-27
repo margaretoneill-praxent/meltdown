@@ -4,7 +4,7 @@ import { formatMoney, parseMoney } from "./money";
 import { ErrorList } from "./ErrorList";
 import { joinDescribedBy } from "./describedBy";
 import { useMaskedInput } from "./useMaskedInput";
-import "./MoneyInput.css";
+import "./inputField.css";
 
 export interface MoneyInputProps {
   label: string;

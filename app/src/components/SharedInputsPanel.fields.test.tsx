@@ -25,8 +25,9 @@ describe("SharedInputsPanel shared controls (Req 2.6, 3.13, 3.14)", () => {
     render(<SharedInputsPanel inputs={initialState} onChange={() => {}} />);
     for (const label of [/Loan name/, /Loan term in months/]) {
       const field = screen.getByLabelText(label);
-      expect(field).toHaveClass("meltdown-money-input__field");
-      expect(field.parentElement).toHaveClass("meltdown-money-input");
+      expect(field).toHaveClass("meltdown-text-input__field");
+      expect(field.parentElement).toHaveClass("meltdown-text-input");
+      expect(field).not.toHaveClass("meltdown-money-input__field");
     }
   });
 
@@ -39,12 +40,12 @@ describe("SharedInputsPanel shared controls (Req 2.6, 3.13, 3.14)", () => {
     );
     const name = screen.getByLabelText(/Loan name/);
     expect(name).toHaveAttribute("aria-invalid", "true");
-    expect(name.parentElement).toHaveClass("meltdown-money-input--error");
+    expect(name.parentElement).toHaveClass("meltdown-text-input--error");
     expect(screen.getByText(/Don't enter account numbers/)).toBeVisible();
 
     const term = screen.getByLabelText(/Loan term in months/);
     await userEvent.type(term, "900");
     expect(term).toHaveAttribute("aria-invalid", "true");
-    expect(term.parentElement).toHaveClass("meltdown-money-input--error");
+    expect(term.parentElement).toHaveClass("meltdown-text-input--error");
   });
 });

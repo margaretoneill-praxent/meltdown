@@ -469,7 +469,7 @@ describe("Storybook stories for every exported component (Req 4.4)", () => {
     }
   }
 
-  it("finds the eight Component Library components (Req 4.4)", () => {
+  it("finds the nine Component Library components (Req 4.4)", () => {
     expect(components.map((c) => c.name).sort()).toEqual(
       [
         "Button",
@@ -479,6 +479,7 @@ describe("Storybook stories for every exported component (Req 4.4)", () => {
         "PayoffChart",
         "PercentInput",
         "TabbedToolSwitcher",
+        "TextInput",
         "YetiMascot",
       ].sort(),
     );

@@ -17,7 +17,7 @@ function focusRules(source: string): string[] {
 }
 
 const CONTROL_FILES = [
-  "MoneyInput.css",
+  "inputField.css",
   "PercentInput.css",
   "MonthYearPicker.css",
   "TabbedToolSwitcher.css",
@@ -52,14 +52,15 @@ describe.each(CONTROL_FILES)(
 );
 
 describe.each([
-  ["MoneyInput.css", "meltdown-money-input"],
+  ["inputField.css", "meltdown-money-input"],
+  ["inputField.css", "meltdown-text-input"],
   ["PercentInput.css", "meltdown-percent-input"],
 ])("%s input styling (Req 3.12, 3.13, 5.3, 6.3)", (file, block) => {
   const source = css(file);
 
   it("draws a single solid border on the field background in Inter with the token radius", () => {
     const rule = source.match(
-      new RegExp(`\\.${block}__field\\s*\\{[^}]*\\}`),
+      new RegExp(`\\.${block}__field(?:,\\s*\\.[\\w-]+)?\\s*\\{[^}]*\\}`),
     )![0];
     expect(rule).toMatch(
       /border:\s*var\(--meltdown-border-width\)\s+solid\s+var\(--meltdown-color-field-border\)/,
@@ -71,7 +72,7 @@ describe.each([
 
   it("styles the label with the label type tokens", () => {
     const rule = source.match(
-      new RegExp(`\\.${block}__label\\s*\\{[^}]*\\}`),
+      new RegExp(`\\.${block}__label(?:,\\s*\\.[\\w-]+)?\\s*\\{[^}]*\\}`),
     )![0];
     expect(rule).toMatch(/font-size:\s*var\(--meltdown-font-size-label\)/);
     expect(rule).toMatch(/font-weight:\s*var\(--meltdown-font-weight-label\)/);
@@ -88,7 +89,7 @@ describe.each([
 
   it("shows the required marker in a token color", () => {
     const rule = source.match(
-      new RegExp(`\\.${block}__required\\s*\\{[^}]*\\}`),
+      new RegExp(`\\.${block}__required(?:,\\s*\\.[\\w-]+)?\\s*\\{[^}]*\\}`),
     )![0];
     expect(rule).toMatch(/color:\s*var\(--meltdown-color-primary\)/);
   });

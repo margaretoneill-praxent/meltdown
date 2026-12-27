@@ -159,7 +159,7 @@ describe("focus-visible styles (Req 3.7)", () => {
   it.each([
     ["Button.css", "button"],
     ["TabbedToolSwitcher.css", "tab"],
-    ["MoneyInput.css", "money input"],
+    ["inputField.css", "money and text input"],
     ["PercentInput.css", "percent input"],
     ["MonthYearPicker.css", "month/year field and popover"],
   ])("%s defines :focus-visible for the %s using tokens (Req 3.7)", (file) => {
@@ -171,14 +171,14 @@ describe("focus-visible styles (Req 3.7)", () => {
   it("app-only controls reuse the approved focus ring and add no ring of their own (Req 3.7, 3.14)", () => {
     const panel = appCss("components/SharedInputsPanel.css");
     expect(panel).not.toMatch(/:focus/);
-    const money = css("MoneyInput.css");
-    expect(money).toMatch(/__field:focus-visible/);
+    const field = css("inputField.css");
+    expect(field).toMatch(/__field:focus-visible/);
     expect(css("Button.css")).toMatch(/\.meltdown-button:focus-visible/);
   });
 
   it("ships a :focus-visible rule for every ui css file with controls (Req 3.7)", () => {
     const files = readdirSync(uiSrc).filter((f) =>
-      /^(Button|TabbedToolSwitcher|MoneyInput|PercentInput|MonthYearPicker)\.css$/.test(
+      /^(Button|TabbedToolSwitcher|inputField|PercentInput|MonthYearPicker)\.css$/.test(
         f,
       ),
     );
