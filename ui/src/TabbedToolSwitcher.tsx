@@ -73,7 +73,7 @@ export function TabbedToolSwitcher({
               role="tab"
               id={tabDomId(tab.id)}
               aria-selected={selected}
-              aria-controls={panelDomId(tab.id)}
+              aria-controls={selected ? panelDomId(tab.id) : undefined}
               tabIndex={selected ? 0 : -1}
               className="meltdown-tabs__tab"
               onClick={() => onSelect(tab.id)}

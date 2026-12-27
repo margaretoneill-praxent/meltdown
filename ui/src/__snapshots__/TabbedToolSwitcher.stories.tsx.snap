@@ -19,7 +19,6 @@ exports[`Components/TabbedToolSwitcher ExtraPrincipalActive smoke-test 1`] = `
             role="tab"
             id="_r_0_-tab-lump"
             aria-selected="false"
-            aria-controls="_r_0_-panel-lump"
             tabindex="-1"
             class="meltdown-tabs__tab"
     >
@@ -57,7 +56,6 @@ exports[`Components/TabbedToolSwitcher Focused play-test 1`] = `
             role="tab"
             id="_r_3_-tab-lump"
             aria-selected="false"
-            aria-controls="_r_3_-panel-lump"
             tabindex="-1"
             class="meltdown-tabs__tab"
     >
@@ -85,9 +83,9 @@ exports[`Components/TabbedToolSwitcher KeyboardNavigation play-test 1`] = `
             role="tab"
             id="_r_2_-tab-extra"
             aria-selected="true"
-            aria-controls="_r_2_-panel-extra"
             tabindex="0"
             class="meltdown-tabs__tab"
+            aria-controls="_r_2_-panel-extra"
     >
       Extra Principal
     </button>
@@ -95,7 +93,6 @@ exports[`Components/TabbedToolSwitcher KeyboardNavigation play-test 1`] = `
             role="tab"
             id="_r_2_-tab-lump"
             aria-selected="false"
-            aria-controls="_r_2_-panel-lump"
             tabindex="-1"
             class="meltdown-tabs__tab"
     >
@@ -123,7 +120,6 @@ exports[`Components/TabbedToolSwitcher LumpSumActive smoke-test 1`] = `
             role="tab"
             id="_r_1_-tab-extra"
             aria-selected="false"
-            aria-controls="_r_1_-panel-extra"
             tabindex="-1"
             class="meltdown-tabs__tab"
     >
@@ -171,7 +167,6 @@ exports[`Components/TabbedToolSwitcher Mobile360 smoke-test 1`] = `
             role="tab"
             id="_r_4_-tab-lump"
             aria-selected="false"
-            aria-controls="_r_4_-panel-lump"
             tabindex="-1"
             class="meltdown-tabs__tab"
     >
@@ -209,7 +204,6 @@ exports[`Components/TabbedToolSwitcher Tablet768 smoke-test 1`] = `
             role="tab"
             id="_r_5_-tab-lump"
             aria-selected="false"
-            aria-controls="_r_5_-panel-lump"
             tabindex="-1"
             class="meltdown-tabs__tab"
     >

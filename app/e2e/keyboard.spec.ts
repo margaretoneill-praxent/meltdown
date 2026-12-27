@@ -107,6 +107,35 @@ test("Home and End select the first and last tab (Req 3.7)", async ({
   await expect(page.getByLabel("Extra principal per month")).toBeVisible();
 });
 
+test("every aria-controls refers to an element in the DOM, before and after a tab switch (Req 2.4, 3.7)", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const danglingControls = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll("[aria-controls]")]
+        .flatMap((el) =>
+          (el.getAttribute("aria-controls") ?? "").split(/\s+/).filter(Boolean),
+        )
+        .filter((id) => !document.getElementById(id)),
+    );
+  const selectedControls = (name: string) =>
+    page.getByRole("tab", { name }).getAttribute("aria-controls");
+
+  expect(await danglingControls()).toEqual([]);
+  expect(await selectedControls("Extra Principal")).toBeTruthy();
+  await expect(page.getByRole("tab", { name: "Lump Sum" })).not.toHaveAttribute(
+    "aria-controls",
+  );
+
+  await page.getByRole("tab", { name: "Lump Sum" }).click();
+  expect(await danglingControls()).toEqual([]);
+  expect(await selectedControls("Lump Sum")).toBeTruthy();
+  await expect(
+    page.getByRole("tab", { name: "Extra Principal" }),
+  ).not.toHaveAttribute("aria-controls");
+});
+
 test("Space and Enter both activate Calculate (Req 3.7, 9.5)", async ({
   page,
 }) => {

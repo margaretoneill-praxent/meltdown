@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { TabbedToolSwitcher } from "./TabbedToolSwitcher";
 
@@ -65,6 +66,43 @@ describe("TabbedToolSwitcher displays only the active tab content (Req 2.4)", ()
     const { onSelect, user } = setup();
     await user.click(screen.getByRole("tab", { name: "Lump Sum" }));
     expect(onSelect).toHaveBeenCalledWith("lump");
+  });
+});
+
+describe("TabbedToolSwitcher aria-controls only references a rendered panel (Req 2.4, 3.7)", () => {
+  function Harness() {
+    const [activeId, setActiveId] = useState("extra");
+    return (
+      <TabbedToolSwitcher
+        tabs={tabs}
+        activeId={activeId}
+        onSelect={setActiveId}
+      >
+        {(id) => <p>{id === "extra" ? "Extra tool body" : "Lump tool body"}</p>}
+      </TabbedToolSwitcher>
+    );
+  }
+
+  function expectControlsOnlyOnSelected(selectedName: string) {
+    const panel = screen.getByRole("tabpanel");
+    for (const tab of screen.getAllByRole("tab")) {
+      if (tab.textContent === selectedName) {
+        expect(tab).toHaveAttribute("aria-controls", panel.id);
+        expect(document.getElementById(panel.id)).toBe(panel);
+      } else {
+        expect(tab).not.toHaveAttribute("aria-controls");
+      }
+    }
+  }
+
+  it("sets aria-controls on the selected tab only, and it moves on switch", async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    expectControlsOnlyOnSelected("Extra Principal");
+    await user.click(screen.getByRole("tab", { name: "Lump Sum" }));
+    expectControlsOnlyOnSelected("Lump Sum");
+    await user.click(screen.getByRole("tab", { name: "Extra Principal" }));
+    expectControlsOnlyOnSelected("Extra Principal");
   });
 });
 
