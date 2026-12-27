@@ -36,8 +36,10 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 - **Extra Principal**: A recurring additional amount applied to principal every month for the remaining life of the loan.
 - **Lump Sum**: A one-time additional principal amount applied at the next scheduled payment.
 - **Interest Saved**: The reduction in accumulated loan interest across the shortened payoff schedule, counting P&I interest only and excluding escrow and PMI costs.
-- **PMI Avoided**: The total PMI payments that would have been made in the baseline schedule but are eliminated by an accelerated payoff crossing the PMI cutoff month earlier.
-- **PMI Request Date**: The calendar month and year at which the balance is scheduled to reach 80 percent of the Original Home Value, at which point the borrower may request PMI cancellation under the Homeowners Protection Act.
+- **PMI Avoided**: The total PMI payments in the baseline schedule that the accelerated schedule eliminates, with both schedules using the same automatic-termination cutoff (Requirements 8.7–8.9). It is meaningful only when a cutoff can be determined, that is, when an Original Home Value or Loan Term Months is supplied.
+- **PMI Request Date**: The calendar month and year at which the balance is scheduled to reach 80 percent of the Original Home Value under the original (baseline) schedule, at which point the borrower may request PMI cancellation under the Homeowners Protection Act.
+- **Accelerated PMI Request Date**: The calendar month and year at which the balance, based on the accelerated schedule's actual payments (including Extra Principal or a Lump Sum), first reaches 80 percent of the Original Home Value. The Homeowners Protection Act also allows a borrower to request cancellation on this date.
+- **PMI Avoidable by Request**: The PMI the accelerated schedule would still charge after the Accelerated PMI Request Date, which the borrower could avoid by requesting cancellation on that date, assuming the servicer approves and PMI stops after that month.
 - **Repository Safeguards**: The five AI-assistance guard hooks installed in this repository: prompt-injection scanning, destructive-shell blocking, credential scanning, PII scanning, and supply-chain scanning.
 - **Steering Files**: The `.kiro/steering/*.md` documents that record the approved npm packages, canonical package scripts, development working agreements, and the Repository Safeguards policy.
 - **Spec Conformance Check**: The automated pre-merge gate that verifies implemented behavior traces to spec requirements and their tests.
@@ -247,7 +249,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 9.1 THE Extra Principal tool SHALL provide a Money Input for the recurring additional monthly principal amount, and that amount SHALL be restricted to non-negative values.
 
-9.2 WHEN the Calculate Button is activated with valid inputs, THE Extra Principal tool SHALL display the Interest Saved and, where PMI would be eliminated earlier by the acceleration, the PMI Avoided.
+9.2 WHEN the Calculate Button is activated with valid inputs, THE Extra Principal tool SHALL display the Interest Saved and, where PMI would be eliminated earlier by the acceleration and a PMI cutoff can be determined (Requirement 11.6), the PMI Avoided.
 
 9.3 WHEN the Calculate Button is activated with valid inputs, THE Extra Principal tool SHALL display the number of fewer payments expressed in both months and years, and the calendar month and year in which the loan would be paid off.
 
@@ -265,7 +267,7 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 
 10.2 THE Amortization Engine SHALL apply the Lump Sum to principal at the next scheduled payment.
 
-10.3 WHEN the Calculate Button is activated with valid inputs, THE Lump Sum tool SHALL display the Interest Saved, the PMI Avoided where applicable, the number of fewer payments expressed in both months and years, and the calendar month and year in which the loan would be paid off.
+10.3 WHEN the Calculate Button is activated with valid inputs, THE Lump Sum tool SHALL display the Interest Saved, the PMI Avoided where applicable (subject to Requirement 11.6), the number of fewer payments expressed in both months and years, and the calendar month and year in which the loan would be paid off.
 
 ### Requirement 11: PMI Request Date Display
 
@@ -276,6 +278,14 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 11.1 WHEN PMI is non-zero and an Original Home Value is provided and the current balance exceeds 80 percent of that value, THEN THE Meltdown App SHALL display the PMI Request Date alongside the standard PMI auto-termination date in the results area.
 
 11.2 WHEN PMI is zero or absent, or when no Original Home Value is provided, THEN THE Meltdown App SHALL not display a PMI Request Date.
+
+11.3 THE Amortization Engine SHALL compute the Accelerated PMI Request Date from the accelerated schedule, as the first month whose ending balance is at or below 80 percent of the Original Home Value, whenever PMI is non-zero, an Original Home Value is provided, and the starting balance exceeds 80 percent of that value.
+
+11.4 WHEN the Accelerated PMI Request Date is earlier than the PMI Request Date, THEN THE Meltdown App SHALL display it with the number of months it is sooner, for example "With your extra payments, you can ask your servicer to cancel PMI starting Mar 2029, 26 months sooner than your original schedule."
+
+11.5 THE Amortization Engine SHALL compute the PMI Avoidable by Request as the sum of the accelerated schedule's PMI charges in the months after the Accelerated PMI Request Date, and WHEN that amount is greater than zero, THE Meltdown App SHALL display it as a separately labeled figure with the note "Cancellation requires a written request to your servicer and the servicer's approval."
+
+11.6 WHEN PMI is non-zero and neither an Original Home Value nor Loan Term Months is provided, THEN THE Meltdown App SHALL NOT display a PMI Avoided figure, and SHALL instead display the note "Add your original home value to see how much PMI you could save."
 
 ### Requirement 12: Branding and Favicon
 

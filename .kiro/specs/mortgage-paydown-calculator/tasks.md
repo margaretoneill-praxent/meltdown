@@ -89,23 +89,31 @@ This plan implements the Meltdown mortgage payoff calculator as an npm-workspace
 
 Findings from the `/react-code-review` skill run by the product owner in a separate session, all accepted as recommended (see COLLABORATION_LOG.md).
 
-- [-] 7.1 Tooling fixes: commit the `.gitignore` entry for `.claude/`; add a `.prettierignore` listing only `.kiro/specs/*/tasks.meta.json` (the task tool rewrites that file, so it should not block the gate); and remove the ESLint "type: module" warning without changing lint behavior (for example rename `eslint.config.js` to `eslint.config.mjs` and update any references). _Requirements: 16.4_
-- [~] 7.2 Review W5: reproduce whether Clear all inputs leaves an invalid draft in the Extra Principal or Lump Sum field, with a failing test first; if it reproduces, fix it (for example remount the tool fields with the reset key); if it does not, keep the test as a regression guard and report that no fix was needed. _Requirements: 2.6_
-- [~] 7.3 Review W6: TabbedToolSwitcher sets `aria-controls` only on the selected tab, so no tab points at a panel that is not rendered, with tests first. _Requirements: 2.4, 3.7_
-- [~] 7.4 Review W1: PayoffChart memoizes its chart series and yearly table with `useMemo` and draws the payoff markers with `ReferenceDot` instead of a per-point dot renderer, with no visible change (existing stories, a11y gate, and visual checks still pass). _Requirements: 3.6, 3.15_
-- [~] 7.5 Review W3: the app loads PayoffChart lazily with `React.lazy` and `Suspense` so Recharts is in a separate chunk fetched at the first Calculate, with a fallback that reserves the chart's space; confirm the split in the `vite build` output and keep every e2e test green. _Requirements: 3.6, 1.1, 1.4_
-- [~] 7.6 Review W7a and S5: extract a shared `useMaskedInput` hook for the caret-restore and neighbor-delete logic in MoneyInput, PercentInput, and MonthYearPicker so all three sync props the same way, and move the popover and month grid into a `MonthYearPopover` component, with no behavior change (all existing unit, property, Storybook, and e2e tests stay green). _Requirements: 5.1, 6.1, 7.1, 7.2, 7.3, 7.4, 7.6_
-- [~] 7.7 Review W7b: the Month/Year Picker popover closes when keyboard focus leaves it, with component and e2e tests first. _Requirements: 7.4_
-- [~] 7.8 Review W2: add a `describedBy` prop to MoneyInput and MonthYearPicker and link the Start Month help text and the PMI help text to the fields they describe, with tests first. _Requirements: 3.7, 2.9_
-- [~] 7.9 Review S7: after Calculate with missing or invalid inputs, keyboard focus moves to the "Please correct the required inputs" warning, with component and e2e tests first. _Requirements: 9.4_
+- [x] 7.1 Tooling fixes: commit the `.gitignore` entry for `.claude/`; add a `.prettierignore` listing only `.kiro/specs/*/tasks.meta.json` (the task tool rewrites that file, so it should not block the gate); and remove the ESLint "type: module" warning without changing lint behavior (for example rename `eslint.config.js` to `eslint.config.mjs` and update any references). _Requirements: 16.4_
+- [x] 7.2 Review W5: reproduce whether Clear all inputs leaves an invalid draft in the Extra Principal or Lump Sum field, with a failing test first; if it reproduces, fix it (for example remount the tool fields with the reset key); if it does not, keep the test as a regression guard and report that no fix was needed. _Requirements: 2.6_
+- [x] 7.3 Review W6: TabbedToolSwitcher sets `aria-controls` only on the selected tab, so no tab points at a panel that is not rendered, with tests first. _Requirements: 2.4, 3.7_
+- [x] 7.4 Review W1: PayoffChart memoizes its chart series and yearly table with `useMemo` and draws the payoff markers with `ReferenceDot` instead of a per-point dot renderer, with no visible change (existing stories, a11y gate, and visual checks still pass). _Requirements: 3.6, 3.15_
+- [x] 7.5 Review W3: the app loads PayoffChart lazily with `React.lazy` and `Suspense` so Recharts is in a separate chunk fetched at the first Calculate, with a fallback that reserves the chart's space; confirm the split in the `vite build` output and keep every e2e test green. _Requirements: 3.6, 1.1, 1.4_
+- [x] 7.6 Review W7a and S5: extract a shared `useMaskedInput` hook for the caret-restore and neighbor-delete logic in MoneyInput, PercentInput, and MonthYearPicker so all three sync props the same way, and move the popover and month grid into a `MonthYearPopover` component, with no behavior change (all existing unit, property, Storybook, and e2e tests stay green). _Requirements: 5.1, 6.1, 7.1, 7.2, 7.3, 7.4, 7.6_
+- [x] 7.7 Review W7b: the Month/Year Picker popover closes when keyboard focus leaves it, with component and e2e tests first. _Requirements: 7.4_
+- [x] 7.8 Review W2: add a `describedBy` prop to MoneyInput and MonthYearPicker and link the Start Month help text and the PMI help text to the fields they describe, with tests first. _Requirements: 3.7, 2.9_
+- [x] 7.9 Review S7: after Calculate with missing or invalid inputs, keyboard focus moves to the "Please correct the required inputs" warning, with component and e2e tests first. _Requirements: 9.4_
 - [~] 7.10 Review S1, S2, S3, S6 cleanup: make TabbedToolSwitcher generic over its tab id type (removing the `as ActiveTool` cast), remove the unneeded `useCallback` wrappers and the unused `reset` from `useMortgageInputs`, give the results heading an id from `useId`, and wrap the interactions in `App.accessibility.test.tsx` in `act` so no `act(...)` warnings are logged. _Requirements: 2.3, 3.7_
 - [~] 7.11 Review S4: add a Component Library `TextInput` (label, help text via `describedBy`, ErrorList, required marker) with tests and stories first, and replace the app's reuse of the money-input CSS for the loan name and loan term fields, with no visible change. _Requirements: 4.2, 4.5, 3.13_
 - [~] 7.12 Product-owner review checkpoint: TextInput approved in Storybook and in the app's loan name and loan term fields. _Requirements: 4.2, 3.13_
-- [~] 7.13 Review W4: add an app-only `AppErrorBoundary` around `<App />` that shows a friendly message and a Reload button (the approved Button) instead of a blank page and sends nothing to the network, with tests first and a way to view it (for example a dev-only story or test route that forces an error). _Requirements: 1.6_
-- [~] 7.14 Product-owner review checkpoint: the error screen approved. _Requirements: 1.6_
-- [~] 7.15 Add `CODEBASE.md` beside `README.md`: an annotated directory tree of every workspace and its main source folders and files, linked from the README, plus a repo test that fails when a workspace or source folder exists that the tree does not list. _Requirements: 13.3_
+- [x] 7.13 Review W4: add an app-only `AppErrorBoundary` around `<App />` that shows a friendly message and a Reload button (the approved Button) instead of a blank page and sends nothing to the network, with tests first and a way to view it (for example a dev-only story or test route that forces an error). _Requirements: 1.6_
+- [x] 7.14 Product-owner review checkpoint: the error screen approved. _Requirements: 1.6_
+- [x] 7.15 Add `CODEBASE.md` beside `README.md`: an annotated directory tree of every workspace and its main source folders and files, linked from the README, plus a repo test that fails when a workspace or source folder exists that the tree does not list. _Requirements: 13.3_
 - [~] 7.16 Checkpoint: run every suite green (unit, property, `storybook:test`, e2e, lint, format) and `bash scripts/spec-conformance.sh --run-tests` with zero gaps and zero stale IDs, and commit through the pre-commit gate. _Requirements: 16.4, 16.5, 16.8_
 - [~] 7.17 Product-owner review checkpoint: final check in the app of the popover closing on Tab-out, focus moving to the warning after Calculate, and the `CODEBASE.md` tree. _Requirements: 7.4, 9.4, 13.3_
+
+### 8. PMI Cancellation by Request
+
+The product owner found that extra payments never reduced PMI with a home value entered. The automatic 78% date follows the original schedule by law, but a borrower may request cancellation once the actual balance reaches 80%. These tasks model that, and hide the overstated PMI Avoided figure when no cutoff is known (option A). They run before the remaining section 7 tasks.
+
+- [-] 8.1 Engine, tests first: write unit tests with hand-computed fixtures and the Property 17 property test file (fast-check, at least 100 runs) before the code, see them fail, then add `acceleratedPmiRequestMonth`, `acceleratedPmiRequestYear`, `acceleratedPmiRequestIndex`, and `pmiAvoidableByRequestPennies` to the engine result. Fixtures cover: extra principal moving the request date earlier, a lump sum reaching 80% in the first month, zero extra equal to the baseline date, the automatic cutoff on or before the request month (avoidable amount 0), no home value (fields absent), and a starting balance already at or below 80% (fields absent). Existing Properties 4–13 stay green. _Property 17; Requirements: 11.3, 11.5_
+- [~] 8.2 Results display, tests first: component and Playwright tests written and seen failing before the code, then ResultDisplay shows the Accelerated PMI Request Date with months sooner (only when earlier than the baseline date), the PMI Avoidable by Request figure with its servicer-approval note (only when greater than zero), and, when PMI is non-zero with neither home value nor loan term, hides PMI Avoided and shows "Add your original home value to see how much PMI you could save." The aria-live summary stays accurate, and tokens only. _Requirements: 9.2, 10.3, 11.4, 11.5, 11.6_
+- [~] 8.3 Product-owner review checkpoint: the new PMI request lines, the avoidable figure and note, and the no-home-value note approved in the app with sample loans. _Requirements: 11.4, 11.5, 11.6_
 
 ## Task Dependency Graph
 
@@ -181,14 +189,17 @@ Findings from the `/react-code-review` skill run by the product owner in a separ
     { "id": 33, "tasks": ["7.7"] },
     { "id": 34, "tasks": ["7.8"] },
     { "id": 35, "tasks": ["7.9"] },
-    { "id": 36, "tasks": ["7.10"] },
-    { "id": 37, "tasks": ["7.11"] },
-    { "id": 38, "tasks": ["7.12"] },
-    { "id": 39, "tasks": ["7.13"] },
-    { "id": 40, "tasks": ["7.14"] },
-    { "id": 41, "tasks": ["7.15"] },
-    { "id": 42, "tasks": ["7.16"] },
-    { "id": 43, "tasks": ["7.17"] }
+    { "id": 36, "tasks": ["7.15"] },
+    { "id": 37, "tasks": ["7.13"] },
+    { "id": 38, "tasks": ["7.14"] },
+    { "id": 39, "tasks": ["8.1"] },
+    { "id": 40, "tasks": ["8.2"] },
+    { "id": 41, "tasks": ["8.3"] },
+    { "id": 42, "tasks": ["7.10"] },
+    { "id": 43, "tasks": ["7.11"] },
+    { "id": 44, "tasks": ["7.12"] },
+    { "id": 45, "tasks": ["7.16"] },
+    { "id": 46, "tasks": ["7.17"] }
   ]
 }
 ```

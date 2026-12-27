@@ -12,6 +12,7 @@ import {
   cutoffDate,
   pmiCutoffFromBaseline,
   pmiRequestFromBaseline,
+  pmiRequestRow,
 } from "./pmi.js";
 import { deriveResults } from "./results.js";
 import type { EngineInput, EngineOkResult, EngineResult } from "./types.js";
@@ -39,8 +40,18 @@ export function buildSchedule(input: EngineInput): EngineResult {
     schedule,
     monthsScheduled: schedule.length,
     ...derived,
+    pmiAvoidableByRequestPennies: 0,
   };
   if (pmi > 0) {
+    const accelRequest = pmiRequestRow(input, accel.rows);
+    if (accelRequest) {
+      result.acceleratedPmiRequestMonth = accelRequest.calendarMonth;
+      result.acceleratedPmiRequestYear = accelRequest.calendarYear;
+      result.acceleratedPmiRequestIndex = accelRequest.monthIndex;
+      result.pmiAvoidableByRequestPennies = schedule
+        .filter((r) => r.monthIndex > accelRequest.monthIndex)
+        .reduce((total, r) => total + r.pmiPennies, 0);
+    }
     if (cutoff !== null && cutoff <= base.rows.length) {
       const d = cutoffDate(input, cutoff);
       result.pmiAutoTerminationMonth = d.month;

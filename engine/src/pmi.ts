@@ -34,16 +34,25 @@ export function pmiCutoffFromBaseline(
   return candidates.length === 0 ? null : Math.min(...candidates);
 }
 
+/**
+ * First row of the given schedule whose ending balance is at or below 80% of
+ * Original Home Value (Requirements 11.1, 11.3). Null when the home value is
+ * missing or the starting balance is already at or below 80%.
+ */
+export function pmiRequestRow(input: EngineInput, rows: Row[]): Row | null {
+  const home = input.originalHomeValuePennies ?? 0;
+  if (home <= 0) return null;
+  const limit = BigInt(home) * 80n;
+  if (BigInt(input.balancePennies) * 100n <= limit) return null;
+  return rows.find((r) => BigInt(r.endBalancePennies) * 100n <= limit) ?? null;
+}
+
 /** Request date from already-built baseline rows. */
 export function pmiRequestFromBaseline(
   input: EngineInput,
   baseline: Row[],
 ): { month: number; year: number } | null {
-  const home = input.originalHomeValuePennies ?? 0;
-  if (home <= 0) return null;
-  const limit = BigInt(home) * 80n;
-  if (BigInt(input.balancePennies) * 100n <= limit) return null;
-  const row = baseline.find((r) => BigInt(r.endBalancePennies) * 100n <= limit);
+  const row = pmiRequestRow(input, baseline);
   return row ? { month: row.calendarMonth, year: row.calendarYear } : null;
 }
 

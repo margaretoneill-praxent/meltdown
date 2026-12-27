@@ -67,6 +67,13 @@ export interface EngineOkResult {
   /** Calendar month the balance reaches 80% of home value, when applicable (Requirement 11.1). */
   pmiRequestMonth?: number;
   pmiRequestYear?: number;
+  /** Calendar month the accelerated balance first reaches 80% of home value (Requirement 11.3). */
+  acceleratedPmiRequestMonth?: number;
+  acceleratedPmiRequestYear?: number;
+  /** 1-based row index of the accelerated request month (Requirement 11.3). */
+  acceleratedPmiRequestIndex?: number;
+  /** Accelerated-schedule PMI charged after the accelerated request month; 0 when not applicable (Requirement 11.5). */
+  pmiAvoidableByRequestPennies: number;
 }
 
 export type EngineErrorResult = {

@@ -137,6 +137,10 @@ type EngineResult =
       pmiAutoTerminationYear?: number;
       pmiRequestMonth?: number;
       pmiRequestYear?: number;
+      acceleratedPmiRequestMonth?: number; // accelerated balance first ≤ 80% of home value
+      acceleratedPmiRequestYear?: number;
+      acceleratedPmiRequestIndex?: number; // 1-based row index of that month
+      pmiAvoidableByRequestPennies: number; // accelerated PMI after that month; 0 when n/a
     }
   | { ok: false; error: "INSUFFICIENT_PAYMENT" | "NO_PAYOFF" };
 
@@ -156,6 +160,8 @@ interface Row {
 Row invariants: `interestPennies + principalPennies ≤ piPaymentPennies + extraPrincipalPennies (+ lumpSumPennies on its single row)`, `endBalancePennies = startBalancePennies − principalPennies`, the final row's payment closes exactly at zero, and rows stop at zero balance.
 
 **PMI request date computation**: the engine scans the baseline schedule for the first row where `endBalancePennies ≤ originalHomeValuePennies * 0.80` and returns that row's calendar month/year as `pmiRequestMonth/pmiRequestYear`. It is returned only when `originalHomeValuePennies` is supplied and the current balance exceeds 80% of that value.
+
+**Accelerated PMI request date and PMI avoidable by request** (Requirements 11.3–11.5): under the Homeowners Protection Act, automatic termination at 78% follows the original schedule, but a borrower may request cancellation when the balance actually reaches 80% based on actual payments. Extra principal and lump sums move only that second date. The engine therefore also scans the **accelerated** schedule for the first row where `endBalancePennies * 100 ≤ originalHomeValuePennies * 80` (integer math), under the same eligibility conditions as the baseline request date. It returns that row's calendar month/year and 1-based month index as `acceleratedPmiRequestMonth`, `acceleratedPmiRequestYear` and `acceleratedPmiRequestIndex`, plus `pmiAvoidableByRequestPennies`: the sum of the accelerated schedule's `pmiPennies` on rows with `monthIndex` greater than that index. The automatic cutoff is unchanged, so this sum is zero when the automatic cutoff falls on or before the request month. The app shows the accelerated date only when it is earlier than the baseline request date, as months sooner (baseline index minus accelerated index), and shows the avoidable figure only when it is greater than zero (Requirements 11.4, 11.5). When PMI is non-zero and neither `originalHomeValuePennies` nor `loanTermMonths` is supplied, the engine still reports `pmiAvoidedPennies`, but the app hides it and shows the "Add your original home value" note instead, because without a cutoff the figure assumes PMI runs until payoff and overstates the savings (Requirement 11.6).
 
 ### UI component interfaces
 
@@ -288,3 +294,7 @@ For every string a user can type, the as-you-type percent formatter produces tex
 ### Property 16: Month/year mask round trip
 
 For every valid month (1 to 12) and four-digit year, formatting gives exactly `MM/YYYY` with a zero-padded month and parsing that text returns the same month and year; for every typed string, the mask output contains only digits and at most one slash at position three, and masking it again changes nothing. **Validates: Requirements 7.1, 7.2, 7.6**
+
+### Property 17: Accelerated PMI request reference model
+
+For every generated valid input with non-zero PMI and an Original Home Value whose starting balance exceeds 80% of it, the Accelerated PMI Request Date equals the calendar month of the first accelerated row whose ending balance times 100 is at or below the home value times 80, computed independently with integer math. It is never later than the baseline PMI Request Date, and equals it when extra principal and lump sum are zero. The PMI Avoidable by Request equals the sum of accelerated-row PMI after that month, is never negative, and is zero when the automatic cutoff is on or before that month. **Validates: Requirements 11.3, 11.5**
