@@ -1,5 +1,5 @@
 import "./App.css";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buildSchedule } from "@meltdown/engine";
 import type { EngineOkResult, Row } from "@meltdown/engine";
 import { Button, TabbedToolSwitcher, YetiMascot } from "@meltdown/ui";
@@ -14,7 +14,7 @@ import { createInitialState, useMortgageInputs } from "./state/mortgageInputs";
 import type { MortgageInputs } from "./state/mortgageInputs";
 import { clearInputs, loadInputs, saveInputs } from "./state/persistence";
 
-const TABS = [
+const TABS: { id: ActiveTool; label: string }[] = [
   { id: "extra", label: "Extra Principal" },
   { id: "lump", label: "Lump Sum" },
 ];
@@ -74,13 +74,13 @@ export function App({ now = systemNow }: AppProps = {}) {
   // Bumping the key remounts the tool fields, so an unparseable draft (whose
   // value is already null) is cleared too (Req 2.6).
   const [resetCount, setResetCount] = useState(0);
-  const handleReset = useCallback(() => {
+  const handleReset = () => {
     setResetCount((n) => n + 1);
     const fresh = createInitialState(now());
     pristine.current = fresh;
     resetTo(fresh);
     clearInputs();
-  }, [resetTo, now]);
+  };
 
   const [activeTab, setActiveTab] = useState<ActiveTool>("extra");
   const [calculation, setCalculation] = useState<Calculation | null>(null);
@@ -88,7 +88,7 @@ export function App({ now = systemNow }: AppProps = {}) {
   const toolRegion = useRef<HTMLElement>(null);
 
   // Recalculate only on Calculate (Req 9.5); the engine call is pure.
-  const handleCalculate = useCallback(() => {
+  const handleCalculate = () => {
     const built = buildEngineInput(inputs, activeTab, now());
     let outcome: Outcome;
     if (!built.ok) {
@@ -116,7 +116,7 @@ export function App({ now = systemNow }: AppProps = {}) {
     setCalculation({ inputs, tool: activeTab, outcome });
     // One request per press, so repeated failures refocus the warning (Req 9.4).
     if (outcome.kind !== "ok") setWarningFocusRequest((n) => n + 1);
-  }, [inputs, activeTab, now]);
+  };
 
   // Move focus to the warning only when a Calculate press asks for it, never
   // on typing or tab switches (Req 9.4). The effect keys on the counter alone.
@@ -161,7 +161,7 @@ export function App({ now = systemNow }: AppProps = {}) {
           <TabbedToolSwitcher
             tabs={TABS}
             activeId={activeTab}
-            onSelect={(id) => setActiveTab(id as ActiveTool)}
+            onSelect={(id) => setActiveTab(id)}
           >
             {(id) =>
               id === "extra" ? (

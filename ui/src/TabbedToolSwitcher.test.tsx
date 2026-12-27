@@ -129,3 +129,36 @@ describe("TabbedToolSwitcher keyboard support (Req 3.7, 2.4)", () => {
     expect(onSelect).toHaveBeenLastCalledWith("extra");
   });
 });
+
+type ToolId = "extra" | "lump";
+const typedTabs: { id: ToolId; label: string }[] = [
+  { id: "extra", label: "Extra Principal" },
+  { id: "lump", label: "Lump Sum" },
+];
+
+describe("TabbedToolSwitcher is generic over its tab id type (Req 2.3)", () => {
+  it("passes the id union to onSelect and children, and rejects ids outside it", () => {
+    const seen: ToolId[] = [];
+    render(
+      <TabbedToolSwitcher
+        tabs={typedTabs}
+        activeId="extra"
+        onSelect={(id) => seen.push(id)}
+      >
+        {(id) => <p>{id}</p>}
+      </TabbedToolSwitcher>,
+    );
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("extra");
+
+    render(
+      <TabbedToolSwitcher<ToolId>
+        tabs={typedTabs}
+        // @ts-expect-error "other" is not in the ToolId union
+        activeId="other"
+        onSelect={() => undefined}
+      >
+        {() => null}
+      </TabbedToolSwitcher>,
+    );
+  });
+});

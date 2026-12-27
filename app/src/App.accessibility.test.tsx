@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
@@ -42,6 +42,20 @@ describe("App landmarks and mascot (Req 3.5, 15.1)", () => {
     expect(within(slot).getByRole("img", { name: /yeti/i })).toBeVisible();
     // The chart is a lazy chunk, so its table arrives after the first render.
     expect(await within(slot).findByRole("table")).toBeInTheDocument();
+  });
+
+  it("labels the results region by its heading (Req 3.7)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillRequired(user);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    const region = await screen.findByRole("region", { name: "Your results" });
+    const heading = within(region).getByRole("heading", {
+      level: 2,
+      name: "Your results",
+    });
+    expect(region).toHaveAttribute("aria-labelledby", heading.id);
+    expect(heading.id).not.toBe("");
   });
 
   it("keeps the footer when results are shown (Req 15.1)", async () => {
@@ -89,7 +103,7 @@ describe("App keyboard operability (Req 3.7)", () => {
   it("switches tabs with arrow keys (Req 3.7)", async () => {
     const user = userEvent.setup();
     render(<App />);
-    screen.getByRole("tab", { name: "Extra Principal" }).focus();
+    act(() => screen.getByRole("tab", { name: "Extra Principal" }).focus());
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Lump Sum" })).toHaveAttribute(
       "aria-selected",
@@ -108,7 +122,10 @@ describe("App keyboard operability (Req 3.7)", () => {
       const user = userEvent.setup();
       render(<App />);
       await fillRequired(user);
-      screen.getByRole("button", { name: "Calculate" }).focus();
+      // A bare DOM focus() blurs the last money field, which reformats it in
+      // React state, so the call needs act.
+      const calculate = screen.getByRole("button", { name: "Calculate" });
+      act(() => calculate.focus());
       await user.keyboard(key);
       expect(await screen.findByTestId("results-area")).toBeInTheDocument();
     },

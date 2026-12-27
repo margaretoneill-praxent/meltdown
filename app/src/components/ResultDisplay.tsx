@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useId } from "react";
 import "./ResultDisplay.css";
 import { formatMoney, YetiMascot } from "@meltdown/ui";
 import type { EngineOkResult, Row } from "@meltdown/engine";
@@ -76,6 +76,7 @@ export function ResultDisplay({
   pmiCutoffKnown,
   showEmptyState,
 }: ResultDisplayProps) {
+  const headingId = useId();
   const fewerDuration = result
     ? formatFewerPaymentsDuration(result.fewerPayments)
     : null;
@@ -110,9 +111,9 @@ export function ResultDisplay({
         <section
           data-testid="results-area"
           className="meltdown-results"
-          aria-labelledby="meltdown-results-heading"
+          aria-labelledby={headingId}
         >
-          <h2 id="meltdown-results-heading">Your results</h2>
+          <h2 id={headingId}>Your results</h2>
           <dl className="meltdown-figures">
             <div>
               <dt>Interest saved</dt>

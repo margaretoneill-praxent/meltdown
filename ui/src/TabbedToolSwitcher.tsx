@@ -2,8 +2,8 @@ import { useId, useRef } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import "./TabbedToolSwitcher.css";
 
-export interface TabDefinition {
-  id: string;
+export interface TabDefinition<T extends string = string> {
+  id: T;
   label: string;
 }
 
@@ -13,23 +13,23 @@ export interface TabDefinition {
  * components are never mounted. Follows the WAI-ARIA tabs pattern with
  * automatic activation (Req 2.3, 3.7).
  */
-export interface TabbedToolSwitcherProps {
-  tabs: TabDefinition[];
-  activeId: string;
-  onSelect(id: string): void;
-  children: (activeId: string) => ReactNode;
+export interface TabbedToolSwitcherProps<T extends string = string> {
+  tabs: TabDefinition<T>[];
+  activeId: T;
+  onSelect(id: T): void;
+  children: (activeId: T) => ReactNode;
 }
 
-export function TabbedToolSwitcher({
+export function TabbedToolSwitcher<T extends string>({
   tabs,
   activeId,
   onSelect,
   children,
-}: TabbedToolSwitcherProps) {
+}: TabbedToolSwitcherProps<T>) {
   const baseId = useId();
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const tabDomId = (id: string) => `${baseId}-tab-${id}`;
-  const panelDomId = (id: string) => `${baseId}-panel-${id}`;
+  const tabRefs = useRef<Partial<Record<T, HTMLButtonElement | null>>>({});
+  const tabDomId = (id: T) => `${baseId}-tab-${id}`;
+  const panelDomId = (id: T) => `${baseId}-panel-${id}`;
 
   function handleKeyDown(
     event: KeyboardEvent<HTMLButtonElement>,
