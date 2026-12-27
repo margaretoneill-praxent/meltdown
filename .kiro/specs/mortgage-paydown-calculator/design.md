@@ -39,6 +39,20 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is out
   - The hex-color and inline-px checks that `scripts/lint-token-literals.sh` performs on TS and TSX move into ESLint `no-restricted-syntax` selectors. The script is retired only once ESLint enforces the same patterns. `scripts/react-review-check.sh` keeps only the checks ESLint does not cover.
   - A new canonical root script, `typecheck`, runs `tsc --noEmit` in every workspace. The pre-commit gate runs it after lint.
   - Existing violations the new rules report are fixed in place. Where a finding is a real bug, it gets a failing test first.
+- **Local deployment to S3 and CloudFront (Requirement 17).** Releases are deployed from the product owner's machine only; CI never deploys and holds no AWS access.
+  - **`npm run build`** (root) delegates to the app's `tsc --noEmit && vite build`, which writes `app/dist`.
+  - **`npm run deploy`** runs `scripts/deploy.sh`, which uses `set -euo pipefail` and stops at the first failure. In order, it:
+    1. refuses unless on `main` with a clean working tree;
+    2. runs `npm run lint`, `npm run typecheck`, and `npm run test:unit`;
+    3. runs `npm run build`;
+    4. checks that `app/dist/index.html` exists, which guards `--delete` against syncing an empty or missing folder;
+    5. syncs `app/dist/assets/` with `Cache-Control: public, max-age=31536000, immutable`;
+    6. syncs the rest of `app/dist` (`index.html`, `site.webmanifest`, favicons) with `Cache-Control: no-cache`, using `--delete` so removed files disappear (the delete applies across the bucket, excluding nothing the build produces);
+    7. runs `aws cloudfront create-invalidation --paths "/*"`.
+  - **AWS identifiers.** Every AWS call passes `--profile meltdown-deploy`. The bucket, distribution ID, and profile are constants at the top of the script, and they are identifiers, not secrets. Credentials stay in the developer's `~/.aws` files.
+  - **Dry run.** A `--dry-run` flag prints each command instead of running AWS calls, and passes `--dryrun` to `aws s3 sync`.
+  - **Repo tests.** They run the script with a stub `aws` executable placed first on `PATH` and a temp git repo or env overrides. They verify the guard order, the exact arguments, the two cache headers, and that no AWS call happens when a guard fails.
+  - **Dependencies.** The AWS CLI is a system tool, not an npm package, so no package approval is needed. `build` and `deploy` join the canonical scripts in the steering file.
 - **Steering files as the process home.** Spec-first change flow, tests-first authorship, commit message conventions, the React code review checklist applied by the pre-commit gate, the approved package list, canonical scripts, and the Repository Safeguards policy live in `.kiro/steering/*.md` and are in context for every coding turn (Requirements 16.3, 16.4).
 
 ## Architecture

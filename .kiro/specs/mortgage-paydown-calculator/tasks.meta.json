@@ -1486,6 +1486,25 @@
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798398773574
       }
+    ],
+    "11.1 Build and deploy scripts, tests first: add the root `build` and `deploy` scripts and `scripts/deploy.sh` per the design (main-and-clean guard, lint, typecheck, unit tests, build, `app/dist/index.html` check, assets synced with the immutable cache header, the rest synced with `no-cache` and `--delete`, then a `/*` CloudFront invalidation, all with `--profile meltdown-deploy`, plus a `--dry-run` flag); amend the steering file's canonical scripts with `build` and `deploy` and note the AWS CLI as a system tool; write repo tests that run the script against a stub `aws` on `PATH` to prove guard order, exact arguments, both cache headers, and no AWS call when a guard fails; confirm no AWS credentials exist anywhere in the repo; update the README (Live demo link https://da0fgxad3lue8.cloudfront.net, a short Deploy section, the `build` and `deploy` rows in the scripts table) and `CODEBASE.md`. Never run a real deploy in this task. _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 16.3_": [
+      {
+        "executionId": "7f4edb8a-67d6-4f96-aa09-53875e06a00e",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798400479280
+      },
+      {
+        "executionId": "7f4edb8a-67d6-4f96-aa09-53875e06a00e",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798400512369
+      }
+    ],
+    "11.2 Product-owner checkpoint: the product owner runs `npm run deploy -- --dry-run`, then the real `npm run deploy` from her machine, and confirms the live site at https://da0fgxad3lue8.cloudfront.net shows the current build. _Requirements: 17.2, 17.3, 17.4_": [
+      {
+        "executionId": "7f4edb8a-67d6-4f96-aa09-53875e06a00e",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798400480530
+      }
     ]
   }
 }

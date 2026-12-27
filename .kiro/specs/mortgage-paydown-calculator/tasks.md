@@ -130,6 +130,13 @@ The product owner found that `npm run lint` never linted a `.ts` or `.tsx` file 
 - [x] 10.2 Fix every violation the new rules report, tests first where a finding is a real bug (for example a missing hook dependency that causes stale state). Don't silence rules with disable comments unless a finding is a confirmed false positive, documented inline with the reason. Retire `scripts/lint-token-literals.sh` if ESLint now covers all of its checks, and trim `scripts/react-review-check.sh` to the checks ESLint does not cover, updating the pre-commit hook, steering, `CODEBASE.md`, and their repo tests to match. Every suite stays green, including spec conformance with zero gaps. _Requirements: 16.4, 16.10, 16.11_
 - [x] 10.3 Product-owner review checkpoint: lint and type-check gate approved, with the list of violations found and how each was fixed. _Requirements: 16.10, 16.11_
 
+### 11. Local Deployment to AWS
+
+The product owner set up an AWS deploy user (local profile `meltdown-deploy`), an S3 bucket, and a CloudFront distribution, and wants to deploy from her own machine only, never from CI. The live URL is https://da0fgxad3lue8.cloudfront.net.
+
+- [-] 11.1 Build and deploy scripts, tests first: add the root `build` and `deploy` scripts and `scripts/deploy.sh` per the design (main-and-clean guard, lint, typecheck, unit tests, build, `app/dist/index.html` check, assets synced with the immutable cache header, the rest synced with `no-cache` and `--delete`, then a `/*` CloudFront invalidation, all with `--profile meltdown-deploy`, plus a `--dry-run` flag); amend the steering file's canonical scripts with `build` and `deploy` and note the AWS CLI as a system tool; write repo tests that run the script against a stub `aws` on `PATH` to prove guard order, exact arguments, both cache headers, and no AWS call when a guard fails; confirm no AWS credentials exist anywhere in the repo; update the README (Live demo link https://da0fgxad3lue8.cloudfront.net, a short Deploy section, the `build` and `deploy` rows in the scripts table) and `CODEBASE.md`. Never run a real deploy in this task. _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 16.3_
+- [~] 11.2 Product-owner checkpoint: the product owner runs `npm run deploy -- --dry-run`, then the real `npm run deploy` from her machine, and confirms the live site at https://da0fgxad3lue8.cloudfront.net shows the current build. _Requirements: 17.2, 17.3, 17.4_
+
 ## Task Dependency Graph
 
 ```json
@@ -219,7 +226,9 @@ The product owner found that `npm run lint` never linted a `.ts` or `.tsx` file 
     { "id": 48, "tasks": ["7.17"] },
     { "id": 49, "tasks": ["10.1"] },
     { "id": 50, "tasks": ["10.2"] },
-    { "id": 51, "tasks": ["10.3"] }
+    { "id": 51, "tasks": ["10.3"] },
+    { "id": 52, "tasks": ["11.1"] },
+    { "id": 53, "tasks": ["11.2"] }
   ]
 }
 ```

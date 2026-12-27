@@ -360,3 +360,19 @@ Phase 2 (multi-debt snowball/avalanche planning, biweekly payment option) is int
 16.10 THE Meltdown Repository's `lint` script SHALL lint every TypeScript and TSX source file in the `tokens`, `engine`, `ui`, and `app` workspaces, and in `scripts`, with the typescript-eslint recommended rules and the React Hooks rules (`react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps`) reported as errors, while keeping the existing design-token literal rules, and SHALL exit non-zero when any violation is found.
 
 16.11 WHEN a commit is made, THEN the pre-commit gate SHALL also run a strict TypeScript type check (`tsc --noEmit`) for every workspace and block the commit when any workspace has a type error.
+
+### Requirement 17: Deployment from the Developer's Machine
+
+**User Story:** As the product owner, I want one command that safely builds and deploys the app from my own machine to AWS, so releases are repeatable and the live site never receives untested or uncommitted code.
+
+#### Acceptance Criteria
+
+17.1 THE Meltdown Repository SHALL provide a root `build` script that produces the production build of the Meltdown App in `app/dist`.
+
+17.2 THE Meltdown Repository SHALL provide a root `deploy` script, run from the developer's machine using the local AWS CLI profile `meltdown-deploy`, that uploads `app/dist` to the S3 bucket `meltdown-app-mao` with deletion of removed files and then invalidates every path on the CloudFront distribution `E1HXBV75LT0161`.
+
+17.3 WHEN the `deploy` script runs, THEN it SHALL stop before uploading anything unless the current branch is `main`, the working tree has no uncommitted changes, lint, the type check, and the unit test suites pass, the build succeeds, and `app/dist/index.html` exists.
+
+17.4 THE `deploy` script SHALL upload hashed build assets with a long-lived immutable cache header and upload `index.html`, the web app manifest, and the favicons with a no-cache header, so visitors receive a new release immediately after deployment.
+
+17.5 THE Meltdown Repository SHALL NOT contain AWS access keys or other AWS credentials, SHALL reference AWS only by profile name, bucket name, and distribution ID, and SHALL NOT deploy from continuous integration.

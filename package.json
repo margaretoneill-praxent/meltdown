@@ -11,6 +11,8 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @meltdown/app",
+    "build": "npm run build -w @meltdown/app",
+    "deploy": "bash scripts/deploy.sh",
     "storybook": "npm run storybook -w @meltdown/ui",
     "storybook:build": "npm run build-storybook -w @meltdown/ui",
     "storybook:test": "npm run test-storybook -w @meltdown/ui",

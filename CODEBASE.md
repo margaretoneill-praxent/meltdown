@@ -68,6 +68,7 @@ Meltdown/
 │   ├── spec-conformance.mjs     Conformance check logic
 │   ├── react-review-check.sh    Pre-commit checks ESLint lacks (onClick roles, img alt, console.log)
 │   ├── lint-token-literals.sh   Pre-commit scan for rgb(), px spacing, and px media queries in code strings
+│   ├── deploy.sh                Local deploy to S3 and CloudFront (clean main only, --dry-run)
 │   ├── generate-favicons.mjs    Builds favicons from the yeti artwork
 │   └── generate-yeti-assets.mjs Builds optimized yeti images
 └── .kiro/                       Spec-driven workflow files

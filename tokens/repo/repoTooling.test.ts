@@ -139,6 +139,8 @@ describe("steering files document packages and scripts (Req 16.3)", () => {
   const steering = read(".kiro/steering/packages-and-scripts.md");
   const canonical = [
     "dev",
+    "build",
+    "deploy",
     "storybook",
     "storybook:build",
     "storybook:test",
