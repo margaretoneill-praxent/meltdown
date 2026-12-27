@@ -10,22 +10,44 @@
 .meltdown-results-live:empty {
   display: none;
 }
+.meltdown-empty-state {
+  margin: 0;
+  color: var(--meltdown-color-text);
+}
+.meltdown-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-gap-field);
+  padding-top: var(--meltdown-padding-glacier);
+  border-top: var(--meltdown-border-width) solid var(--meltdown-color-border);
+}
 .meltdown-results h2 {
-  margin-block: 0 var(--meltdown-gap-field);
+  margin: 0;
   color: var(--meltdown-color-heading);
 }
+.meltdown-results p {
+  margin: 0;
+}
+/* Fluid columns without a media query: one column on phones, more when wide. */
 .meltdown-figures {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--meltdown-gap-field);
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 .meltdown-figures dt {
   color: var(--meltdown-color-text);
+  font-size: var(--meltdown-font-size-label);
+  font-weight: var(--meltdown-font-weight-label);
+  line-height: var(--meltdown-line-height-label);
 }
 .meltdown-figures dd {
-  margin: 0;
+  margin: var(--meltdown-spacing-flake) 0 0;
   color: var(--meltdown-color-text);
-  font-weight: 700;
+  font-size: var(--meltdown-font-size-figure);
+  font-weight: var(--meltdown-font-weight-figure);
+  line-height: var(--meltdown-line-height-figure);
 }
 /* Arctic Teal highlights savings as a chip with Glacier White text, the
    documented AA pairing in tokens/src/index.ts. */

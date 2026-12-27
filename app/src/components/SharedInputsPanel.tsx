@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import {
+  Button,
   ErrorList,
   MoneyInput,
   MonthYearPicker,
@@ -39,7 +40,10 @@ export function SharedInputsPanel({
   const nameInvalid = hasAccountNumberLikeDigits(inputs.loanName);
 
   return (
-    <section className="meltdown-shared-inputs" aria-labelledby={headingId}>
+    <section
+      className="meltdown-shared-inputs meltdown-panel"
+      aria-labelledby={headingId}
+    >
       <h2 id={headingId} className="meltdown-shared-inputs__heading">
         Your mortgage
       </h2>
@@ -49,16 +53,19 @@ export function SharedInputsPanel({
         className="meltdown-shared-inputs__group"
       >
         <legend className="meltdown-shared-inputs__legend">Loan</legend>
-        <div className="meltdown-shared-inputs__field">
+        {/* Reuses the approved MoneyInput field styles so every text field matches (Req 3.13, 3.14). */}
+        <div
+          className={`meltdown-money-input${nameInvalid ? " meltdown-money-input--error" : ""}`}
+        >
           <label
-            className="meltdown-shared-inputs__label"
+            className="meltdown-money-input__label"
             htmlFor={`${headingId}-name`}
           >
             Loan name (optional)
           </label>
           <input
             id={`${headingId}-name`}
-            className="meltdown-shared-inputs__control"
+            className="meltdown-money-input__field"
             type="text"
             autoComplete="off"
             value={inputs.loanName}
@@ -149,16 +156,15 @@ export function SharedInputsPanel({
           onChange={(v) => onChange("reference", v)}
         />
       </fieldset>
-      <button
-        type="button"
-        className="meltdown-shared-inputs__reset"
-        onClick={() => {
-          setResetKey((k) => k + 1);
-          onReset?.();
-        }}
-      >
-        Clear all inputs
-      </button>
+      <div className="meltdown-shared-inputs__actions">
+        <Button
+          label="Clear all inputs"
+          onClick={() => {
+            setResetKey((k) => k + 1);
+            onReset?.();
+          }}
+        />
+      </div>
     </section>
   );
 }

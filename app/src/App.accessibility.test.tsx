@@ -150,10 +150,12 @@ describe("focus-visible styles (Req 3.7)", () => {
     expect(rule![0]).toMatch(/var\(--meltdown-/);
   });
 
-  it("app-only controls define :focus-visible using tokens (Req 3.7)", () => {
+  it("app-only controls reuse the approved focus ring and add no ring of their own (Req 3.7, 3.14)", () => {
     const panel = appCss("components/SharedInputsPanel.css");
-    expect(panel).toMatch(/__control:focus-visible/);
-    expect(panel).toMatch(/__reset:focus-visible/);
+    expect(panel).not.toMatch(/:focus/);
+    const money = css("MoneyInput.css");
+    expect(money).toMatch(/__field:focus-visible/);
+    expect(css("Button.css")).toMatch(/\.meltdown-button:focus-visible/);
   });
 
   it("ships a :focus-visible rule for every ui css file with controls (Req 3.7)", () => {

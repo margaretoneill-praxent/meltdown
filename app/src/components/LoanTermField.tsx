@@ -45,13 +45,16 @@ export function LoanTermField({
   }
 
   return (
-    <div className="meltdown-shared-inputs__field">
-      <label className="meltdown-shared-inputs__label" htmlFor={id}>
+    // Reuses the approved MoneyInput field styles (Req 3.13, 3.14).
+    <div
+      className={`meltdown-money-input${invalid ? " meltdown-money-input--error" : ""}`}
+    >
+      <label className="meltdown-money-input__label" htmlFor={id}>
         {label}
       </label>
       <input
         id={id}
-        className="meltdown-shared-inputs__control"
+        className="meltdown-money-input__field"
         type="text"
         inputMode="numeric"
         autoComplete="off"

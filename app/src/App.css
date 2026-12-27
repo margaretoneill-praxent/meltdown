@@ -1,33 +1,57 @@
-/* Mobile-first base: single column, no page margin so 360px viewports fit.
+/* Mobile-first base: single column, no page margin so the smallest phones fit.
    Wider layouts come from tokens/winter.css min-width queries (Req 3.8, 3.9). */
 body {
   margin: 0;
   background: var(--meltdown-color-page);
   color: var(--meltdown-color-text);
 }
-.meltdown-tool {
-  display: flex;
-  flex-direction: column;
-  gap: var(--meltdown-gap-field);
-}
 
-.meltdown-empty-state,
-.meltdown-results {
-  margin: 0;
-  padding: var(--meltdown-padding-snowdrift);
-  border: 1px solid var(--meltdown-color-border);
-  border-radius: var(--meltdown-radius-igloo);
-  color: var(--meltdown-color-text);
+/* The header, main layout and footer share one centered column. */
+.meltdown-header,
+.meltdown-disclaimer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--meltdown-layout-max);
+  margin-inline: auto;
+  padding-inline: var(--meltdown-padding-snowbank);
 }
 .meltdown-header {
   display: flex;
-  padding-inline: var(--meltdown-padding-snowbank);
   align-items: center;
   gap: var(--meltdown-gap-field);
+  padding-block: var(--meltdown-padding-snowbank);
 }
 .meltdown-header h1 {
   margin: 0;
   color: var(--meltdown-color-heading);
+}
+
+/* Clean white panels on the Glacier White page: inputs, tools and results. */
+.meltdown-panel {
+  box-sizing: border-box;
+  padding: var(--meltdown-padding-panel);
+  border: var(--meltdown-border-width) solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-igloo);
+  background: var(--meltdown-color-field);
+  color: var(--meltdown-color-text);
+}
+.meltdown-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meltdown-gap-section);
+}
+.meltdown-tools > .meltdown-button {
+  align-self: flex-start;
+}
+/* The tools panel already pads its content, so the tab panel adds none and
+   the amount field lines up with the tabs and Calculate. The ErrorList brings
+   its own top margin, so the tool needs no extra gap. */
+.meltdown-tools .meltdown-tabs__panel {
+  padding: 0;
+}
+.meltdown-tool {
+  display: flex;
+  flex-direction: column;
 }
 .meltdown-visuals {
   display: flex;
@@ -38,8 +62,6 @@ body {
 /* Reasonable tap targets on touch screens (Req 3.8). */
 .meltdown-button,
 .meltdown-tabs__tab,
-.meltdown-shared-inputs__reset,
-.meltdown-shared-inputs__control,
 .meltdown-money-input__field {
   min-height: var(--meltdown-spacing-floe);
 }

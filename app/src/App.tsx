@@ -119,7 +119,11 @@ export function App() {
           onChange={setField}
           onReset={handleReset}
         />
-        <section data-testid="tool-region" aria-label="Payoff tools">
+        <section
+          data-testid="tool-region"
+          className="meltdown-tools meltdown-panel"
+          aria-label="Payoff tools"
+        >
           <TabbedToolSwitcher
             tabs={TABS}
             activeId={activeTab}

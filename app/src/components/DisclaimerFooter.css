@@ -1,7 +1,9 @@
+/* Width, centering and side padding come from the shared column in App.css. */
 .meltdown-disclaimer {
-  padding: var(--meltdown-padding-snowdrift);
-  border-top: 1px solid var(--meltdown-color-border);
+  padding-block: var(--meltdown-padding-glacier);
   color: var(--meltdown-color-text);
+  font-size: var(--meltdown-font-size-small);
+  line-height: var(--meltdown-line-height-small);
 }
 .meltdown-disclaimer p {
   margin: 0;
