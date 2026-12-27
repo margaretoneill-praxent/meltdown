@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { MonthYearPicker } from "./MonthYearPicker";
@@ -357,6 +357,115 @@ describe("MonthYearPicker popover (Req 7.3, 7.4)", () => {
     await user.click(screen.getByRole("button", { name: "May 2026" }));
     expect(screen.queryByRole("list")).toBeNull();
     expect(field.value).toBe("05/2026");
+  });
+});
+
+describe("MonthYearPicker closes when focus leaves it (Req 7.4)", () => {
+  function setupWithNeighbors(initial?: MY) {
+    const onChange = vi.fn<(v: MY) => void>();
+    render(
+      <>
+        <button>before</button>
+        <MonthYearPicker
+          label="Reference month"
+          value={initial}
+          onChange={onChange}
+          now={NOW}
+        />
+        <button>after</button>
+      </>,
+    );
+    const field = screen.getByLabelText("Reference month") as HTMLInputElement;
+    return { onChange, field };
+  }
+
+  it("Tab past the last popover control closes it and focus lands on the next page element (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setupWithNeighbors({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    expect(screen.getByRole("button", { name: "March 2027" })).toHaveFocus();
+    await user.tab();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "after" })).toHaveFocus();
+    expect(field.value).toBe("03/2027");
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("Shift+Tab from the first popover control stays open on the calendar button and field, then closes on the element before the picker (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setupWithNeighbors({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    screen.getByRole("button", { name: "Previous year" }).focus();
+    await user.tab({ shift: true });
+    expect(calendarButton()).toHaveFocus();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.tab({ shift: true });
+    expect(screen.getByLabelText("Reference month")).toHaveFocus();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.tab({ shift: true });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "before" })).toHaveFocus();
+  });
+
+  it("Tab within the popover keeps it open (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setupWithNeighbors({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    screen.getByRole("button", { name: "Previous year" }).focus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Next year" })).toHaveFocus();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "March 2027" })).toHaveFocus();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("Tab from the calendar button into the popover keeps it open (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setupWithNeighbors({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    calendarButton().focus();
+    await user.tab();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous year" })).toHaveFocus();
+  });
+
+  it("programmatic focus elsewhere closes it without pulling focus back (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    setupWithNeighbors({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    const before = screen.getByRole("button", { name: "before" });
+    before.focus();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(before).toHaveFocus();
+  });
+
+  it("a month click still picks and closes when focus briefly lands on null (Req 7.3, 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setupWithNeighbors({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    const june = screen.getByRole("button", { name: "June 2027" });
+    // Safari and Chromium can blur with relatedTarget null mid-click.
+    fireEvent.blur(screen.getByRole("button", { name: "March 2027" }), {
+      relatedTarget: null,
+    });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.click(june);
+    expect(field.value).toBe("06/2027");
+    expect(onChange).toHaveBeenLastCalledWith({ month: 6, year: 2027 });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(field).toHaveFocus();
+  });
+
+  it("tabbing out leaves the value unchanged (Req 7.4)", async () => {
+    const user = userEvent.setup();
+    const { field, onChange } = setupWithNeighbors({ month: 3, year: 2027 });
+    await user.click(calendarButton());
+    await user.keyboard("{ArrowRight}");
+    await user.tab();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(field.value).toBe("03/2027");
+    expect(onChange).not.toHaveBeenCalled();
   });
 });
 

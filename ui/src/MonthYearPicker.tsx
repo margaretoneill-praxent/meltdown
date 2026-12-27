@@ -152,6 +152,10 @@ export function MonthYearPicker({
   function handleBlur(event: FocusEvent<HTMLDivElement>) {
     const next = event.relatedTarget as Node | null;
     if (next && rootRef.current?.contains(next)) return;
+    // Focus moved to another element: close without pulling focus back. A null
+    // relatedTarget (Safari and Chromium can report it mid-click on a month
+    // button) is not treated as leaving; click-outside covers the mouse. (Req 7.4)
+    if (next) setAnchor(null);
     setBlurred(true);
   }
 

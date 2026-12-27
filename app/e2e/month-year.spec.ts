@@ -141,6 +141,28 @@ test("picks a month by keyboard and closes with Escape unchanged (Req 7.3, 7.4)"
   await expect(field).toBeFocused();
 });
 
+test("closes when Tab moves focus out of the popover and leaves the value alone (Req 7.4)", async ({
+  page,
+}) => {
+  const field = page.getByLabel(LABEL, { exact: true });
+  await field.fill("06/2027");
+  await page.getByRole("button", { name: "Choose month and year" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const focusInDialog = () =>
+    page.evaluate(() =>
+      Boolean(document.activeElement?.closest("[role=dialog]")),
+    );
+  for (let i = 0; i < 10 && (await focusInDialog()); i += 1) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(dialog).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Clear all inputs" }),
+  ).toBeFocused();
+  await expect(field).toHaveValue("06/2027");
+});
+
 test("arrow keys wrap into the next year (Req 7.4)", async ({ page }) => {
   const field = page.getByLabel(LABEL, { exact: true });
   await field.fill("12/2027");
