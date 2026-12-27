@@ -1509,6 +1509,16 @@
         "executionId": "7f4edb8a-67d6-4f96-aa09-53875e06a00e",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798400480530
+      },
+      {
+        "executionId": "4dd33866-17b7-4a1c-89d1-d573f74b2a69",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798401971935
+      },
+      {
+        "executionId": "c0b1ebf2-4391-4266-a06b-a2366030a345",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798403056515
       }
     ],
     "11.3 Let the deploy's clean-tree check ignore only the three tool-rewritten tracking files (`COLLABORATION_LOG.md`, `.kiro/specs/*/tasks.md`, `.kiro/specs/*/tasks.meta.json`), tests first: in `tokens/repo/deploy.test.ts`, show that a deploy proceeds when only those files are modified, and is still blocked, with no `aws` calls, when any other file is modified, staged, or untracked, including a file whose name merely resembles a tracking file; then update `scripts/deploy.sh` and the README's Deploy section. _Requirements: 17.3_": [
@@ -1521,6 +1531,23 @@
         "executionId": "ea208205-f17a-432f-92b3-7280433336f6",
         "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
         "timestamp": 1798400950839
+      },
+      {
+        "executionId": "ea208205-f17a-432f-92b3-7280433336f6",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798401071649
+      }
+    ],
+    "11.4 Fix the deploy test fixtures failing inside git hooks, tests first: the scratch repos in `tokens/repo/deploy.test.ts` inherit `GIT_INDEX_FILE`, `GIT_DIR`, and other `GIT_*` variables from a running commit, so the fixture's `git commit -m init` fails with \"invalid object\" and blocks the pre-commit gate. Add a test that runs the fixture with those variables set to the real repo's values and fails, then strip `GIT_*` variables from every git and deploy-script call the fixtures make (check the other `tokens/repo` tests for the same pattern). _Requirements: 16.4, 17.3_": [
+      {
+        "executionId": "3a64c999-4331-4f5b-8e0f-f1302703a0eb",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798403317934
+      },
+      {
+        "executionId": "3a64c999-4331-4f5b-8e0f-f1302703a0eb",
+        "chatSessionId": "sess_8585abdd-08cf-475d-aca2-fb417336c4f6",
+        "timestamp": 1798403334812
       }
     ]
   }

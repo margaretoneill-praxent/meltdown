@@ -113,7 +113,7 @@ The clean-tree check ignores only the three tracking files that tools rewrite on
 
 ### Merge gate
 
-`bash scripts/spec-conformance.sh --run-tests` checks that every requirement is traced by a test, then runs the unit and end-to-end suites. The `pre-merge-commit` hook runs it on merges, and the `pre-push` hook runs it for pushes to `main`. Once the repo is on GitHub, CI would run the same command.
+`bash scripts/spec-conformance.sh --run-tests` checks that every requirement is traced by a test, then runs the unit and end-to-end suites. The `pre-merge-commit` hook runs it on merges, and the `pre-push` hook runs it for pushes to `main`.
 
 ## Product decisions
 

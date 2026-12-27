@@ -11,6 +11,7 @@
 import { spawnSync } from "node:child_process";
 import {
   chmodSync,
+  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -40,6 +41,13 @@ afterEach(() => {
   }
 });
 
+/** process.env without any GIT_* key, so a running commit's hook environment cannot leak into fixtures. */
+function gitFreeEnv(): NodeJS.ProcessEnv {
+  return Object.fromEntries(
+    Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")),
+  );
+}
+
 interface Fixture {
   root: string;
   awsLog: string;
@@ -50,7 +58,7 @@ function git(root: string, ...args: string[]): void {
   const r = spawnSync(
     "git",
     ["-c", "user.name=Fixture", "-c", "user.email=fixture", ...args],
-    { cwd: root, encoding: "utf8" },
+    { cwd: root, encoding: "utf8", env: gitFreeEnv() },
   );
   if (r.status !== 0) throw new Error(`git ${args.join(" ")}: ${r.stderr}`);
 }
@@ -93,7 +101,7 @@ function run(
     cwd: fx.root,
     encoding: "utf8",
     env: {
-      ...process.env,
+      ...gitFreeEnv(),
       PATH: `${fx.binDir}:${process.env.PATH ?? ""}`,
       DEPLOY_ROOT: fx.root,
       DEPLOY_CHECK_CMD: opts.checks ?? OK_CHECKS,
@@ -150,6 +158,49 @@ const invalidate = [
   "--profile",
   PROFILE,
 ].join("|");
+
+describe("fixtures ignore git hook environment (Req 16.4, 17.3)", () => {
+  it("builds the fixture and runs a deploy with GIT_* variables from a running commit (Req 16.4, 17.3)", () => {
+    // Simulate the environment git exports inside a pre-commit hook. The index
+    // is a copy of the real one (never the live file) and GIT_DIR points at an
+    // unrelated scratch repo, so a leak cannot touch the real repository.
+    const scratch = mkdtempSync(join(tmpdir(), "deploy-hookenv-"));
+    created.push(scratch);
+    const foreignIndex = join(scratch, "index");
+    copyFileSync(join(repoRoot, ".git", "index"), foreignIndex);
+    const foreignGitDir = join(scratch, "foreign.git");
+    const init = spawnSync("git", ["init", "-q", "--bare", foreignGitDir], {
+      env: gitFreeEnv(),
+      encoding: "utf8",
+    });
+    expect(init.status).toBe(0);
+    const hookVars: Record<string, string> = {
+      GIT_INDEX_FILE: foreignIndex,
+      GIT_DIR: foreignGitDir,
+      GIT_WORK_TREE: repoRoot,
+      GIT_PREFIX: "",
+      GIT_AUTHOR_NAME: "Leaked",
+      GIT_COMMITTER_NAME: "Leaked",
+    };
+    const saved: Record<string, string | undefined> = {};
+    for (const [k, v] of Object.entries(hookVars)) {
+      saved[k] = process.env[k];
+      process.env[k] = v;
+    }
+    try {
+      const fx = makeFixture();
+      const r = run(fx);
+      expect(r.out).not.toMatch(/invalid object/);
+      expect(r.status).toBe(0);
+      expect(r.calls).toContain(invalidate);
+    } finally {
+      for (const [k, v] of Object.entries(saved)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
+  });
+});
 
 describe("root build script (Req 17.1)", () => {
   it("delegates to the app build, which writes app/dist (Req 17.1)", () => {
@@ -440,7 +491,12 @@ describe("no AWS credentials or CI deploys in the repo (Req 17.5)", () => {
     const r = spawnSync(
       "git",
       ["ls-files", "--cached", "--others", "--exclude-standard", "-z"],
-      { cwd: dir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+      {
+        cwd: dir,
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+        env: gitFreeEnv(),
+      },
     );
     if (r.status !== 0) throw new Error(`git ls-files failed: ${r.stderr}`);
     return r.stdout
