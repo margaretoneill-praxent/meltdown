@@ -84,6 +84,8 @@ export function App({ now = systemNow }: AppProps = {}) {
 
   const [activeTab, setActiveTab] = useState<ActiveTool>("extra");
   const [calculation, setCalculation] = useState<Calculation | null>(null);
+  const [warningFocusRequest, setWarningFocusRequest] = useState(0);
+  const toolRegion = useRef<HTMLElement>(null);
 
   // Recalculate only on Calculate (Req 9.5); the engine call is pure.
   const handleCalculate = useCallback(() => {
@@ -112,7 +114,18 @@ export function App({ now = systemNow }: AppProps = {}) {
       }
     }
     setCalculation({ inputs, tool: activeTab, outcome });
+    // One request per press, so repeated failures refocus the warning (Req 9.4).
+    if (outcome.kind !== "ok") setWarningFocusRequest((n) => n + 1);
   }, [inputs, activeTab, now]);
+
+  // Move focus to the warning only when a Calculate press asks for it, never
+  // on typing or tab switches (Req 9.4). The effect keys on the counter alone.
+  useEffect(() => {
+    if (warningFocusRequest === 0) return;
+    toolRegion.current
+      ?.querySelector<HTMLElement>("[data-warning-region]")
+      ?.focus();
+  }, [warningFocusRequest]);
 
   const current =
     calculation &&
@@ -140,6 +153,7 @@ export function App({ now = systemNow }: AppProps = {}) {
           onReset={handleReset}
         />
         <section
+          ref={toolRegion}
           data-testid="tool-region"
           className="meltdown-tools meltdown-panel"
           aria-label="Payoff tools"

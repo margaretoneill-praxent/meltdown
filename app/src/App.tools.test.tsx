@@ -231,3 +231,59 @@ describe("App results live region (Req 3.10)", () => {
     );
   });
 });
+
+describe("App moves focus to the warning after Calculate (Req 9.4)", () => {
+  const warning = () => within(screen.getByRole("tabpanel")).getByRole("alert");
+
+  it("focuses the warning when Calculate finds a required input empty (Req 9.4)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(warning()).toHaveFocus();
+    expect(warning()).toHaveTextContent(/^Please correct the required inputs/);
+    expect(screen.getByRole("button", { name: "Calculate" })).toBeEnabled();
+  });
+
+  it("does the same on the Lump Sum tab (Req 9.4)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("tab", { name: "Lump Sum" }));
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(warning()).toHaveFocus();
+    expect(warning()).toHaveTextContent(/^Please correct the required inputs/);
+  });
+
+  it("does not steal focus while the user types afterwards (Req 9.4)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    const balance = screen.getByLabelText(/Current loan balance/);
+    await user.click(balance);
+    await user.type(balance, "12");
+    expect(balance).toHaveFocus();
+  });
+
+  it("leaves focus on Calculate after a valid calculation (Req 9.4)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillValid(user);
+    const button = screen.getByRole("button", { name: "Calculate" });
+    await user.click(button);
+    expect(button).toHaveFocus();
+  });
+
+  it("refocuses the warning on a second invalid Calculate (Req 9.4)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const button = screen.getByRole("button", { name: "Calculate" });
+    await user.click(button);
+    expect(warning()).toHaveFocus();
+    await user.click(button);
+    expect(warning()).toHaveFocus();
+  });
+
+  it("is focusable by script but not in the Tab order (Req 9.4)", () => {
+    render(<App />);
+    expect(warning()).toHaveAttribute("tabindex", "-1");
+  });
+});

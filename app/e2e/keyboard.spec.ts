@@ -147,3 +147,45 @@ test("Space and Enter both activate Calculate (Req 3.7, 9.5)", async ({
     "Please correct the required inputs",
   );
 });
+
+test("Enter on Calculate with a required field empty moves focus to the warning, and Tab leaves it (Req 9.4, 3.7)", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const calculate = page.getByRole("button", { name: "Calculate" });
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab");
+    if (await calculate.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(calculate).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  const warning = page.getByRole("alert");
+  await expect(warning).toContainText("Please correct the required inputs");
+  await expect(warning).toBeVisible();
+  expect(
+    await page.evaluate(
+      () =>
+        document.activeElement ===
+        document.querySelector("[data-warning-region]"),
+    ),
+  ).toBe(true);
+  const ring = await warning.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
+  });
+  expect(ring.style).not.toBe("none");
+  expect(ring.width).toBeGreaterThan(0);
+
+  await page.keyboard.press("Tab");
+  expect(
+    await page.evaluate(() => {
+      const el = document.activeElement;
+      return (
+        el !== null &&
+        el !== document.body &&
+        !el.hasAttribute("data-warning-region")
+      );
+    }),
+  ).toBe(true);
+});

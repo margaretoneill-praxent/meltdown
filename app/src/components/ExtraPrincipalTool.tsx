@@ -17,7 +17,13 @@ export function ExtraPrincipalTool({ value, onChange, warnings }: ToolProps) {
         value={value}
         onChange={onChange}
       />
-      <div role="alert">
+      <div
+        role="alert"
+        aria-live="off"
+        tabIndex={-1}
+        className="meltdown-focusable"
+        data-warning-region
+      >
         <ErrorList messages={warnings} />
       </div>
     </div>
