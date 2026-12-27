@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { PayoffChart, toYearlyPoints, type ChartRow } from "./PayoffChart";
 
-// jsdom has no ResizeObserver; Recharts' ResponsiveContainer requires one.
+// jsdom has no ResizeObserver; the chart measures its container with one.
 beforeAll(() => {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -28,7 +28,7 @@ function makeRows(
   });
 }
 
-// Baseline: Nov 2030 through Feb 2032. Accelerated pays off Jan 2031.
+// Baseline: Nov 2030 through Sep 2031. Accelerated pays off Jan 2031.
 const baseline = makeRows(
   2030,
   11,
@@ -40,6 +40,7 @@ const baseline = makeRows(
 const accelerated = makeRows(2030, 11, [700000, 400000, 0]);
 
 const css = readFileSync("src/PayoffChart.css", "utf8");
+const source = readFileSync("src/PayoffChart.tsx", "utf8");
 
 describe("toYearlyPoints keeps the last balance of each calendar year (Req 3.6)", () => {
   it("emits one point per year and zero once a series has paid off", () => {
@@ -61,10 +62,8 @@ describe("PayoffChart renders chart and summary table (Req 3.6, 4.2)", () => {
     );
     const wrapper = container.querySelector(".meltdown-payoff-chart__visual");
     expect(wrapper).not.toBeNull();
-    expect(wrapper).toHaveAttribute("aria-hidden", "true");
-    expect(
-      wrapper?.querySelector(".recharts-responsive-container"),
-    ).not.toBeNull();
+    expect(wrapper?.closest("[aria-hidden='true']")).not.toBeNull();
+    expect(wrapper?.querySelector("svg.recharts-surface")).not.toBeNull();
   });
 
   it("renders an accessible table with a caption and yearly rows", () => {
@@ -110,16 +109,121 @@ describe("PayoffChart renders chart and summary table (Req 3.6, 4.2)", () => {
     ).toBeInTheDocument();
   });
 
-  it("places the legend below the plot so it cannot overlap the y-axis ticks at 360px (Req 3.8)", () => {
-    const source = readFileSync("src/PayoffChart.tsx", "utf8");
-    expect(source).toMatch(/<Legend[^>]*verticalAlign="bottom"/);
-    expect(source).not.toMatch(/<Legend[^>]*verticalAlign="top"/);
-  });
   it("keeps the table in the accessibility tree without display:none", () => {
     expect(css).toMatch(
       /\.meltdown-payoff-chart__table[^{]*\{[^}]*position:\s*absolute/,
     );
     expect(css).not.toMatch(/display:\s*none/);
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+  });
+});
+
+describe("PayoffChart axis title and legend sit outside the SVG (Req 3.15)", () => {
+  it("shows the balance-axis title as unrotated HTML text above the plot", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={accelerated} />,
+    );
+    const title = container.querySelector(".meltdown-payoff-chart__axis-title");
+    expect(title).not.toBeNull();
+    expect(title?.textContent).toBe("Remaining balance");
+    expect(title?.closest("svg")).toBeNull();
+    const visual = container.querySelector(".meltdown-payoff-chart__visual");
+    expect(
+      title!.compareDocumentPosition(visual!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(container.innerHTML).not.toMatch(/rotate\(/);
+    expect(css).not.toMatch(/rotate|writing-mode/);
+  });
+
+  it("renders a legend below the plot with both series and solid swatches", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={accelerated} />,
+    );
+    const legend = container.querySelector(".meltdown-payoff-chart__legend");
+    expect(legend).not.toBeNull();
+    expect(legend?.closest("svg")).toBeNull();
+    expect(within(legend as HTMLElement).getByText("Baseline")).toBeTruthy();
+    expect(within(legend as HTMLElement).getByText("Accelerated")).toBeTruthy();
+    expect(
+      legend?.querySelectorAll(".meltdown-payoff-chart__swatch"),
+    ).toHaveLength(2);
+    expect(css).toMatch(
+      /\.meltdown-payoff-chart__swatch[^{]*\{[^}]*border-top:[^;]*solid/,
+    );
+  });
+
+  it("offsets the legend by the axis width so it centers under the plot area", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={accelerated} />,
+    );
+    const legend = container.querySelector<HTMLElement>(
+      ".meltdown-payoff-chart__legend",
+    );
+    expect(
+      legend?.style.getPropertyValue("--meltdown-payoff-plot-left"),
+    ).toMatch(/^\d+px$/);
+    expect(css).toMatch(/var\(--meltdown-payoff-plot-left\)/);
+    expect(css).toMatch(/justify-content:\s*center/);
+  });
+});
+
+describe("PayoffChart draws straight solid lines (Req 3.12, 3.15)", () => {
+  it("uses linear interpolation and no dash patterns", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={accelerated} />,
+    );
+    expect(source).toMatch(/type="linear"/);
+    expect(source).not.toMatch(/type="monotone"/);
+    expect(container.innerHTML).not.toMatch(/stroke-dasharray/i);
+    expect(css).not.toMatch(/dashed|dotted/);
+    const curves = container.querySelectorAll(".recharts-line-curve");
+    expect(curves).toHaveLength(2);
+    for (const curve of curves) {
+      // A linear path contains only move/line commands, never Bezier curves.
+      expect(curve.getAttribute("d")).toMatch(/^M[^A-Za-z]*(L[^A-Za-z]*)+$/);
+    }
+  });
+
+  it("ends the accelerated line at payoff rather than running along zero", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={accelerated} />,
+    );
+    const [baseLine, fastLine] = Array.from(
+      container.querySelectorAll(".recharts-line-curve"),
+    );
+    const coords = (el: Element) =>
+      (el.getAttribute("d") ?? "")
+        .replace(/[ML]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .map((pair) => Number(pair.split(",")[0]));
+    // Baseline spans 11 months, accelerated 3: its path stops far short.
+    expect(coords(baseLine)).toHaveLength(11);
+    expect(coords(fastLine)).toHaveLength(3);
+  });
+
+  it("marks and labels the accelerated payoff point", () => {
+    const { container } = render(
+      <PayoffChart baseline={baseline} accelerated={accelerated} />,
+    );
+    expect(
+      container.querySelector(".meltdown-payoff-chart__marker-label")
+        ?.textContent,
+    ).toBe("Paid off Jan 2031");
+    expect(
+      container.querySelectorAll(".meltdown-payoff-chart__marker"),
+    ).toHaveLength(2);
+  });
+
+  it("styles chart text with Brand Font tokens and solid gridlines (Req 3.11, 3.12)", () => {
+    expect(css).toMatch(/font-family:\s*var\(--meltdown-font-body\)/);
+    expect(css).toMatch(/font-size:\s*var\(--meltdown-font-size-label\)/);
+    for (const match of css.matchAll(/font-family:\s*([^;]+);/g)) {
+      expect(match[1].startsWith("var(--meltdown-font-")).toBe(true);
+    }
+    expect(source).toMatch(
+      /<CartesianGrid[^>]*stroke="var\(--meltdown-color-border\)"/,
+    );
   });
 });

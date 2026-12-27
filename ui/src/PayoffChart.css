@@ -7,14 +7,115 @@
   max-width: 100%;
   margin: 0;
   padding: var(--meltdown-padding-panel);
-  border: 1px solid var(--meltdown-color-border);
+  border: var(--meltdown-border-width) solid var(--meltdown-color-border);
   border-radius: var(--meltdown-radius-igloo);
   background: var(--meltdown-color-page);
   color: var(--meltdown-color-text);
+  font-family: var(--meltdown-font-body);
 }
+/* Balance-axis title: horizontal, above the axis, never inside the SVG. */
+.meltdown-payoff-chart__axis-title {
+  margin: 0 0 var(--meltdown-spacing-icicle);
+  font-family: var(--meltdown-font-body);
+  font-size: var(--meltdown-font-size-label);
+  font-weight: var(--meltdown-font-weight-label);
+  line-height: var(--meltdown-line-height-label);
+  color: var(--meltdown-color-text);
+  text-align: left;
+}
+/* The chart is positioned out of flow inside a box whose height is set by the
+   component, so the SVG's own width never widens its container: the container
+   width comes from layout alone, and the measured width can shrink again. */
 .meltdown-payoff-chart__visual {
+  position: relative;
   width: 100%;
-  height: calc(var(--meltdown-spacing-tundra) * 5);
+  min-width: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+.meltdown-payoff-chart__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.meltdown-payoff-chart__visual svg {
+  display: block;
+}
+/* All chart text: Inter at the label size, tabular figures (Req 3.11). */
+.meltdown-payoff-chart__visual text,
+.meltdown-payoff-chart__visual tspan {
+  font-family: var(--meltdown-font-body);
+  font-size: var(--meltdown-font-size-label);
+  font-variant-numeric: tabular-nums;
+  fill: var(--meltdown-color-text);
+}
+.meltdown-payoff-chart__marker {
+  stroke: var(--meltdown-color-page);
+  stroke-width: var(--meltdown-border-width-strong);
+}
+.meltdown-payoff-chart__marker--baseline {
+  fill: var(--meltdown-chart-baseline);
+}
+.meltdown-payoff-chart__marker--accelerated {
+  fill: var(--meltdown-chart-accelerated);
+}
+/* Halo keeps the payoff label legible where it crosses a line. */
+.meltdown-payoff-chart__marker-label {
+  font-weight: var(--meltdown-font-weight-label);
+  paint-order: stroke;
+  stroke: var(--meltdown-color-page);
+  stroke-width: var(--meltdown-spacing-flake);
+  stroke-linejoin: round;
+}
+/* Legend centered under the plot area: inset by the y-axis width on the left
+   and the chart's right margin on the right (values set by the component). */
+.meltdown-payoff-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--meltdown-spacing-icicle) var(--meltdown-spacing-snowbank);
+  margin: var(--meltdown-spacing-icicle) 0 0;
+  padding: 0;
+  padding-left: var(--meltdown-payoff-plot-left);
+  padding-right: var(--meltdown-payoff-plot-right);
+  list-style: none;
+  font-family: var(--meltdown-font-body);
+  font-size: var(--meltdown-font-size-label);
+  line-height: var(--meltdown-line-height-label);
+  color: var(--meltdown-color-text);
+}
+.meltdown-payoff-chart__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--meltdown-spacing-icicle);
+}
+.meltdown-payoff-chart__swatch {
+  display: inline-block;
+  width: var(--meltdown-spacing-snowbank);
+  height: 0;
+  border-top: var(--meltdown-border-width-strong) solid currentcolor;
+}
+.meltdown-payoff-chart__swatch--baseline {
+  color: var(--meltdown-chart-baseline);
+}
+.meltdown-payoff-chart__swatch--accelerated {
+  color: var(--meltdown-chart-accelerated);
+}
+.meltdown-payoff-chart__tooltip {
+  padding: var(--meltdown-padding-icicle) var(--meltdown-padding-snowdrift);
+  border: var(--meltdown-border-width) solid var(--meltdown-color-border);
+  border-radius: var(--meltdown-radius-pebble);
+  background: var(--meltdown-color-field);
+  color: var(--meltdown-color-text);
+  font-family: var(--meltdown-font-body);
+  font-size: var(--meltdown-font-size-label);
+  line-height: var(--meltdown-line-height-label);
+}
+.meltdown-payoff-chart__tooltip p {
+  margin: 0;
+}
+.meltdown-payoff-chart__tooltip-title {
+  font-weight: var(--meltdown-font-weight-label);
 }
 /* Screen-reader-only: kept in the accessibility tree, stays rendered, not hidden from layout. */
 .meltdown-payoff-chart__table {
